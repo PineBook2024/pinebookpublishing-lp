@@ -3040,33 +3040,35 @@ video#brandVideo {
 
 
 .responsive-back-to-top {
-  left: 28px !important;
-  right: auto !important;
+  left: auto !important;
+  right: 28px !important;
+  bottom: 20px !important;
   z-index: 1000;
   animation: waveBtn 2s infinite;
 }
 
-body:has(.hnlp-tab) .responsive-back-to-top {
-  bottom: 120px !important;
+body #zsiq_float {
+  right: 20px !important;
+  bottom: 78px !important;
 }
 
-.book-publishing-offer-page .responsive-back-to-top,
-body:has(.hnlp-tab) .book-publishing-offer-page .responsive-back-to-top {
-  left: auto !important;
-  right: 100px !important;
-  bottom: 29px !important;
+/* The launcher becomes the close button when open. Reserve room for both
+   it and back-to-top, then fit the panel into the space above them. */
+body #zsiq_chat_wrap:not(.attach-preview):not(.mobile) {
+  bottom: calc(var(--zsiqf-float-close-height, 60px) + 88px) !important;
+  height: min(640px, calc(100vh - var(--zsiqf-float-close-height, 60px) - 104px)) !important;
+  height: min(640px, calc(100dvh - var(--zsiqf-float-close-height, 60px) - 104px)) !important;
 }
 
 @media (max-width: 767px) {
-  body:has(.book-publishing-offer-page) .zsiq_floatmain {
+  body #zsiq_float {
     right: 16px !important;
-    bottom: 16px !important;
+    bottom: 74px !important;
   }
 
-  .book-publishing-offer-page .responsive-back-to-top,
-  body:has(.hnlp-tab) .book-publishing-offer-page .responsive-back-to-top {
-    right: 20px !important;
-    bottom: 80px !important;
+  .responsive-back-to-top {
+    right: 24px !important;
+    bottom: 16px !important;
   }
 }
 
