@@ -104,7 +104,7 @@ export default function BrandNavbar() {
                 <div className="brand-navbar-inner">
                     <div className="brand-navbar-logo-slot">
                         <Link href="/" className="text-xl font-bold text-white">
-                            <Image src={'/brand-img/logo.png'} className="nav-logo" width={310} height={104} alt="Pine Book Publishing" priority />
+                            <Image src={'/brand-img/christmas-logo.gif'} className="nav-logo" width={310} height={104} alt="Pine Book Publishing" priority />
                         </Link>
                     </div>
                     <div className="brand-navbar-toggle md:hidden">

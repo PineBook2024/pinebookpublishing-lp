@@ -82,7 +82,7 @@ export default function BrandNavbar() {
                 <div className='max-w-screen-xl flex justify-between items-center mx-auto w-full mx-auto'>
                     <div>
                         <Link href="/" className="text-xl font-bold text-white">
-                            <Image src={'/brand-img/logo.png'} className='nav-logo' width={240} height={80} alt="brand logo" loading="lazy" />
+                            <Image src={'/brand-img/christmas-logo.gif'} className='nav-logo' width={240} height={80} alt="brand logo" loading="lazy" />
                         </Link>
                     </div>
                     <div className="md:hidden">
@@ -106,7 +106,7 @@ export default function BrandNavbar() {
                             <li className='mb-3 md:mb-0'><Link href="/about" onClick={(e) => { e.preventDefault(); window.location.href = "/about"; }} className="text-white hover:text-gray-300">About Us</Link></li>
                             {/* <li className='mb-3 md:mb-0'><Link href="/services" onClick={(e) => { e.preventDefault(); window.location.href = "/services"; }} className="text-white hover:text-gray-300">Services</Link></li> */}
                             <li
-                            class="mb-3 md:mb-0"
+                                class="mb-3 md:mb-0"
                                 // onMouseEnter={openServiceDropdown}
                                 // onMouseLeave={closeServiceDropdown}
                                 onClick={toggleServiceDropdown}

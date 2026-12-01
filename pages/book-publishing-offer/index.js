@@ -1256,7 +1256,7 @@ export default function Home() {
             <div ref={offerNavbarRef} className="book-offer-navbar">
               <div className="book-offer-navbar__inner">
                 <Link className="book-offer-navbar__logo" href="/book-publishing-offer" aria-label="Pine Book Publishing">
-                  <Image alt="Pine Book Publishing" src="/brand-img/logo.png" width={330} height={120} priority />
+                  <Image alt="Pine Book Publishing" src="/brand-img/christmas-logo.gif" width={330} height={120} priority />
                 </Link>
 
                 <button
