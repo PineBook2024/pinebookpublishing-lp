@@ -1253,35 +1253,35 @@ export default function Home() {
           </div>
 
           <div ref={offerNavbarSlotRef}>
-          <div ref={offerNavbarRef} className="book-offer-navbar">
-            <div className="book-offer-navbar__inner">
-              <Link className="book-offer-navbar__logo" href="/book-publishing-offer" aria-label="Pine Book Publishing">
-                <Image alt="Pine Book Publishing" src="/brand-img/logo.png" width={330} height={120} priority />
-              </Link>
+            <div ref={offerNavbarRef} className="book-offer-navbar">
+              <div className="book-offer-navbar__inner">
+                <Link className="book-offer-navbar__logo" href="/book-publishing-offer" aria-label="Pine Book Publishing">
+                  <Image alt="Pine Book Publishing" src="/brand-img/logo.png" width={330} height={120} priority />
+                </Link>
 
-              <button
-                type="button"
-                className="book-offer-navbar__toggle"
-                onClick={() => setOfferNavOpen((open) => !open)}
-                aria-label="Toggle navigation"
-                aria-expanded={offerNavOpen}
-              >
-                <span></span>
-                <span></span>
-                <span></span>
-              </button>
+                <button
+                  type="button"
+                  className="book-offer-navbar__toggle"
+                  onClick={() => setOfferNavOpen((open) => !open)}
+                  aria-label="Toggle navigation"
+                  aria-expanded={offerNavOpen}
+                >
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </button>
 
-              <nav className={`book-offer-navbar__menu ${offerNavOpen ? "is-open" : ""}`}>
-                <ul>
-                  {offerNavLinks.map((item) => (
-                    <li key={item.href}>
-                      <Link href={item.href} onClick={(event) => handleOfferNavClick(event, item.href)}>{item.label}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
+                <nav className={`book-offer-navbar__menu ${offerNavOpen ? "is-open" : ""}`}>
+                  <ul>
+                    {offerNavLinks.map((item) => (
+                      <li key={item.href}>
+                        <Link href={item.href} onClick={(event) => handleOfferNavClick(event, item.href)}>{item.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              </div>
             </div>
-          </div>
           </div>
         </header>
         {/* <HomePopup /> */}
@@ -1672,7 +1672,7 @@ export default function Home() {
         {activePackageTab === 'publishing' ? (
           <>
             <section className="bg-white pt-5 pb-5">
-              <h4 className="text-xl font-poppins md:text-xl font-bold mb-4 text-center">Limited Time Offer - Save <span className="blink_me fw-bold text-2xl">30%</span> On Book Publishing Services</h4>
+              <h4 className="text-xl font-poppins md:text-xl font-bold mb-4 text-center">Limited Time Offer - Save <span className="blink_me fw-bold text-2xl">50%</span> On Book Publishing Services</h4>
 
               <div className="width-container">
                 <div className="container mx-auto">
@@ -1683,7 +1683,7 @@ export default function Home() {
                       <h4 className="text-2xl font-poppins mb-6 text-center pt-4 pb-4 hover-top-vector relative">Basic Package
                         <br></br>
                         <div className="flex justify-center">
-                          <button className="tag-50-per-off"><del className="text-red italic">$700</del> | <span className="blink_me">$490 USD</span></button>
+                          <button className="tag-50-per-off"><del className="text-red italic">$700</del> | <span className="blink_me">$349 USD</span></button>
                         </div>
                       </h4>
                       <div className="single-packages-content mb-5 px-10">
@@ -1775,7 +1775,7 @@ export default function Home() {
                       <h4 className="text-2xl font-poppins mb-6 text-center pt-4 pb-4 hover-top-vector relative">Start Up Package
                         <br></br>
                         <div className="flex justify-center">
-                          <button className="tag-50-per-off"><del className="text-red italic">$2,000</del> | <span className="blink_me">$1400 USD</span></button>
+                          <button className="tag-50-per-off"><del className="text-red italic">$2,000</del> | <span className="blink_me">$999 USD</span></button>
                         </div>
                       </h4>
                       {/* <div className="flex justify-center">
@@ -1896,7 +1896,7 @@ export default function Home() {
                       <h4 className="text-2xl font-poppins mb-6 text-center pt-4 pb-4 hover-top-vector relative">Standard Package
                         <br></br>
                         <div className="flex justify-center">
-                          <button className="tag-50-per-off"><del className="text-red italic">$3,000</del> | <span className="blink_me">$2,100 USD</span></button>
+                          <button className="tag-50-per-off"><del className="text-red italic">$3,000</del> | <span className="blink_me">$1499 USD</span></button>
                         </div>
                       </h4>
                       {/* <div className="flex justify-center">
