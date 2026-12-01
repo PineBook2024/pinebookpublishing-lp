@@ -254,7 +254,7 @@ export const countryCodes = [
 
 
 
-export default function HeroFormBookOffer({ children }) {
+export default function HeroFormBookOffer({ children, christmasTheme = false }) {
   const { submitMainContactFormLP } = useHubspotForm();
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -577,7 +577,8 @@ export default function HeroFormBookOffer({ children }) {
           </div>
           <div>
             <div className="px-4 py-3 w-full rounded-2xl px-8 py-8 bg-gray-400 bg-clip-padding backdrop-filter backdrop-blur-sm bg-opacity-50 border-gray-100 relative">
-              {/* <Image
+              {christmasTheme && <><Image
+                alt="Christmas discount tag"
                 className="text-center header-form-off-badge"
                 src={"/brand-img/christmas-tag.png"}
                 width={140}
@@ -585,24 +586,25 @@ export default function HeroFormBookOffer({ children }) {
                 loading="lazy"
               ></Image>
               <Image
+                alt="Christmas Santa hat"
                 className="text-center christmas-cap-form"
                 src={"/brand-img/christmas-cap.png"}
                 width={300}
                 height={300}
                 loading="lazy"
-              ></Image> */}
+              ></Image></>}
               <div className="text-start">
                 <h4 className="font-poppins text-white text-2xl md:text-4xl font-bold christmas-banner-title">
                   Avail Discount
                 </h4>
                 <h5 className="font-poppins text-white text-lg mb-3 christmas-banner-desc">
-                  Exclusive Offer: Expert Book Publishing at{" "}
+                  {christmasTheme ? 'Holiday Season Sale: Expert Book Publishing at' : 'Exclusive Offer: Expert Book Publishing at'}{" "}
                   <span className="text-blink">50% Off</span> – <br />
                   Your Story Deserves to be Heard!
                 </h5>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-1 gap-8">
-                <div className="col-span-2 w-full relative">
+              <div className={`grid grid-cols-1 ${christmasTheme ? 'md:grid-cols-3' : 'md:grid-cols-1'} gap-8`}>
+                <div className={`${christmasTheme ? 'md:col-span-2' : 'col-span-2'} w-full relative`}>
 
                   <form className="flex flex-col gap-4 justify-start items-start" onSubmit={handleSubmit}>
                     <div className="relative w-full">
@@ -726,6 +728,9 @@ export default function HeroFormBookOffer({ children }) {
                     </button>
                   </form>
                 </div>
+                {christmasTheme && <div className="col-span-1 flex justify-center items-center">
+                  <Image alt="Christmas publishing decoration" className="text-center christmas-banner-img" src="/brand-img/crishtmis-img.png" width={250} height={500} />
+                </div>}
               </div>
             </div>
           </div>

@@ -49,6 +49,7 @@ import PortfolioSlider5 from "../components/PortfolioSlider5";
 const PortfolioVideoTrailersCarousel = dynamic(() => import("../components/PortfolioVideoTrailersCarousel"), { ssr: false });
 const BrandVideoShowcase = dynamic(() => import("../components/BrandVideoShowcase"), { ssr: false });
 import HeroFormBookOfferLP from "../components/HerformBookOfferLP";
+import ChristmasHeroSnow from "../../components/ChristmasHeroSnow";
 import GoogleTranslateWidget from "../components/GoogleTranslateWidget";
 import LanguageSelectorDropdown from "../components/LanguageSelectorDropdown";
 import GlobalAuthorSection from "@/components/GlobalAuthorSection";
@@ -1083,15 +1084,16 @@ export default function HomePage() {
               aria-hidden="true"
               className="absolute inset-0 h-full w-full object-cover object-center"
             >
-              <source src="/brand-img/Thanksgiving-video.mp4" type="video/mp4" />
+              <source src="/images/brand-vid%20christmis%20comp.mp4" type="video/mp4" />
             </video>
             <div
               className="absolute inset-0"
               style={{ background: "linear-gradient(90deg, rgba(3, 8, 18, 0.72), rgba(3, 8, 18, 0.45))" }}
             />
           </div>
+          <ChristmasHeroSnow />
           <div className="relative z-10 w-full lg:max-w-6xl">
-            <HeroFormBookOfferLP onOpenModal={() => setIsOpen(true)} />
+            <HeroFormBookOfferLP christmasTheme onOpenModal={() => setIsOpen(true)} />
           </div>
         </section>
 

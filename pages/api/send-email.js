@@ -22,6 +22,9 @@ export default async function handler(req, res) {
     userCountry,
   } = req.body;
 
+  const isPublishingOfferPopup = formType === "Modal" &&
+    /\/(?:new-publishing-offer|book-publishing-offer)\/?(?:[?#]|$)/.test(currentPage || "");
+
   try {
     const transporter = nodemailer.createTransport({
       host: "smtp.gmail.com",
@@ -142,6 +145,7 @@ export default async function handler(req, res) {
             <p style="font-size:16px; line-height:1.6; margin-bottom:16px;">
               Thank you for reaching out to Pine Book Publishing.
             </p>
+            ${isPublishingOfferPopup ? '<p style="font-size:16px; line-height:1.6; margin-bottom:16px;"><strong>Special Offer:</strong> Your 50% discount is reserved! Our publishing experts will contact you soon to help you take advantage of this limited-time offer.</p>' : ''}
             <p style="font-size:16px; line-height:1.6; margin-bottom:24px;">
               We'd love to schedule a call to discuss your book publishing in more detail.
               Please let us know a time that works best for you so we can connect and talk further.
@@ -228,7 +232,9 @@ export default async function handler(req, res) {
     const userInfo = await transporter.sendMail({
       from: `"Pine Book Publishing" <sales@pinebookpublishing.com>`,
       to: email,
-      subject: `Thank You for Contacting Pine Book Publishing`,
+      subject: isPublishingOfferPopup
+        ? `Your 50% Discount is Reserved - Pine Book Publishing`
+        : `Thank You for Contacting Pine Book Publishing`,
       html: userHtmlContent,
     });
 

@@ -12,12 +12,12 @@ const initialForm = {
   message: "",
 };
 
-const getWeeklyOfferState = (respectSchedule = true) => {
+const getChristmasOfferState = (respectSchedule = true) => {
   const now = new Date();
 
-  // November 3–26, 2026, inclusive (America/Los_Angeles, PST).
-  const offerStart = new Date("2026-11-03T00:00:00-08:00");
-  const offerEnd = new Date("2026-11-27T00:00:00-08:00");
+  // Christmas offer runs through December 24, 2026 (Pakistan time).
+  const offerStart = new Date("2026-12-01T00:00:00+05:00");
+  const offerEnd = new Date("2026-12-25T00:00:00+05:00");
 
   const isActive = !respectSchedule || (now.getTime() >= offerStart.getTime() && now.getTime() < offerEnd.getTime());
 
@@ -36,22 +36,21 @@ const formatTimePart = (value) =>
   String(value).padStart(2, "0");
 
 export default function HomePopupNewLp({ respectSchedule = true, openRequest = 0 } = {}) {
-  // Keep the offer visible as a banner while the popup is temporarily disabled.
   const openOnLoad = false;
   const { submitPopupContactFormScreen } = useHubspotForm();
-  const [offerState, setOfferState] = useState(() => getWeeklyOfferState(respectSchedule));
+  const [offerState, setOfferState] = useState(() => getChristmasOfferState(respectSchedule));
   const [form, setForm] = useState(initialForm);
-  const [isOpen, setIsOpen] = useState(() => openOnLoad && getWeeklyOfferState(respectSchedule).isActive);
-  const [showTab, setShowTab] = useState(() => !openOnLoad && getWeeklyOfferState(respectSchedule).isActive);
+  const [isOpen, setIsOpen] = useState(() => openOnLoad && getChristmasOfferState(respectSchedule).isActive);
+  const [showTab, setShowTab] = useState(() => !openOnLoad && getChristmasOfferState(respectSchedule).isActive);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
   const [phoneError, setPhoneError] = useState("");
   const [artworkReady, setArtworkReady] = useState(false);
-  const [artworkSrc, setArtworkSrc] = useState("/brand-img/THANKSGIVING.png");
+  const artworkSrc = "/images/CHRISTMAS-POPUP.jpg";
   const previousActiveRef = useRef(offerState.isActive);
 
   useEffect(() => {
-    if (!openRequest || !getWeeklyOfferState(respectSchedule).isActive) return;
+    if (!openRequest || !getChristmasOfferState(respectSchedule).isActive) return;
     setIsOpen(true);
     setShowTab(false);
   }, [openRequest, respectSchedule]);
@@ -65,7 +64,7 @@ export default function HomePopupNewLp({ respectSchedule = true, openRequest = 0
 
   useEffect(() => {
     const updateOffer = () => {
-      const nextOfferState = getWeeklyOfferState(respectSchedule);
+      const nextOfferState = getChristmasOfferState(respectSchedule);
       setOfferState(nextOfferState);
 
       if (!nextOfferState.isActive) {
@@ -96,12 +95,13 @@ export default function HomePopupNewLp({ respectSchedule = true, openRequest = 0
         await artwork.decode();
         if (!cancelled) setArtworkReady(true);
       } catch {
-        // Keep the form hidden until the fallback artwork is ready too.
-        if (!cancelled) setArtworkSrc("/brand-img/THANKSGIVING.png");
+        // The image has loaded even if decoding is unavailable.
+        if (!cancelled) setArtworkReady(true);
       }
     };
     artwork.onerror = () => {
-      if (!cancelled) setArtworkSrc("/brand-img/THANKSGIVING.png");
+      // Keep the form accessible if the artwork fails to load.
+      if (!cancelled) setArtworkReady(true);
     };
     artwork.src = artworkSrc;
 
@@ -173,7 +173,7 @@ export default function HomePopupNewLp({ respectSchedule = true, openRequest = 0
             fullName: form.fulName,
             email: form.email,
             phoneNumber: form.phoneNumber,
-            service: "30% Publishing Discount",
+            service: "50% Publishing Discount",
             message: form.message,
             referringPage: document.referrer || "Direct visit",
             currentPage: window.location.href,
@@ -218,16 +218,16 @@ export default function HomePopupNewLp({ respectSchedule = true, openRequest = 0
   return (
     <>
       <Head>
-        <link key="thanksgiving-popup-artwork" rel="preload" as="image" href={artworkSrc} fetchPriority="high" />
+        <link key="christmas-popup-artwork" rel="preload" as="image" href={artworkSrc} fetchPriority="high" />
       </Head>
       {isOpen && artworkReady && (
         <section className="hnlp-overlay" role="dialog" aria-modal="true" aria-labelledby="hnlp-title">
           <div className="hnlp-modal">
             <div className="hnlp-form-column">
             <div className="hnlp-content">
-              <h2 id="hnlp-title">Got a Book Waiting to Be Published? Save 30% on This <span className="hnlp-title-highlight">Thanksgiving!</span></h2>
-              <p className="hnlp-copy">If publishing your book has been on your to-do list for a while, here's a little reason to get back to it. We're offering <strong>30% OFF</strong> our book publishing services this Thanksgiving. Whether your manuscript is finished or just needs a few things sorted out, we're here to help you with the publishing process.</p>
-            <div className="hnlp-countdown" role="timer" aria-live="off" aria-label={`Offer ends November 26 at 11:59 PM Pacific time. ${timeParts.days} days, ${timeParts.hours} hours, ${timeParts.minutes} minutes, ${timeParts.seconds} seconds remaining.`}>
+              <h2 id="hnlp-title">Make Your Publishing Dream Come True This <span className="hnlp-title-highlight">Christmas!</span></h2>
+              <p className="hnlp-copy">Your story deserves to be shared with the world. This Christmas, enjoy <strong>50% OFF</strong> our professional book publishing services and turn your manuscript into a published book. Give yourself the gift of becoming a published author.</p>
+            <div className="hnlp-countdown" role="timer" aria-live="off" aria-label={`Offer ends December 24, 2026 at 11:59 PM Pakistan time. ${timeParts.days} days, ${timeParts.hours} hours, ${timeParts.minutes} minutes, ${timeParts.seconds} seconds remaining.`}>
               <span className="hnlp-countdown-label">OFFER ENDS</span>
               <div className="hnlp-countdown-digits">
                 {[["days", "Days"], ["hours", "Hours"], ["minutes", "Mins"], ["seconds", "Secs"]].map(([key, label], index) => (
@@ -255,23 +255,25 @@ export default function HomePopupNewLp({ respectSchedule = true, openRequest = 0
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C9 2 5 2 2 4v17c3-2 7-2 10 0 3-2 7-2 10 0V4c-3-2-7-2-10 1Zm0 0v16" /></svg>
                   <textarea aria-label="Manuscript / Project Details" name="message" value={form.message} onChange={handleChange} placeholder="Manuscript / Project Details*" rows={3} required />
                 </label>
-                <button className="hnlp-submit" type="submit" disabled={isSubmitting}>CLAIM MY 30% DISCOUNT <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7M3 12h13" /></svg></button>
+                <button className="hnlp-submit" type="submit" disabled={isSubmitting}>CLAIM MY 50% DISCOUNT <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7M3 12h13" /></svg></button>
                 {showSuccess && (
                   <div className="hnlp-success" role="status" aria-live="polite"><strong>Thank you!</strong> Your request has been submitted successfully.</div>
                 )}
               </form>
             </div>
             </div>
-            <div className="hnlp-art"><img src={artworkSrc} width="468" height="666" alt="Thanksgiving special: get 30% off publishing" fetchPriority="high" /></div>
+            <div className="hnlp-art"><img src={artworkSrc} width="468" height="666" alt="Christmas special: get 50% off publishing" fetchPriority="high" /></div>
             <button type="button" className="hnlp-close" onClick={handleClose} aria-label="Close popup"><span /><span /></button>
           </div>
           <button type="button" className="hnlp-mobile-close" onClick={handleClose} aria-label="Close popup">×</button>
         </section>
       )}
       {showTab && !isOpen && (
-        <button type="button" className="hnlp-tab" aria-label="Open Thanksgiving offer: 30% off book publishing" aria-haspopup="dialog" onClick={() => { setIsOpen(true); setShowTab(false); }}>
-          <span className="hnlp-tab-badge">30%<small>OFF</small></span>
-          <span><strong>Thanksgiving Offer</strong>{offerState.secondsLeft > 0 && <span className="hnlp-tab-timer" aria-label={`Offer ends in ${timeParts.days} days ${timeParts.hours} hours ${timeParts.minutes} minutes ${timeParts.seconds} seconds`}>
+        <button type="button" className="hnlp-tab" aria-label="Open Christmas offer: 50% off book publishing" aria-haspopup="dialog" onClick={() => { setIsOpen(true); setShowTab(false); }}>
+          <img className="hnlp-tab-hat" src="/brand-img/christmas-cap.png" width="58" height="58" alt="" aria-hidden="true" />
+          <img className="hnlp-tab-tree" src="/brand-img/crishtmis-img.png" width="846" height="1300" alt="" aria-hidden="true" />
+          <span className="hnlp-tab-badge">50%<small>OFF</small></span>
+          <span className="hnlp-tab-details"><strong><span aria-hidden="true">🎄</span> Christmas Offer</strong>{offerState.secondsLeft > 0 && <span className="hnlp-tab-timer" aria-label={`Offer ends in ${timeParts.days} days ${timeParts.hours} hours ${timeParts.minutes} minutes ${timeParts.seconds} seconds`}>
             {[["days", "D"], ["hours", "H"], ["minutes", "M"], ["seconds", "S"]].map(([key, label], index) => (
               <Fragment key={key}>{index > 0 && <span>:</span>}<span>{timeParts[key]}<small>{label}</small></span></Fragment>
             ))}
@@ -283,7 +285,7 @@ export default function HomePopupNewLp({ respectSchedule = true, openRequest = 0
         .hnlp-tab:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
         .hnlp-overlay { position: fixed; inset: 0; z-index: 2147483647; display: flex; align-items: center; justify-content: center; padding: 24px; overflow-y: auto; background: rgba(7, 16, 29, .72); backdrop-filter: blur(7px); }
         .hnlp-modal { position: relative; isolation: isolate; container-type: inline-size; display: grid; grid-template-columns: 1.1fr 1fr; width: min(1100px, 100%); margin: auto; border-radius: 24px; background: #dcfff2; box-shadow: 0 22px 70px #07101d66; }
-        .hnlp-form-column { min-width: 0; padding: 28px; background: linear-gradient(135deg, #126b60, #1e5958); border-radius: 24px 0 0 24px; }
+        .hnlp-form-column { min-width: 0; padding: 28px; background: #ffffff; border-radius: 24px 0 0 24px; }
         .hnlp-art { display: flex; align-items: center; min-width: 0; overflow: hidden; border-radius: 0 24px 24px 0; }
         .hnlp-art img { display: block; width: 100%; height: auto; }
         .hnlp-countdown { position: relative; margin: 0 0 20px; padding: 12px; border-radius: 10px; background: #ffffff; text-align: center; color: #000000; }
@@ -293,10 +295,10 @@ export default function HomePopupNewLp({ respectSchedule = true, openRequest = 0
         .hnlp-countdown-unit strong { color: #000000; font: 700 1.8cqw/1.05 'Courier New', monospace; font-variant-numeric: tabular-nums; }
         .hnlp-countdown-unit small { margin-top: .15cqw; color: #000000; font: 700 .6cqw/1.2 Arial, sans-serif; text-transform: uppercase; letter-spacing: .06em; }
         .hnlp-countdown-colon { font: 700 1.7cqw/1 monospace; }
-        .hnlp-content { position: relative; color: #ffffff; text-align: center; }
-        .hnlp-content h2 { margin: 0 0 1cqw; font: 400 2.5cqw/1.12 Georgia, 'Times New Roman', serif; letter-spacing: -.03cqw; color: #ffffff; text-wrap: balance; }
-        .hnlp-title-highlight { padding: 0 .15em; border-radius: .12em; background: linear-gradient(115deg, #299081, #1a8273 40%, #147d6e 85%); color: #ffffff; white-space: nowrap; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-        .hnlp-copy { margin: 0 0 1.3cqw; color: #edf7f4; font: 400 1.1cqw/1.5 Arial, sans-serif; }
+        .hnlp-content { position: relative; color: #172033; text-align: center; }
+        .hnlp-content h2 { margin: 0 0 1cqw; font: 400 2.5cqw/1.12 Georgia, 'Times New Roman', serif; letter-spacing: -.03cqw; color: #172033; text-wrap: balance; }
+        .hnlp-title-highlight { padding: 0 .15em; border-radius: .12em; background: #e6f4ef; color: #172033; white-space: nowrap; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+        .hnlp-copy { margin: 0 0 1.3cqw; color: #334155; font: 400 1.1cqw/1.5 Arial, sans-serif; }
         .hnlp-copy strong { display: inline-block; padding: 2px 6px; border-radius: 4px; background: #ffe18a; color: #10163d; font-weight: 800; animation: hnlp-discount-blink 1.2s ease-in-out infinite; }
         @keyframes hnlp-discount-blink {
           0%, 100% { background: #ffe18a; color: #10163d; box-shadow: 0 0 0 transparent; }
@@ -331,11 +333,30 @@ export default function HomePopupNewLp({ respectSchedule = true, openRequest = 0
         .hnlp-close span:last-child { transform: rotate(-45deg); }
         .hnlp-mobile-close { display: none; }
         button:focus-visible { outline: 3px solid #63b5a7; outline-offset: 4px; }
-        .hnlp-tab { position: fixed; bottom: 20px; left: 20px; z-index: 2147483646; display: flex; align-items: center; gap: 12px; padding: 10px 16px 10px 10px; border: 2px solid #63b5a7; border-radius: 16px; background: linear-gradient(135deg, #147d6e, #0f113d); color: #ffffff; box-shadow: 0 8px 28px #07101d44; font: 14px Arial, sans-serif; text-align: left; }
-        .hnlp-tab-badge { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 54px; height: 54px; border-radius: 10px; background: linear-gradient(135deg, #299081, #147d6e); color: #ffffff; font-size: 22px; font-weight: 800; }
+        .hnlp-tab { position: fixed; bottom: 20px; left: 20px; z-index: 2147483646; display: flex; align-items: center; gap: 12px; padding: 14px 16px 12px 12px; border: 1px solid #ddbd73; border-radius: 16px; background: radial-gradient(circle at 92% 15%, #fff4cd99 0 1px, transparent 2px), radial-gradient(circle at 70% 80%, #fff4cd77 0 1px, transparent 2px), linear-gradient(135deg, #164d3c, #092b24); color: #ffffff; box-shadow: 0 8px 28px #07101d55, inset 0 0 0 3px #e3c77c15; font: 14px Arial, sans-serif; text-align: left; }
+        .hnlp-tab::before { content: ''; position: absolute; top: 5px; left: 72px; right: 12px; height: 3px; border-radius: 50%; background: repeating-linear-gradient(90deg, #f6d881 0 3px, transparent 3px 17px, #d86457 17px 20px, transparent 20px 34px); filter: drop-shadow(0 0 3px #f6d881); pointer-events: none; }
+        .hnlp-tab-hat { position: absolute; top: -20px; left: -7px; width: 58px; height: auto; transform: rotate(-14deg); pointer-events: none; }
+        .hnlp-tab { padding-right: 80px; }
+        .hnlp-tab-tree { position: absolute; right: 7px; bottom: 7px; width: 66px; height: auto; pointer-events: none; filter: drop-shadow(0 3px 5px #00000044); }
+        .hnlp-tab-details { position: relative; }
+        .hnlp-tab-details > strong { color: #f6df9d; font-size: 14px; }
+        .hnlp-tab-badge { display: flex; flex-shrink: 0; flex-direction: column; align-items: center; justify-content: center; width: 54px; height: 54px; border: 1px solid #efc47a; border-radius: 10px; background: linear-gradient(135deg, #b92e39, #841b28); color: #fff9ec; box-shadow: inset 0 1px 0 #ffffff33; font-size: 22px; font-weight: 800; }
         .hnlp-tab-badge small { font-size: 11px; }
         .hnlp-tab-timer { display: flex; align-items: center; gap: 7px; margin-top: 6px; font-variant-numeric: tabular-nums; }
         .hnlp-tab-timer small { margin-left: 2px; font-size: 9px; }
+        .hnlp-countdown { background: #f1f3f5; color: #374151; border: 1px solid #dfe3e8; }
+        .hnlp-countdown-unit { background: #ffffff; border-color: #d1d5db; }
+        .hnlp-countdown-unit strong, .hnlp-countdown-unit small { color: #374151; }
+        .hnlp-field { background: #f5f6f7; border-color: #dfe3e8; box-shadow: 0 2px 6px #3741510a; }
+        .hnlp-field svg { stroke: #6b7280; }
+        .hnlp-field input, .hnlp-field textarea { color: #334155; color-scheme: light; }
+        .hnlp-field input::placeholder, .hnlp-field textarea::placeholder { color: #4b5563; }
+        .hnlp-phone :global(.country-phone-shell) { background: #f5f6f7; border-color: #dfe3e8; box-shadow: 0 2px 6px #3741510a; }
+        .hnlp-phone :global(.country-phone-country) { border-color: #dfe3e8; }
+        .hnlp-phone :global(.country-phone-country select) { color-scheme: light; }
+        .hnlp-phone :global(.country-phone-chevron) { border-color: #6b7280; }
+        .hnlp-phone :global(.country-phone-code), .hnlp-phone :global(.country-phone-number) { color: #334155; }
+        .hnlp-phone :global(.country-phone-number::placeholder) { color: #4b5563; }
         @media (min-width: 701px) {
           /* Scale the entire popup with the available laptop viewport height. */
           .hnlp-modal { width: min(1100px, 100%, calc(125vh - 80px)); width: min(1100px, 100%, calc(125dvh - 80px)); }

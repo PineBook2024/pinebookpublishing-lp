@@ -1286,11 +1286,11 @@ export default function Home() {
         </header>
         {/* <HomePopup /> */}
         {/* <Hero  /> */}
-        <Hero Component={HeroFormBookOffer} videoSrc="/brand-img/Thanksgiving-video.mp4">
-          <OfferActionButtons label="Sign up Today" alignLeft allGreen onTalkToExpert={openQuotePopup} />
+        <Hero Component={HeroFormBookOffer} videoSrc="/images/brand-vid%20christmis%20comp.mp4" christmasTheme>
+          <OfferActionButtons label="Publish Your Book Now" alignLeft allGreen onTalkToExpert={openQuotePopup} />
         </Hero>
         {/* <HeroFormBookOffer /> */}
-        <PopupBundleBookPublish isOpen={isModalOpen} onClose={closeModal} service={selectedService} />
+        <PopupBundleBookPublish referenceDesign isOpen={isModalOpen} onClose={closeModal} service={selectedService} />
 
         <section className="brnd-slider bg-black overflow-hidden">
           {/* <AnimateFade type={"right"}> */}
@@ -1393,7 +1393,7 @@ export default function Home() {
                   From the day you decide to publish until your book reaches readers around the world, our experienced professionals work closely with you, offering guidance, honest support, and the attention your book deserves every step of the way.
                 </p>
                 <div className="offer-section-actions flex flex-wrap gap-6">
-                  <button type="button" className="book-publishing-cta-btn-3 shadow-xl mt-10 cursor-pointer bg-white" onClick={openQuotePopup}>Get a Quote</button>
+                  <button type="button" className="book-publishing-cta-btn-3 shadow-xl mt-10 cursor-pointer bg-white" onClick={openQuotePopup}>Publish Your Book Now</button>
                   <button className="book-publishing-cta-btn-2 shadow-xl mt-10 cursor-pointer bg-white"><Link href="tel:8887867135">Call Now</Link></button>
                   <button type="button" className="book-publishing-cta-btn-3 shadow-xl mt-10 cursor-pointer bg-white" onClick={handleOpenChat}>Talk to an Expert</button>
                 </div>
@@ -2461,7 +2461,7 @@ export default function Home() {
                       </div>
                       <div className="text-center">
                         <button className="package-get-started-btn text-md mt-5" onClick={() => openModal('Expert')}>
-                          Get a Quote
+                          Publish Your Book Now
                         </button>
                       </div>
 
@@ -2648,7 +2648,7 @@ export default function Home() {
                       </div>
                       <div className="text-center">
                         <button className="package-get-started-btn text-md mt-8" onClick={() => openModal('Premium')}>
-                          Get a Quote
+                          Publish Your Book Now
                         </button>
                       </div>
                       <div className="single-packages-footer flex  w-100 justify-center">
@@ -2853,7 +2853,7 @@ export default function Home() {
                       </div>
                       <div className="text-center">
                         <button className="package-get-started-btn text-md mt-8" onClick={() => openModal('Enterprise')}>
-                          Get a Quote
+                          Publish Your Book Now
                         </button>
                       </div>
 
@@ -3459,7 +3459,7 @@ export default function Home() {
           >
             <FontAwesomeIcon icon={faArrowRight} color="#000" width={18} />
           </div>
-          <OfferActionButtons onTalkToExpert={openQuotePopup} />
+          <OfferActionButtons label="Publish Your Book Now" onTalkToExpert={openQuotePopup} />
           {/* <hr className="h-[2px] bg-gray-100 dark:bg-gray-600 mt-10 border-none" /> */}
         </div>
 
@@ -3568,15 +3568,15 @@ export default function Home() {
           </div>
         </section> */}
         <section id="portfolio" className="bg-[#f5f5f5] pt-10">
-          <PortfolioSlider4><OfferActionButtons onTalkToExpert={openQuotePopup} /></PortfolioSlider4>
+          <PortfolioSlider4><OfferActionButtons label="Publish Your Book Now" onTalkToExpert={openQuotePopup} /></PortfolioSlider4>
           <PortfolioSlider1 />
           <PortfolioSlider2 />
           <PortfolioSlider3 />
-          <PortfolioSlider5><OfferActionButtons onTalkToExpert={openQuotePopup} /></PortfolioSlider5>
+          <PortfolioSlider5><OfferActionButtons label="Publish Your Book Now" onTalkToExpert={openQuotePopup} /></PortfolioSlider5>
         </section>
 
         <DeferredSection>
-          <PortfolioVideoTrailersCarousel><OfferActionButtons onTalkToExpert={openQuotePopup} /></PortfolioVideoTrailersCarousel>
+          <PortfolioVideoTrailersCarousel><OfferActionButtons label="Publish Your Book Now" onTalkToExpert={openQuotePopup} /></PortfolioVideoTrailersCarousel>
         </DeferredSection>
 
 
@@ -3712,16 +3712,16 @@ export default function Home() {
             </div>
           </div>
 
-          <OfferActionButtons onTalkToExpert={openQuotePopup} />
+          <OfferActionButtons label="Publish Your Book Now" onTalkToExpert={openQuotePopup} />
         </section>
 
         <div id="testimonials">
-          <Story><OfferActionButtons onTalkToExpert={openQuotePopup} onGreen /></Story>
+          <Story><OfferActionButtons label="Publish Your Book Now" onTalkToExpert={openQuotePopup} onGreen /></Story>
         </div>
 
         <DeferredSection><BrandVideoShowcase /></DeferredSection>
 
-        <ExclusiveBookSigningParallax><OfferActionButtons onTalkToExpert={openQuotePopup} /></ExclusiveBookSigningParallax>
+        <ExclusiveBookSigningParallax><OfferActionButtons label="Publish Your Book Now" onTalkToExpert={openQuotePopup} /></ExclusiveBookSigningParallax>
 
         <div id="case-studies">
           <HomeCaseStudiesCarousel />
@@ -3738,7 +3738,7 @@ export default function Home() {
               <p className="text-white mt-7">Ready to share your fascinating story with your potential audience? Contact Pine Book Publishing and get a free quote now!
               </p>
               <div className="offer-section-actions flex flex-wrap gap-6">
-                <button type="button" className="book-publishing-cta-btn-1 shadow-xl mt-10 cursor-pointer bg-white" onClick={openQuotePopup}>Get a Quote</button>
+                <button type="button" className="book-publishing-cta-btn-1 shadow-xl mt-10 cursor-pointer bg-white" onClick={openQuotePopup}>Publish Your Book Now</button>
                 <button className="book-publishing-cta-btn-2 shadow-xl mt-10 cursor-pointer bg-white"><Link href="tel:8887867135">Call Now</Link></button>
                 <button type="button" className="book-publishing-cta-btn-1 shadow-xl mt-10 cursor-pointer bg-white" onClick={handleOpenChat}>Talk to an Expert</button>
               </div>
