@@ -119,7 +119,7 @@ export default function Home() {
                 {/* <BrandHero /> */}
                 {/* <BrandHeroFriday /> */}
                 <HomePopupNewLp />
-                <BrandBannerVideo Component={BrandHeroFridayUpdate} />
+                <BrandBannerVideo Component={BrandHeroFridayUpdate} christmasTheme />
                 {/* <BrandBannerVideo Component={BrandHeroFriday} /> */}
                 <BrandBannerLogo />
                 <BrandAbout
