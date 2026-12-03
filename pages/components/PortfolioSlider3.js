@@ -71,6 +71,34 @@ export default function PortfolioSlider3() {
             id: 5,
             src: "/brand-img/robert-01.png",
         },
+        {
+            id: 6,
+            src: "/brand-img/illustration/illustration1.png",
+        },
+        {
+            id: 7,
+            src: "/brand-img/illustration/illustration2.png",
+        },
+        {
+            id: 8,
+            src: "/brand-img/illustration/illustration3.png",
+        },
+        {
+            id: 9,
+            src: "/brand-img/illustration/illustration4.png",
+        },
+        {
+            id: 10,
+            src: "/brand-img/illustration/illustration5.png",
+        },
+        {
+            id: 11,
+            src: "/brand-img/illustration/illustration6.png",
+        },
+        {
+            id: 12,
+            src: "/brand-img/illustration/illustration7.png",
+        },
 
     ];
 
