@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Head from "next/head";
 import HomePopupNewLp from "../components/HomePopupNewLp";
+import firstSuccessfulSubmission from "/utils/firstSuccessfulSubmission";
 // import HalloweenScrollPumpkin from "../components/HalloweenScrollPumpkin";
 import Script from "next/script";
 
@@ -869,6 +870,7 @@ export default function Home() {
   const submitLeadToCRM = async (payload) => {
     const res = await fetch("/api/lead-capture", {
       method: "POST",
+      keepalive: true,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
@@ -902,10 +904,11 @@ export default function Home() {
     };
 
     try {
-      const [hubspotResult, emailResult, crmResult] = await Promise.allSettled([
-        submitMainContactForm(fullName, email, phoneNumber, message),
+      const accepted = await firstSuccessfulSubmission([
+        submitMainContactForm(fullName, email, phoneNumber, message).then(Boolean),
         fetch("/api/send-signup-email", {
           method: "POST",
+          keepalive: true,
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             fullName,
@@ -919,31 +922,19 @@ export default function Home() {
           }),
         }).then(async (res) => {
           const data = await res.json().catch(() => ({}));
-          return { success: res.ok && data?.success !== false, data };
+          return res.ok && data?.success !== false;
         }),
-        submitLeadToCRM(leadCapturePayload),
+        submitLeadToCRM(leadCapturePayload).then((result) => result?.success === true),
       ]);
 
-      const hubspotOk =
-        hubspotResult.status === "fulfilled" && !!hubspotResult.value;
-
-      const emailOk =
-        emailResult.status === "fulfilled" && emailResult.value?.success === true;
-
-      const crmOk =
-        crmResult.status === "fulfilled" && crmResult.value?.success === true;
-
-      console.log({ hubspotResult, emailResult, crmResult });
-
-      if (hubspotOk || emailOk || crmOk) {
+      if (accepted) {
         setShowSuccess(true);
         window.location.href = "thankyou-offer";
       } else {
-        alert("There was an error submitting your form. Please try again.");
+        console.error("No lead destination confirmed the submission");
       }
     } catch (error) {
       console.error("Form submission error:", error);
-      alert("There was an error submitting your form. Please try again.");
     } finally {
       setIsSubmitting(false);
     }

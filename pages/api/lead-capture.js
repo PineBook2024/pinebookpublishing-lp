@@ -56,6 +56,7 @@ export default async function handler(req, res) {
       method: "POST",
       headers,
       body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(6000),
     });
 
     const text = await resp.text();
@@ -85,6 +86,9 @@ export default async function handler(req, res) {
 
     return res.status(200).json({ success: true, data });
   } catch (error) {
-    return res.status(500).json({ success: false, message: error.message });
+    return res.status(error.name === "TimeoutError" ? 504 : 500).json({
+      success: false,
+      message: error.name === "TimeoutError" ? "Lead capture timed out" : error.message,
+    });
   }
 }

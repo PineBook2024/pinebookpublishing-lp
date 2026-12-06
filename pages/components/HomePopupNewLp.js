@@ -4,6 +4,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import Head from "next/head";
 import CountryPhoneInput from "../../components/CountryPhoneInput";
 import useHubspotForm from "/hooks/hubspot";
+import firstSuccessfulSubmission from "/utils/firstSuccessfulSubmission";
 
 const initialForm = {
   fulName: "",
@@ -155,16 +156,17 @@ export default function HomePopupNewLp({ respectSchedule = true, openRequest = 0
     setIsSubmitting(true);
 
     try {
-      const [hubspotResult, emailResult] = await Promise.allSettled([
+      const accepted = await firstSuccessfulSubmission([
         submitPopupContactFormScreen(
           form.fulName,
           form.email,
           form.phoneNumber,
           "",
           form.message
-        ),
+        ).then(Boolean),
         fetch("/api/popup-signup-email", {
           method: "POST",
+          keepalive: true,
           headers: {
             "Content-Type": "application/json",
             Accept: "application/json",
@@ -185,29 +187,19 @@ export default function HomePopupNewLp({ respectSchedule = true, openRequest = 0
             throw new Error(data?.message || "SMTP email submission failed");
           }
 
-          return data;
+          return data?.success === true;
         }),
       ]);
 
-      const hubspotSucceeded =
-        hubspotResult.status === "fulfilled" && Boolean(hubspotResult.value);
-      const emailSucceeded =
-        emailResult.status === "fulfilled" && emailResult.value?.success === true;
-
-      if (hubspotSucceeded && emailSucceeded) {
+      if (accepted) {
         setShowSuccess(true);
         setForm(initialForm);
         setTimeout(() => setShowSuccess(false), 4000);
       } else {
-        console.error("Popup submission failed", {
-          hubspot: hubspotResult,
-          email: emailResult,
-        });
-        alert("There was an error submitting your form. Please try again.");
+        console.error("No popup lead destination confirmed the submission");
       }
     } catch (error) {
       console.error("Popup form submission error:", error);
-      alert("There was an error submitting your form. Please try again.");
     } finally {
       setIsSubmitting(false);
     }

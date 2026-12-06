@@ -21,6 +21,8 @@ const useHubspotForm = () => {
         `https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${contactFormId4}`,
         {
           method: "POST",
+          signal: AbortSignal.timeout(6000),
+          keepalive: true,
           headers: {
             "Content-Type": "application/json",
           },
@@ -66,6 +68,8 @@ const useHubspotForm = () => {
         `https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${contactFormId}`,
         {
           method: "POST",
+          signal: AbortSignal.timeout(6000),
+          keepalive: true,
           headers: {
             "Content-Type": "application/json",
           },
@@ -144,6 +148,8 @@ const useHubspotForm = () => {
         `https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${contactFormId3}`,
         {
           method: "POST",
+          signal: AbortSignal.timeout(6000),
+          keepalive: true,
           headers: {
             "Content-Type": "application/json",
           },
@@ -215,6 +221,8 @@ const useHubspotForm = () => {
         `https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${contactFormId5}`,
         {
           method: "POST",
+          signal: AbortSignal.timeout(6000),
+          keepalive: true,
           headers: {
             "Content-Type": "application/json",
           },

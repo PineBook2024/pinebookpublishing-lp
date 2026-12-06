@@ -1,6 +1,8 @@
 // File: /pages/api/send-popup-email.js
 import nodemailer from "nodemailer";
 
+let sharedTransporter;
+
 const firstHeaderValue = (value) => {
   if (Array.isArray(value)) return value[0] || "";
   return typeof value === "string" ? value.split(",")[0].trim() : "";
@@ -71,15 +73,21 @@ export default async function handler(req, res) {
   });
 
   try {
-    const transporter = nodemailer.createTransport({
+    const transporter = sharedTransporter || (sharedTransporter = nodemailer.createTransport({
       host: "smtp.gmail.com",
       port: 465,
       secure: true,
+      pool: true,
+      maxConnections: 2,
+      idleTimeout: 30000,
+      connectionTimeout: 6000,
+      greetingTimeout: 6000,
+      socketTimeout: 10000,
       auth: {
         user: "pinebookpublishing@gmail.com",
         pass: "oozphiratybepgjn",
       },
-    });
+    }));
 
     // Admin Email Template for Popup Form
     const adminHtmlContent = `
@@ -230,22 +238,19 @@ export default async function handler(req, res) {
     `;
 
     // Send admin notification email
-    const adminInfo = await transporter.sendMail({
+    const [adminInfo, userInfo] = await Promise.all([transporter.sendMail({
       from: `"Pine Book Publishing" <sales@pinebookpublishing.com>`,
       to: ["sales@pinebookpublishing.com", "pinebookpublishing@gmail.com"],
       subject: `🎉 Popup Form Lead - ${fullName || "User"} - ${service || "Service"}`,
       html: adminHtmlContent,
-    });
-
-    console.log("✅ Admin popup form email sent:", adminInfo.messageId);
-
-    // Send user thank you email
-    const userInfo = await transporter.sendMail({
+    }), transporter.sendMail({
       from: `"Pine Book Publishing" <sales@pinebookpublishing.com>`,
       to: email,
       subject: `🎉 Your 50% Discount is Reserved - Pine Book Publishing`,
       html: userHtmlContent,
-    });
+    })]);
+
+    console.log("✅ Admin popup form email sent:", adminInfo.messageId);
 
     console.log("✅ User thank you email sent:", userInfo.messageId);
 

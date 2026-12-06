@@ -1,5 +1,7 @@
 import nodemailer from "nodemailer";
 
+let sharedTransporter;
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ message: "Method not allowed" });
@@ -25,15 +27,21 @@ export default async function handler(req, res) {
   } = req.body;
 
   try {
-    const transporter = nodemailer.createTransport({
+    const transporter = sharedTransporter || (sharedTransporter = nodemailer.createTransport({
       host: "smtp.gmail.com",
       port: 465,
       secure: true,
+      pool: true,
+      maxConnections: 2,
+      idleTimeout: 30000,
+      connectionTimeout: 6000,
+      greetingTimeout: 6000,
+      socketTimeout: 10000,
       auth: {
         user: "pinebookpublishing@gmail.com",
         pass: "oozphiratybepgjn",
       },
-    });
+    }));
 
     // Determine which form was submitted
     const isContactForm = formType === 'contact' || fullName;
@@ -174,21 +182,19 @@ export default async function handler(req, res) {
         </div>
       `;
 
-      const adminInfo = await transporter.sendMail({
+      const [adminInfo, userInfo] = await Promise.all([transporter.sendMail({
         from: `"Pine Book Publishing" <sales@pinebookpublishing.com>`,
         to: ["sales@pinebookpublishing.com", "pinebookpublishing@gmail.com"],
         subject: `New Contact Form - ${userName || "User"}`,
         html: adminHtmlContent,
-      });
-
-      console.log("Admin email sent:", adminInfo.messageId);
-
-      const userInfo = await transporter.sendMail({
+      }), transporter.sendMail({
         from: `"Pine Book Publishing" <sales@pinebookpublishing.com>`,
         to: email,
         subject: `Let’s Discuss Your Book Publishing`,
         html: userHtmlContent,
-      });
+      })]);
+
+      console.log("Admin email sent:", adminInfo.messageId);
 
       console.log("✅ User thank you email sent:", userInfo.messageId);
 
@@ -331,21 +337,19 @@ export default async function handler(req, res) {
         </div>
       `;
 
-      const adminInfo = await transporter.sendMail({
+      const [adminInfo, userInfo] = await Promise.all([transporter.sendMail({
         from: `"Pine Book Publishing" <sales@pinebookpublishing.com>`,
         to: ["sales@pinebookpublishing.com", "pinebookpublishing@gmail.com"],
         subject: `New Sign Up - ${userName || "User"}`,
         html: adminHtmlContent,
-      });
-
-      console.log("Admin email sent:", adminInfo.messageId);
-
-      const userInfo = await transporter.sendMail({
+      }), transporter.sendMail({
         from: `"Pine Book Publishing" <sales@pinebookpublishing.com>`,
         to: email,
         subject: `Let’s Discuss Your Book Publishing`,
         html: userHtmlContent,
-      });
+      })]);
+
+      console.log("Admin email sent:", adminInfo.messageId);
 
       console.log("✅ User thank you email sent:", userInfo.messageId);
 
