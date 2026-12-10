@@ -23,7 +23,7 @@ const GLightbox = dynamic(
     { ssr: false }
 );
 
-export default function PortfolioSlider4() {
+export default function PortfolioSlider4({ children }) {
     const swiperRef2 = useRef(null);
     const lightboxRef = useRef(null);
 
@@ -49,19 +49,55 @@ export default function PortfolioSlider4() {
     const ImageSlides = [
         {
             id: 1,
-            src: "/brand-img/Editing Portfolio 1.jpg",
+            src: "/brand-img/Editing Portfolio 1.png",
         },
         {
             id: 2,
-            src: "/brand-img/Editing Portfolio 2.jpg",
+            src: "/brand-img/Editing Portfolio 2.png",
         },
         {
             id: 3,
-            src: "/brand-img/Editing Portfolio 3.jpg",
+            src: "/brand-img/Editing Portfolio 3.png",
         },
         {
             id: 4,
-            src: "/brand-img/Editing Portfolio 4.jpg",
+            src: "/brand-img/Editing Portfolio 4.png",
+        },
+        {
+            id: 5,
+            src: "/brand-img/BF-01.png",
+        },
+        {
+            id: 6,
+            src: "/brand-img/BF-02.png",
+        },
+        {
+            id: 7,
+            src: "/brand-img/BF-03.png",
+        },
+        {
+            id: 8,
+            src: "/brand-img/BF-04.png",
+        },
+        {
+            id: 9,
+            src: "/brand-img/BF-05.png",
+        },
+        {
+            id: 10,
+            src: "/brand-img/BF-06.png",
+        },
+        {
+            id: 11,
+            src: "/brand-img/BF-07.png",
+        },
+        {
+            id: 12,
+            src: "/brand-img/BF-08.png",
+        },
+        {
+            id: 13,
+            src: "/brand-img/BF-09.png",
         },
 
     ];
@@ -119,7 +155,7 @@ export default function PortfolioSlider4() {
                 >
                     <FontAwesomeIcon icon={faArrowRight} color="#000" width={18} />
                 </div>
-                <hr class="h-[2px] bg-gray-100 dark:bg-gray-600 mt-10 border-none" />
+                {children || <hr className="h-[2px] bg-gray-100 dark:bg-gray-600 mt-10 border-none" />}
             </div>
         </>
     );

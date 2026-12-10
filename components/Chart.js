@@ -21,7 +21,7 @@ export default function Chart() {
     };
 
     const handleOpenChat = () => {
-        window.zE && window.zE('webWidget', 'open');
+        window.Tawk_API?.maximize?.();
     };
 
 

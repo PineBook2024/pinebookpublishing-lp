@@ -13,6 +13,8 @@ import AdminGuard from "../components/AdminGuard";
 
 export default function App({ Component, pageProps }) {
   const router = useRouter();
+  const isPublishingOffer = ["/book-publishing-offer", "/new-publishing-offer"].includes(router.pathname);
+  const backgroundScriptStrategy = isPublishingOffer ? "lazyOnload" : "afterInteractive";
   const isAdminRoute =
     router.pathname.startsWith("/admin/") || router.pathname === "/admin";
 
@@ -27,19 +29,6 @@ export default function App({ Component, pageProps }) {
     });
   }, []);
 
-  useEffect(() => {
-    const isMobile = window.innerWidth < 768;
-    if (isMobile) return;
-
-    const checkZendesk = setInterval(() => {
-      if (typeof window.$zopim !== "undefined" && window.$zopim.livechat) {
-        window.$zopim.livechat.window.show();
-        clearInterval(checkZendesk);
-      }
-    }, 1000);
-
-    return () => clearInterval(checkZendesk);
-  }, []);
 
   const baseUrl = "https://pinebookpublishing.com";
   const path = (router?.asPath || "/").split("?")[0].split("#")[0];
@@ -183,6 +172,49 @@ export default function App({ Component, pageProps }) {
             `}
           </Script>
 
+          <Script id="microsoft-uet" strategy="beforeInteractive">
+            {`
+          window.uetq = window.uetq || [];
+
+          window.uetq.push('consent', 'default', {
+            'ad_storage': 'denied'
+          });
+
+          (function(w,d,t,u,o)
+          {
+            w[u]=w[u]||[];
+            o.ts=(new Date).getTime();
+
+            var n=d.createElement(t);
+
+            n.src="https://bat.bing.net/bat.js?ti="+o.ti+
+              ("uetq"!=u ? "&q="+u : "");
+
+            n.async=1;
+
+            n.onload=n.onreadystatechange=function()
+            {
+              var s=this.readyState;
+
+              if (!s || s==="loaded" || s==="complete")
+              {
+                o.q=w[u];
+                w[u]=new UET(o);
+                w[u].push("pageLoad");
+                n.onload=n.onreadystatechange=null;
+              }
+            };
+
+            var i=d.getElementsByTagName(t)[0];
+            i.parentNode.insertBefore(n,i);
+
+          })(window, document, "script", "uetq", {
+            ti: "97267008",
+            enableAutoSpaTracking: true
+          });
+        `}
+          </Script>
+
           <Script async src="https://www.googletagmanager.com/gtag/js?id=AW-16471224604"></Script>
           <Script
             id="google-ads"
@@ -192,17 +224,26 @@ export default function App({ Component, pageProps }) {
               `,
             }}
           />
-          <Script id="ze-snippet" src="https://static.zdassets.com/ekr/snippet.js?key=6ad75b0f-d085-4cae-9a7a-48abeb69b973" strategy="afterInteractive" />
+
+          <Script id="zoho-salesiq-init" strategy="afterInteractive">
+            {`window.$zoho=window.$zoho || {};$zoho.salesiq=$zoho.salesiq||{ready:function(){}}`}
+          </Script>
+          <Script
+            id="zsiqscript"
+            src="https://salesiq.zohopublic.com/widget?wc=siqbd2efc989c2066a4e9c5a1d1fc2a2e5aa947de2ffdfc7fef65f0b82ad608ba33"
+            strategy="afterInteractive"
+          />
 
           <Script
             id="reb2b-tracker"
+            strategy={backgroundScriptStrategy}
             dangerouslySetInnerHTML={{
               __html: `
               !function () {var reb2b = window.reb2b = window.reb2b || [];if (reb2b.invoked) return;reb2b.invoked = true;reb2b.methods = ["identify", "collect"];reb2b.factory = function (method) {return function () {var args = Array.prototype.slice.call(arguments);args.unshift(method);reb2b.push(args);return reb2b;};};for (var i = 0; i < reb2b.methods.length; i++) {var key = reb2b.methods[i];reb2b[key] = reb2b.factory(key);}reb2b.load = function (key) {var script = document.createElement("script");script.type = "text/javascript";script.async = true;script.src = "https://s3-us-west-2.amazonaws.com/b2bjsstore/b/" + key + "/961Y0H4Z2KNG.js.gz";var first = document.getElementsByTagName("script")[0];first.parentNode.insertBefore(script, first);};reb2b.SNIPPET_VERSION = "1.0.1";reb2b.load("961Y0H4Z2KNG");}();
               `,
             }}
           />
-          <Script id="vtag-ai-js" src="https://r2.leadsy.ai/tag.js" data-pid="16nA6yS1gNDvBUeVX" data-version="062024" strategy="afterInteractive" />
+          <Script id="vtag-ai-js" src="https://r2.leadsy.ai/tag.js" data-pid="16nA6yS1gNDvBUeVX" data-version="062024" strategy={backgroundScriptStrategy} />
 
           <Script
             id="facebook-pixel"
@@ -223,6 +264,7 @@ export default function App({ Component, pageProps }) {
           />
           <Script
             id="apollo-tracker"
+            strategy={backgroundScriptStrategy}
             dangerouslySetInnerHTML={{
               __html: `
                 function initApollo(){var n=Math.random().toString(36).substring(7),o=document.createElement("script");
@@ -242,6 +284,7 @@ export default function App({ Component, pageProps }) {
           </noscript>
           <Script
             id="microsoft-clarity"
+            strategy={backgroundScriptStrategy}
             dangerouslySetInnerHTML={{
               __html: `(function(c,l,a,r,i,t,y){
                 c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};

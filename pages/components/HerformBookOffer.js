@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useRouter } from 'next/navigation';
 import FadeIn from "./FadeIn";
 import SnowFall from "/components/SnowFall";
+import firstSuccessfulSubmission from "/utils/firstSuccessfulSubmission";
 
 export const countryCodes = [
   { name: "United States", code: "1", countryCode: "US", flag: "https://flagcdn.com/us.svg" },
@@ -254,7 +255,7 @@ export const countryCodes = [
 
 
 
-export default function HeroFormBookOffer() {
+export default function HeroFormBookOffer({ children, christmasTheme = false }) {
   const { submitMainContactFormLP } = useHubspotForm();
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -265,8 +266,8 @@ export default function HeroFormBookOffer() {
   const [preferredTime, setPreferredTime] = useState("");
   const [showSuccess, setShowSuccess] = useState(false);
   const [phoneError, setPhoneError] = useState("");
-  const [selectedCountry, setSelectedCountry] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [selectedCountry, setSelectedCountry] = useState(() => countryCodes.find((country) => country.countryCode === "CA"));
+  const [loading, setLoading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Get user location info
@@ -383,6 +384,7 @@ export default function HeroFormBookOffer() {
     try {
       const response = await fetch('/api/send-signup-email', {
         method: 'POST',
+        keepalive: true,
         headers: {
           'Content-Type': 'application/json',
         },
@@ -421,6 +423,7 @@ export default function HeroFormBookOffer() {
   const submitLeadToCRM = async (formData) => {
     const resp = await fetch("/api/lead-capture", {
       method: "POST",
+      keepalive: true,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(formData),
     });
@@ -464,27 +467,20 @@ export default function HeroFormBookOffer() {
     };
 
     try {
-      const [emailResult, hubspotResponse, crmResult] = await Promise.allSettled([
-        sendEmailNotification(formData),
-        submitMainContactFormLP(firstName, email, combinedPhoneNumber, category, messageWithPreferredTime),
-        submitLeadToCRM({ ...formData, message: messageWithPreferredTime }),
+      const accepted = await firstSuccessfulSubmission([
+        sendEmailNotification(formData).then((result) => result?.success === true),
+        submitMainContactFormLP(firstName, email, combinedPhoneNumber, category, messageWithPreferredTime).then(Boolean),
+        submitLeadToCRM({ ...formData, message: messageWithPreferredTime }).then((result) => result?.success === true),
       ]);
 
-      const emailOk = emailResult.status === "fulfilled" && emailResult.value?.success;
-      const hubspotOk = hubspotResponse.status === "fulfilled" && !!hubspotResponse.value;
-      const crmOk = crmResult.status === "fulfilled" && crmResult.value?.success;
-
-      console.log({ emailResult, hubspotResponse, crmResult });
-
-      if (emailOk || hubspotOk || crmOk) {
+      if (accepted) {
         setShowSuccess(true);
         setTimeout(() => (window.location.href = "/thankyou-offer"), 1500);
       } else {
-        alert("There was an error submitting your form. Please try again.");
+        console.error("No lead destination confirmed the submission");
       }
     } catch (error) {
       console.error("Form submission error:", error);
-      alert("There was an error submitting your form. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -573,10 +569,12 @@ export default function HeroFormBookOffer() {
                 </Link>
               ))}
             </div>
+            {children}
           </div>
           <div>
             <div className="px-4 py-3 w-full rounded-2xl px-8 py-8 bg-gray-400 bg-clip-padding backdrop-filter backdrop-blur-sm bg-opacity-50 border-gray-100 relative">
-              {/* <Image
+              {christmasTheme && <><Image
+                alt="Christmas discount tag"
                 className="text-center header-form-off-badge"
                 src={"/brand-img/christmas-tag.png"}
                 width={140}
@@ -584,24 +582,25 @@ export default function HeroFormBookOffer() {
                 loading="lazy"
               ></Image>
               <Image
+                alt="Christmas Santa hat"
                 className="text-center christmas-cap-form"
                 src={"/brand-img/christmas-cap.png"}
                 width={300}
                 height={300}
                 loading="lazy"
-              ></Image> */}
+              ></Image></>}
               <div className="text-start">
                 <h4 className="font-poppins text-white text-2xl md:text-4xl font-bold christmas-banner-title">
                   Avail Discount
                 </h4>
                 <h5 className="font-poppins text-white text-lg mb-3 christmas-banner-desc">
-                  Exclusive Offer: Expert Book Publishing at{" "}
+                  {christmasTheme ? 'Holiday Season Sale: Expert Book Publishing at' : 'Exclusive Offer: Expert Book Publishing at'}{" "}
                   <span className="text-blink">50% Off</span> – <br />
                   Your Story Deserves to be Heard!
                 </h5>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-1 gap-8">
-                <div className="col-span-2 w-full relative">
+              <div className={`grid grid-cols-1 ${christmasTheme ? 'md:grid-cols-3' : 'md:grid-cols-1'} gap-8`}>
+                <div className={`${christmasTheme ? 'md:col-span-2' : 'col-span-2'} w-full relative`}>
 
                   <form className="flex flex-col gap-4 justify-start items-start" onSubmit={handleSubmit}>
                     <div className="relative w-full">
@@ -721,10 +720,13 @@ export default function HeroFormBookOffer() {
                       type="submit"
                       disabled={isSubmitting}
                     >
-                      {isSubmitting ? 'Submitting...' : 'Submit'}
+                      Submit
                     </button>
                   </form>
                 </div>
+                {christmasTheme && <div className="col-span-1 flex justify-center items-center">
+                  <Image alt="Christmas publishing decoration" className="text-center christmas-banner-img" src="/brand-img/crishtmis-img.png" width={250} height={500} />
+                </div>}
               </div>
             </div>
           </div>

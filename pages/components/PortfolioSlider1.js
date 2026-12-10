@@ -1,35 +1,12 @@
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import Slider from "react-slick";
+import "glightbox/dist/css/glightbox.min.css";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
-const bookCoverPaths = [
-  "/brand-img/new-lp/book-covers/B&NPB 2.jpg",
-  "/brand-img/new-lp/book-covers/Chhavyvann So 2-01.jpg",
-  "/brand-img/new-lp/book-covers/Christopher Allen PB.jpg",
-  "/brand-img/new-lp/book-covers/Hosea James Givan Paperback.jpg",
-  "/brand-img/new-lp/book-covers/Jean Bosco N.jpg",
-  "/brand-img/new-lp/book-covers/Jerimy Des Paperback.jpg",
-  "/brand-img/new-lp/book-covers/Jerry Schaffe LULU PB.jpg",
-  "/brand-img/new-lp/book-covers/Katie Loftis (Book 2) PB 2.jpg",
-  "/brand-img/new-lp/book-covers/Kyle Climer 4.jpg",
-  "/brand-img/new-lp/book-covers/Leslie Sundahl-Vick PB.jpg",
-  "/brand-img/new-lp/book-covers/Max Miller Paper back Amazon-01.jpg",
-  "/brand-img/new-lp/book-covers/Odell Furtick Paperback 2.jpg",
-  "/brand-img/new-lp/book-covers/PAPERBACK-4.jpg",
-  "/brand-img/new-lp/book-covers/PAPERBACK_2.jpg",
-  "/brand-img/new-lp/book-covers/PAPERBACK_6.000x9.jpg",
-  "/brand-img/new-lp/book-covers/Reginald Wade PB B&N.jpg",
-  "/brand-img/new-lp/book-covers/Sandee Juicey Gordon Paperback-2.jpg",
-  "/brand-img/new-lp/book-covers/Sonya Miranda 2_Front Cover copy 5.jpg",
-  "/brand-img/new-lp/book-covers/Stewart BC 8.jpg",
-  "/brand-img/new-lp/book-covers/Theodore A Anderson Paperback B&N.jpg",
-  "/brand-img/new-lp/book-covers/Time & The River 7.jpg",
-  "/brand-img/new-lp/book-covers/Unique Moore Part 1- Paperback.jpg",
-  "/brand-img/new-lp/book-covers/Zulfi PB.jpg",
-  "/brand-img/PB-cover-portrait.jpg",
-];
+import { bookCoverPaths } from '../../data/publishingPortfolioCovers';
+
 
 const imageSlides = bookCoverPaths.map((src, index) => ({
   id: index + 1,
@@ -56,7 +33,6 @@ const baseSliderSettings = {
   variableWidth: false,
   slidesToShow: 5,
   slidesToScroll: 1,
-  lazyLoad: "ondemand",
   responsive: [
     {
       breakpoint: 1024,
@@ -80,8 +56,10 @@ function CoverRow({ slides, rtl = false }) {
           <div className="h-full overflow-hidden bg-[#0e1b3f] w-full">
             <a
               href={slide.src}
-              className="portfolio1-glightbox block h-full w-full h-full"
+              className="portfolio1-glightbox block h-full w-full cursor-pointer"
               data-gallery="portfolio1-covers"
+              data-type="image"
+              data-glightbox={`title: Book cover ${slide.id}`}
             >
               <Image
                 src={slide.src}

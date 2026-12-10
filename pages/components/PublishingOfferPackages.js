@@ -24,7 +24,7 @@ export default function PublishingOfferPackages({ isOpen, onClose, service }) {
 
 
     const handleOpenChat = () => {
-        window.zE && window.zE('webWidget', 'open');
+        window.Tawk_API?.maximize?.();
     };
 
 

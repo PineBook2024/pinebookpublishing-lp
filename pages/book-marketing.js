@@ -21,7 +21,7 @@ export default function BookMarketing() {
     };
 
     const handleOpenChat = () => {
-        window.zE && window.zE('webWidget', 'open');
+        window.Tawk_API?.maximize?.();
     };
 
     const faqData = [

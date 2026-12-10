@@ -19,7 +19,7 @@ export default function Proofreading() {
     };
 
     const handleOpenChat = () => {
-        window.zE && window.zE('webWidget', 'open');
+        window.Tawk_API?.maximize?.();
     };
 
     const faqData = [

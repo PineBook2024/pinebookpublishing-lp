@@ -1,13 +1,41 @@
 "use client";
 import { useSearchParams, usePathname } from "next/navigation";
 import Link from "next/link";
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import styles from "./PublishingCallbackPopup.module.css";
 import CountryPhoneInput from "../../components/CountryPhoneInput";
 import Image from "next/image";
 import { useRouter } from 'next/navigation';
 import useHubspotForm from "/hooks/hubspot";
 
-export default function PopupBundleBookPublish({ isOpen, onClose, service }) {
+export default function PopupBundleBookPublish({ isOpen, onClose, service, referenceDesign = false }) {
+    const dialogRef = useRef(null);
+    useEffect(() => {
+        if (!isOpen || !referenceDesign) return;
+        const previousFocus = document.activeElement;
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        const dialog = dialogRef.current;
+        dialog?.querySelector('input')?.focus();
+        const handleKey = (event) => {
+            if (event.key === 'Escape') onClose();
+            if (event.key !== 'Tab') return;
+            const controls = [...dialog.querySelectorAll('button, input:not([type="hidden"]), textarea, select')].filter(control => !control.disabled);
+            const first = controls[0];
+            const last = controls[controls.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault(); last?.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault(); first?.focus();
+            }
+        };
+        document.addEventListener('keydown', handleKey);
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            document.removeEventListener('keydown', handleKey);
+            previousFocus?.focus();
+        };
+    }, [isOpen, referenceDesign, onClose]);
     const router = useRouter();
     const { submitPopupContactForm } = useHubspotForm();
     const [email, setEmail] = useState("");
@@ -189,18 +217,45 @@ export default function PopupBundleBookPublish({ isOpen, onClose, service }) {
         }
     };
 
+    if (referenceDesign) return isOpen ? (
+        <div className={styles.overlay} onClick={onClose}>
+            <div ref={dialogRef} className={styles.dialog} role="dialog" aria-modal="true" aria-labelledby="publishing-callback-title" aria-describedby="publishing-callback-description" onClick={(event) => event.stopPropagation()}>
+                <button type="button" className={styles.close} onClick={onClose} aria-label="Close popup">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+                </button>
+                <div className={styles.artwork}>
+                    <span className={styles.badge}>Request a Callback</span>
+                    <h3>Let us publish your book the right way</h3>
+                </div>
+                <div className={styles.content}>
+                    <h2 id="publishing-callback-title">We are here to help!</h2>
+                    <p id="publishing-callback-description">Fill out the form and our expert will contact you shortly.</p>
+                    <form className={styles.form} onSubmit={handleSubmit}>
+                        <div className={styles.row}>
+                            <input className={styles.field} type="text" name="fulName" aria-label="Full Name" autoComplete="name" placeholder="Full Name *" value={fulName} onChange={handleChange} required />
+                            <input className={styles.field} type="email" name="email" aria-label="Email Address" autoComplete="email" placeholder="Email Address *" value={email} onChange={handleChange} required />
+                        </div>
+                        <div>
+                            <CountryPhoneInput name="phoneNumber" aria-label="Phone Number" placeholder="Phone Number *" value={phoneNumber} onChange={handleChange} required />
+                            {phoneError && <p className={styles.error} role="alert">{phoneError}</p>}
+                        </div>
+                        <textarea className={styles.field} name="message" aria-label="Tell us about your book project" placeholder="Tell us about your book project..." rows={4} value={message} onChange={handleChange} required />
+                        {showSuccess && <p role="status">Form submitted successfully!</p>}
+                        <button type="submit" className={styles.submit} disabled={isSubmitting}>
+                            <span>{isSubmitting ? 'Submitting...' : 'Consult a Publishing Expert'}</span>
+                            <span className={styles.arrow} aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    ) : null;
+
     return (
         <>
             {isOpen && (
                 <section className="btm-form dark-form-bg flex-col md:flex-row fixed inset-0 bg-black bg-opacity-50 z-50 flex justify-center items-center w-auto">
                     <div className="home-popup-modal-wrapper relative my-20">
-                        <Image
-                            className="text-center form-off-badge"
-                            src={"/images/form-badge.png"}
-                            width={130}
-                            height={130}
-                            loading="lazy"
-                        ></Image>
                         <div className="form-mid-wrap bg-gray-200 connect-form-border mb-12 relative transparent-connect-form-border">
                             <div className="flex flex-col md:flex-row items-center justify-start gap-10 relative mx-0 md:mx-10 px-3">
                                 <button type="button" onClick={onClose} className="home-close-btn-modal ml-4 bg-gray-300 hover:bg-gray-400 text-black py-2 px-4 rounded">
@@ -219,7 +274,7 @@ export default function PopupBundleBookPublish({ isOpen, onClose, service }) {
                                 <form className="popup-form-wrapper" onSubmit={handleSubmit}>
                                     <div className="text-center">
                                         <h2 className="font-poppins text-white text-2xl mt-2">Avail Discount</h2>
-                                        <p className="font-poppins text-white text-2xl">Exclusive Offer: Expert Book Publishing at <span className="text-blink">50% Off</span> – Your Story Deserves to be Heard!</p>
+                                        <p className="font-poppins text-white text-2xl">Exclusive Offer: Expert Book Publishing at <span className="text-blink">30% Off</span> – Your Story Deserves to be Heard!</p>
                                     </div>
 
                                     <div className="py-5">
@@ -237,6 +292,7 @@ export default function PopupBundleBookPublish({ isOpen, onClose, service }) {
 
                                         <div className="relative mb-3">
                                             <CountryPhoneInput
+                                                preferredCountries={["US", "GB", "CA"]}
                                                 name="phoneNumber"
                                                 onChange={handleChange}
                                                 value={phoneNumber}
@@ -299,7 +355,7 @@ export default function PopupBundleBookPublish({ isOpen, onClose, service }) {
                                             type="submit"
                                             disabled={isSubmitting}
                                         >
-                                            {isSubmitting ? 'Submitting...' : 'Submit'}
+                                            Submit
                                         </button>
                                     </div>
                                 </form>

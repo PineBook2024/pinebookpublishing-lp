@@ -1,5 +1,7 @@
 import nodemailer from "nodemailer";
 
+let sharedTransporter;
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ message: "Method not allowed" });
@@ -22,16 +24,25 @@ export default async function handler(req, res) {
     userCountry,
   } = req.body;
 
+  const isPublishingOfferPopup = formType === "Modal" &&
+    /\/(?:new-publishing-offer|book-publishing-offer)\/?(?:[?#]|$)/.test(currentPage || "");
+
   try {
-    const transporter = nodemailer.createTransport({
+    const transporter = sharedTransporter || (sharedTransporter = nodemailer.createTransport({
       host: "smtp.gmail.com",
       port: 465,
       secure: true,
+      pool: true,
+      maxConnections: 2,
+      idleTimeout: 30000,
+      connectionTimeout: 6000,
+      greetingTimeout: 6000,
+      socketTimeout: 10000,
       auth: {
         user: "pinebookpublishing@gmail.com",
         pass: "oozphiratybepgjn",
       },
-    });
+    }));
 
     // Format services for display
     const servicesText = services.length > 0
@@ -142,6 +153,7 @@ export default async function handler(req, res) {
             <p style="font-size:16px; line-height:1.6; margin-bottom:16px;">
               Thank you for reaching out to Pine Book Publishing.
             </p>
+            ${isPublishingOfferPopup ? '<p style="font-size:16px; line-height:1.6; margin-bottom:16px;"><strong>Special Offer:</strong> Your 50% discount is reserved! Our publishing experts will contact you soon to help you take advantage of this limited-time offer.</p>' : ''}
             <p style="font-size:16px; line-height:1.6; margin-bottom:24px;">
               We'd love to schedule a call to discuss your book publishing in more detail.
               Please let us know a time that works best for you so we can connect and talk further.
@@ -213,56 +225,53 @@ export default async function handler(req, res) {
       </div>
     `;
 
-    // Send admin notification email
-    // Send admin email
-    const adminInfo = await transporter.sendMail({
+    const leadPromise = (async () => {
+      try {
+        const leadPayload = {
+          name,
+          email,
+          phone,
+          message: msg || "Website signup form",
+        };
+
+        const laravelRes = await fetch(
+          `${process.env.LARAVEL_API_URL}/api/leads/from-website`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify(leadPayload),
+            signal: AbortSignal.timeout(6000),
+          }
+        );
+
+        if (!laravelRes.ok) {
+          console.error("Laravel lead creation failed:", laravelRes.status);
+        }
+      } catch (err) {
+        console.error("Laravel lead creation failed:", err.message);
+      }
+    })();
+
+    const emailPromise = Promise.all([transporter.sendMail({
       from: `"Pine Book Publishing" <sales@pinebookpublishing.com>`,
       to: ["sales@pinebookpublishing.com", "pinebookpublishing@gmail.com"],
       subject: `📧 New ${formType || "Contact"} Form - ${name}`,
       html: adminHtmlContent,
-    });
-
-    console.log("✅ Admin email sent:", adminInfo.messageId);
-
-    // Send user email
-    const userInfo = await transporter.sendMail({
+    }), transporter.sendMail({
       from: `"Pine Book Publishing" <sales@pinebookpublishing.com>`,
       to: email,
-      subject: `Thank You for Contacting Pine Book Publishing`,
+      subject: isPublishingOfferPopup
+        ? `Your 50% Discount is Reserved - Pine Book Publishing`
+        : `Thank You for Contacting Pine Book Publishing`,
       html: userHtmlContent,
-    });
+    })]);
 
+    const [[adminInfo, userInfo]] = await Promise.all([emailPromise, leadPromise]);
+    console.log("✅ Admin email sent:", adminInfo.messageId);
     console.log("✅ User thank you email sent:", userInfo.messageId);
-
-    // 🔁 Send lead to Laravel CRM (MUST be before return)
-    try {
-      const leadPayload = {
-        name,
-        email,
-        phone,
-        message: msg || "Website signup form",
-      };
-
-      const laravelRes = await fetch(
-        `${process.env.LARAVEL_API_URL}/api/leads/from-website`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json",
-          },
-          body: JSON.stringify(leadPayload),
-        }
-      );
-
-      const laravelText = await laravelRes.text();
-      console.log("📩 Laravel raw response:", laravelText);
-
-    } catch (err) {
-      console.error("⚠️ Laravel lead creation failed:", err.message);
-    }
-
-    // ✅ NOW return
     return res.status(200).json({
       success: true,
       message: "Emails sent successfully",
