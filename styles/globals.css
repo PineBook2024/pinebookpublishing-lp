@@ -3500,6 +3500,14 @@ body #zsiq_chat_wrap:not(.attach-preview):not(.mobile) {
   color: #000;
 }
 
+.book-publishing-offer-page .bundle-comparison-chart tbody {
+  display: table-row-group;
+  color: #17212b;
+  line-height: normal;
+  padding: 0;
+  font-weight: 400;
+}
+
 .bundle-comparison-chart .chart-header-custom th {
   /* background: #0d0f38; */
   color: #fff;

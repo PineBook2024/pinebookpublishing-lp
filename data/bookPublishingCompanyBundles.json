@@ -1,0 +1,743 @@
+{
+  "publishing": {
+    "packages": [
+      {
+        "name": "Basic Package",
+        "originalPrice": "$700",
+        "price": "$349 USD",
+        "groups": [
+          {
+            "title": "Preparing Your Manuscript",
+            "items": [
+              "Editorial Support",
+              "Proofreading",
+              "Typesetting",
+              "Layout Adjustment",
+              "Basic Formatting",
+              "2 Revisions Per Draft"
+            ]
+          },
+          {
+            "title": "Book Publishing",
+            "items": [
+              "Account Creation",
+              "Account Verification",
+              "Account Optimization",
+              "Available on Kindle",
+              "eBook Format"
+            ]
+          },
+          {
+            "title": "Guarantees",
+            "items": [
+              "No Royalties Share",
+              "100% Ownership Rights",
+              "100% Satisfaction"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Start Up Package",
+        "originalPrice": "$2,000",
+        "price": "$999 USD",
+        "groups": [
+          {
+            "title": "Preparing Your Manuscript",
+            "items": [
+              "Editorial Support",
+              "Proofreading",
+              "Typesetting",
+              "Layout Adjustment",
+              "Publishing Standard Formatting",
+              "3 Revisions Per Draft"
+            ]
+          },
+          {
+            "title": "Designing your Cover",
+            "items": [
+              "Graphic OR Illustrated Design",
+              "Cover Layout",
+              "Cover Formatting",
+              "Front, Back & Spine"
+            ]
+          },
+          {
+            "title": "Book Publishing",
+            "items": [
+              "Account Creation",
+              "Account Verification",
+              "Account Optimization",
+              "Available on Amazon & Kindle",
+              "eBook Format",
+              "Paperback Format"
+            ]
+          },
+          {
+            "title": "Guarantees",
+            "items": [
+              "No Royalties Share",
+              "100% Ownership Rights",
+              "100% Satisfaction"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Standard Package",
+        "originalPrice": "$3,000",
+        "price": "$1499 USD",
+        "groups": [
+          {
+            "title": "Preparing Your Manuscript",
+            "items": [
+              "Editorial Support",
+              "Proofreading",
+              "Typesetting",
+              "Layout Adjustment",
+              "Publishing Standard Formatting",
+              "5 Revisions Per Draft"
+            ]
+          },
+          {
+            "title": "Designing your Cover",
+            "items": [
+              "Graphic OR Illustrated Design",
+              "Cover Layout",
+              "Cover Formatting",
+              "Front, Back & Spine",
+              "ISBN + Barcode (2X)"
+            ]
+          },
+          {
+            "title": "Book Publishing",
+            "items": [
+              "Account Creation",
+              "Account Verification",
+              "Account Optimization",
+              "Available on Amazon & Kindle",
+              "Available on Barnes & Noble",
+              "eBook Format",
+              "Paperback Format",
+              "Hardcover Format"
+            ]
+          },
+          {
+            "title": "Guarantees",
+            "items": [
+              "No Royalties Share",
+              "100% Ownership Rights",
+              "100% Satisfaction"
+            ]
+          }
+        ]
+      }
+    ],
+    "comparison": [
+      [
+        "Preparing Your Manuscript"
+      ],
+      [
+        "Editorial Support",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Proofreading",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Typesetting",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Layout Adjustment",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Basic Formatting",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Publishing Standard Formatting",
+        "❌",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Revisions Per Draft",
+        "2",
+        "3",
+        "5"
+      ],
+      [
+        "Preparing your Book Cover"
+      ],
+      [
+        "Graphic OR Illustrated Design",
+        "❌",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Cover Layout",
+        "❌",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Cover Formatting",
+        "❌",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Front, Back & Spine",
+        "❌",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "ISBN + Barcode (2X)",
+        "❌",
+        "❌",
+        "✔️"
+      ],
+      [
+        "Preparing for Print and Distribution"
+      ],
+      [
+        "Account Creation",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Account Verification",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Account Optimization",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Kindle",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Amazon",
+        "❌",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Barnes and Noble",
+        "❌",
+        "❌",
+        "✔️"
+      ],
+      [
+        "eBook Format",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Paperback Format",
+        "❌",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Hardcover Format",
+        "❌",
+        "❌",
+        "✔️"
+      ],
+      [
+        "Guarantees"
+      ],
+      [
+        "No Royalties Share",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "100% Ownership Rights",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "100% Satisfaction",
+        "✔️",
+        "✔️",
+        "✔️"
+      ]
+    ]
+  },
+  "marketing": {
+    "packages": [
+      {
+        "name": "Expert Package",
+        "originalPrice": "$7,000",
+        "price": "$3,499 USD",
+        "groups": [
+          {
+            "title": "Preparing Your Manuscript",
+            "items": [
+              "Editorial Support",
+              "Proofreading",
+              "Typesetting",
+              "Layout Adjustment",
+              "Publishing Standard Formatting",
+              "5 Revisions Per Draft"
+            ]
+          },
+          {
+            "title": "Designing your Cover",
+            "items": [
+              "Graphic OR Illustrated Design",
+              "Cover Layout",
+              "Cover Formatting",
+              "Front, Back & Spine",
+              "ISBN + Barcode (2X)"
+            ]
+          },
+          {
+            "title": "Book Publishing",
+            "items": [
+              "Account Creation",
+              "Account Verification",
+              "Account Optimization",
+              "Available on Amazon & Kindle",
+              "Available on Barnes & Noble",
+              "Available on Google Books",
+              "eBook Format",
+              "Paperback Format",
+              "Hardcover Format"
+            ]
+          },
+          {
+            "title": "Online Presence",
+            "items": [
+              "3 - 5 Page Authors Website",
+              "1 - Year Domain & Hosting",
+              "30 - 60 Seconds Book Trailer"
+            ]
+          },
+          {
+            "title": "Guarantees",
+            "items": [
+              "No Royalties Share",
+              "100% Ownership Rights",
+              "100% Satisfaction"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Premium Package",
+        "originalPrice": "$15,000",
+        "price": "$7,499 USD",
+        "groups": [
+          {
+            "title": "Preparing Your Manuscript",
+            "items": [
+              "Editorial Support",
+              "Proofreading",
+              "Typesetting",
+              "Layout Adjustment",
+              "Publishing Standard Formatting",
+              "5 Revisions Per Draft"
+            ]
+          },
+          {
+            "title": "Designing your Cover",
+            "items": [
+              "Graphic OR Illustrated Design",
+              "Cover Layout",
+              "Cover Formatting",
+              "Front, Back & Spine",
+              "ISBN + Barcode (2X)"
+            ]
+          },
+          {
+            "title": "Book Publishing",
+            "items": [
+              "Account Creation",
+              "Account Verification",
+              "Account Optimization",
+              "Available on Amazon & Kindle",
+              "Available on Barnes & Noble",
+              "Available on Google Books",
+              "Available on Smashwords",
+              "eBook Format",
+              "Paperback Format",
+              "Hardcover Format"
+            ]
+          },
+          {
+            "title": "12 Months Brand Marketing",
+            "items": [
+              "Logo Design (Complimentary)",
+              "3 - 5 Page Authors Website",
+              "1 - Year Domain & Hosting",
+              "30 - 60 Seconds Book Trailer",
+              "Organic Google Marketing",
+              "Social Media Marketing (Facebook, Instagram & Twitter)"
+            ]
+          },
+          {
+            "title": "Guarantees",
+            "items": [
+              "No Royalties Share",
+              "100% Ownership Rights",
+              "100% Satisfaction"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Enterprise Package",
+        "originalPrice": "$25,000",
+        "price": "$12,499 USD",
+        "groups": [
+          {
+            "title": "Preparing Your Manuscript",
+            "items": [
+              "Editorial Support",
+              "Proofreading",
+              "Typesetting",
+              "Layout Adjustment",
+              "Publishing Standard Formatting",
+              "5 Revisions Per Draft"
+            ]
+          },
+          {
+            "title": "Designing your Cover",
+            "items": [
+              "Graphic OR Illustrated Design",
+              "Cover Layout",
+              "Cover Formatting",
+              "Front, Back & Spine",
+              "ISBN + Barcode (2X)"
+            ]
+          },
+          {
+            "title": "Book Publishing",
+            "items": [
+              "Account Creation",
+              "Account Verification",
+              "Account Optimization",
+              "Available on Amazon & Kindle",
+              "Available on Barnes & Noble",
+              "Available on Google Books",
+              "Available on Smashwords",
+              "Available on Draft2Digital",
+              "Available on ACX",
+              "eBook Format",
+              "Paperback Format",
+              "Hardcover Format",
+              "Audiobook Format"
+            ]
+          },
+          {
+            "title": "24 Months Brand Marketing",
+            "items": [
+              "Logo Design (Complimentary)",
+              "3 - 5 Page Authors Website",
+              "2 - Year Domain & Hosting",
+              "60 - 90 Seconds Video Trailer",
+              "Organic Google Marketing",
+              "Blogs & Article Postings",
+              "Press Releases (150+ Platforms)",
+              "Social Media Marketing (Facebook, Instagram, Twitter, YouTube, TikTok)"
+            ]
+          },
+          {
+            "title": "Guarantees",
+            "items": [
+              "No Royalties Share",
+              "100% Ownership Rights",
+              "100% Satisfaction"
+            ]
+          }
+        ]
+      }
+    ],
+    "comparison": [
+      [
+        "Preparing Your Manuscript"
+      ],
+      [
+        "Editorial Support",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Proofreading",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Typesetting",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Layout Adjustment",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Basic Formatting",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Publishing Standard Formatting",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Revisions Per Draft",
+        "5",
+        "5",
+        "5"
+      ],
+      [
+        "Preparing your Book Cover"
+      ],
+      [
+        "Graphic OR Illustrated Design",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Cover Layout",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Cover Formatting",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Front, Back & Spine",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "ISBN + Barcode (2X)",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Preparing for Print and Distribution"
+      ],
+      [
+        "Account Creation",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Account Verification",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Account Optimization",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Kindle",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Amazon",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Barnes and Noble",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Google Books",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Smashwords",
+        "❌",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Draft2Digital",
+        "❌",
+        "❌",
+        "✔️"
+      ],
+      [
+        "ACX",
+        "❌",
+        "❌",
+        "✔️"
+      ],
+      [
+        "eBook Format",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Paperback Format",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Hardcover Format",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Audiobook Format",
+        "❌",
+        "❌",
+        "✔️"
+      ],
+      [
+        "Guarantees"
+      ],
+      [
+        "No Royalties Share",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "100% Ownership Rights",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "100% Satisfaction",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "Online Presence"
+      ],
+      [
+        "Author Website",
+        "3-5 Pages",
+        "3-5 Pages",
+        "3-5 Pages"
+      ],
+      [
+        "Domain & Hosting",
+        "1 Year",
+        "1 Year",
+        "2 Year"
+      ],
+      [
+        "Marketing & Branding"
+      ],
+      [
+        "Book Trailer",
+        "30-60 Seconds",
+        "30-60 Seconds",
+        "60-90 Seconds"
+      ],
+      [
+        "Social Media Marketing",
+        "❌",
+        "3 Platforms",
+        "6 Platforms"
+      ],
+      [
+        "Organic Google Marketing",
+        "❌",
+        "6 Months",
+        "12 Months"
+      ],
+      [
+        "Blog & Article Posting",
+        "❌",
+        "❌",
+        "✔️"
+      ],
+      [
+        "Press Releases",
+        "❌",
+        "❌",
+        "150+ Platforms"
+      ],
+      [
+        "Guarantees"
+      ],
+      [
+        "100% Royalties",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "100% Ownership Rights",
+        "✔️",
+        "✔️",
+        "✔️"
+      ],
+      [
+        "100% Satisfaction",
+        "✔️",
+        "✔️",
+        "✔️"
+      ]
+    ]
+  }
+}

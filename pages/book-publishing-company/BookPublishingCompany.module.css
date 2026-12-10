@@ -605,130 +605,55 @@
 }
 
 .platformLogos {
+  width: 100%;
+  margin: 22px auto 0;
+  overflow: hidden;
+}
+
+.platformTrack {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  width: min(1320px, 100%);
-  margin: 22px auto 0;
+  width: max-content;
+  animation: platformMarquee 28s linear infinite;
+  will-change: transform;
+}
+
+.platformSet {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 56px;
+  padding-right: 56px;
 }
 
 .platformLogo {
   display: flex;
-  flex: 0 0 132px;
+  flex: 0 0 120px;
   align-items: center;
   justify-content: center;
-  width: 132px;
-  height: 52px;
-  background: rgba(255, 255, 255, .58);
-  color: #a3a5a4;
-  white-space: nowrap;
+  width: 120px;
+  height: 72px;
 }
 
-.amazonLogo {
-  background: transparent;
-}
-
-.amazonLogo > span {
-  position: relative;
-  color: #777b7a;
-  font-family: Arial, sans-serif;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: -.09em;
-}
-
-.amazonLogo > span::after {
-  position: absolute;
-  bottom: -3px;
-  left: 17px;
-  width: 29px;
-  height: 6px;
-  border-bottom: 2px solid #9b9d9a;
-  border-radius: 50%;
-  content: "";
-  transform: rotate(-8deg);
-}
-
-.amazonLogo > span span {
-  color: #bbbcba;
-  font-weight: 400;
-  letter-spacing: -.06em;
-}
-
-.googleLogo {
-  color: #aeb0ad;
-  font-family: Arial, sans-serif;
-  font-size: 14px;
-  letter-spacing: -.045em;
-}
-
-.scribdLogo {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-family: Arial, sans-serif;
-  font-size: 16px;
-  letter-spacing: .14em;
-}
-
-.scribdLogo span {
-  font-size: 20px;
-  letter-spacing: 0;
-}
-
-.smashwordsLogo {
-  width: 110px;
+.platformLogo img {
+  display: block;
+  width: auto;
+  max-width: 120px;
   height: auto;
-  filter: grayscale(1);
-  opacity: .43;
+  max-height: 56px;
+  object-fit: contain;
 }
 
-.draftLogo {
-  width: 108px;
-  height: auto;
-  filter: grayscale(1);
-  opacity: .45;
+.platformLogos:hover .platformTrack {
+  animation-play-state: paused;
 }
 
-.createSpaceLogo {
-  position: relative;
-  color: #a5a7a5;
-  font-family: Arial, sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: -.04em;
+@keyframes platformMarquee {
+  to { transform: translateX(calc(-100% / 3)); }
 }
 
-.createSpaceLogo span {
-  font-weight: 400;
-}
-
-.createSpaceLogo small {
-  position: absolute;
-  right: 22px;
-  bottom: -13px;
-  font-size: 19px;
-  transform: rotate(-15deg);
-}
-
-.blurbLogo {
-  padding: 0 5px 2px;
-  background: #aeaeac;
-  color: #fff;
-  font-family: Arial, sans-serif;
-  font-size: 30px;
-  font-weight: 800;
-  letter-spacing: -.07em;
-  line-height: 1;
-}
-
-.kitabooLogo {
-  color: #a4a6a5;
-  font-family: Arial, sans-serif;
-  font-size: 16px;
-  font-weight: 400;
-  letter-spacing: -.045em;
+@media (prefers-reduced-motion: reduce) {
+  .platformTrack { animation: none; }
 }
 
 .formatList {
@@ -839,16 +764,24 @@
   line-height: 29px;
 }
 
-.coverGrid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 17px 16px;
-  margin-top: 41px;
+.coverMarquee { display: grid; gap: 17px; margin-top: 41px; }
+.coverMarqueeRow { overflow: hidden; }
+.coverTrack { display: flex; width: max-content; animation: coverScroll 48s linear infinite; }
+.coverTrackReverse { animation-name: coverScrollReverse; animation-duration: 53s; }
+.coverMarquee:hover .coverTrack,
+.coverMarquee:focus-within .coverTrack { animation-play-state: paused; }
+.coverSet { display: flex; flex: none; gap: 16px; padding-right: 16px; }
+@keyframes coverScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes coverScrollReverse { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .coverMarqueeRow { overflow-x: auto; }
+  .coverTrack { animation: none; }
+  .coverSet[aria-hidden="true"] { display: none; }
 }
 
 .coverTile {
   position: relative;
-  justify-self: center;
+  flex: none;
   width: 132px;
   height: 200px;
   overflow: hidden;
@@ -865,6 +798,8 @@
   object-fit: cover;
   transition: transform .2s ease;
 }
+
+.coverTile img.coverFullWrap { object-position: right center; }
 
 .coverTile:hover,
 .coverTile:focus-within {
@@ -2906,11 +2841,7 @@
 }
 
 @media (max-width: 1400px) {
-  .platformLogos { width: min(1150px, 100%); }
-  .platformLogo { flex-basis: 110px; width: 110px; height: 44px; }
-  .smashwordsLogo { width: 92px; }
-  .draftLogo { width: 91px; }
-  .blurbLogo { font-size: 24px; }
+  .platformLogos { width: 100%; }
 }
 
 @media (max-width: 1200px) {
@@ -2964,10 +2895,9 @@
   .formCard { width: 100%; }
   .platformInner, .statsGrid { width: min(100% - 48px, 640px); }
   .platformStrip { height: auto; min-height: 201px; padding-bottom: 35px; }
-  .platformLogos { display: grid; grid-template-columns: repeat(4, 1fr); justify-items: center; gap: 12px; padding: 0; }
-  .platformLogo { flex-basis: auto; width: 100%; max-width: 110px; }
+  .platformSet { gap: 36px; padding-right: 36px; }
   .formatList { flex-wrap: wrap; }
-  .coverGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .coverMarquee { margin-top: 34px; }
   .portfolioCtaActions { flex-wrap: wrap; }
   .authorVoicesInner { width: min(100% - 48px, 750px); }
   .authorVoicesInner h2 { font-size: clamp(34px, 5vw, 45px); }
@@ -3039,7 +2969,7 @@
   .platformInner, .statsGrid { width: min(100% - 32px, 528px); }
   .platformStrip { margin-top: 40px; }
   .platformInner { padding-top: 30px; }
-  .platformLogos { grid-template-columns: repeat(2, 1fr); }
+  .platformSet { gap: 24px; padding-right: 24px; }
   .formatList { gap: 7px; }
   .formatList li { font-size: 11px; }
   .statsSection { min-height: 0; padding-bottom: 45px; }
@@ -3050,7 +2980,7 @@
   .portfolioInner { width: min(100% - 32px, 528px); }
   .portfolioInner h2 { font-size: clamp(28px, 7vw, 40px); }
   .portfolioIntro { font-size: 15px !important; line-height: 24px; }
-  .coverGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px; margin-top: 28px; }
+  .coverMarquee { gap: 16px; margin-top: 28px; }
   .coverTile { height: 200px; }
   .coverTile img { width: min(100%, 132px); height: 200px; }
   .portfolioCta { margin-top: 30px; padding: 20px; }

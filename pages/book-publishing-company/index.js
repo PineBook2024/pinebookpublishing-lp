@@ -1,8 +1,9 @@
 import Head from "next/head";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Book, Check, ChevronLeft, ChevronRight, Clock3, Gift, Globe2, Headphones, Loader, LockKeyhole, Menu, MessageCircle, PenLine, Phone, Play, Rocket, Search, Shield, Volume2, X } from "lucide-react";
+import { ArrowRight, Book, Check, ChevronLeft, ChevronRight, Clock3, Gift, Headphones, Loader, LockKeyhole, Menu, MessageCircle, PenLine, Phone, Play, Rocket, Search, Shield, Volume2, X } from "lucide-react";
 import BrandFooterBook from "../components/BrandFooterBook";
+import BookPublishingCompanyBundles from "../../components/BookPublishingCompanyBundles";
 import styles from "./BookPublishingCompany.module.css";
 
 const navigation = [
@@ -11,6 +12,17 @@ const navigation = [
   ["Packages", "#packages"],
   ["How it works", "#how-it-works"],
   ["FAQ", "#faq"],
+];
+
+const publishingPlatforms = [
+  { name: "Smashwords", src: "/images/Smashwords.png" },
+  { name: "Barnes & Noble", src: "/images/Barnes-and-Noble.png" },
+  { name: "Google Books", src: "/images/Google-Books.png" },
+  { name: "Draft2Digital", src: "/images/Draft2digital.png" },
+  { name: "Amazon", src: "/images/logo5.png" },
+  { name: "Lulu", src: "/images/logo6.png" },
+  { name: "Books-A-Million", src: "/images/logo7.png" },
+  { name: "Kobo", src: "/images/logo8.png" },
 ];
 
 const benefits = [
@@ -40,6 +52,29 @@ const publishedCovers = [
   author,
   category,
 }));
+
+// These are the ten covers shown in Book Cover Design on /book-publishing-offer.
+const offerDesignCovers = [
+  ["Chhavyvann So 2-01.png", "Silent Fear", "Chhavyvann So", "MEMOIR"],
+  ["full cover-01 (1).png", "I Am a Boy", "Pamela Avis Harry", "CHILDREN'S BOOKS"],
+  ["Hardcover lulu.png", "Imposter Syndrome", "Dr. Joshan A. Flowers", "PERSONAL GROWTH"],
+  ["Katie Loftis (Book 2) PB 2.png", "Dirt Is Forever Deadly", "Katie Loftis", "FICTION"],
+  ["PAPERBACK-01.png", "Free Yourself From Pain", "Lesvi Ferrel", "HEALTH & WELLNESS"],
+  ["PAPERBACK-4 compressed.png", "What More?", "Jeff Ramin", "MEMOIR"],
+  ["Vikki LeBeau PB 3.png", "Cancer Deception", "Vikki LeBeau", "HEALTH & WELLNESS"],
+  ["Jean Bosco N. Ruhashya Full cover.png", "Surviving the Double Genocide", "Jean Bosco N. Ruhashya", "MEMOIR"],
+  ["Doris.jpg", "Hot? Cold? Heaven or Hell Bound?", "Eugene Hicks", "FAITH & SPIRITUALITY"],
+  ["PB-cover-portrait.jpg", "Embracing My Grace Place", "S. Grace Love", "FAITH & SPIRITUALITY"],
+].map(([filename, title, author, category]) => ({
+  src: `/brand-img/${filename}`,
+  title,
+  author,
+  category,
+  fullWrap: filename !== "PB-cover-portrait.jpg",
+}));
+
+const allPublishedCovers = [...publishedCovers, ...offerDesignCovers];
+const coverRows = [allPublishedCovers.slice(0, 12), allPublishedCovers.slice(12)];
 
 const authorTestimonials = [
   {
@@ -76,68 +111,6 @@ const authorTestimonials = [
     description: "Katie shares her book and her publishing experience.",
     poster: "/brand-img/book-publishing-company/testimonials/v3-poster.jpg",
     videoUrl: "/images/v3.mp4",
-  },
-];
-
-const publishingPackages = [
-  {
-    name: "Rapid Publishing",
-    description: "The fastest route to a live Amazon listing.",
-    platform: "Amazon KDP",
-    platformDescription: "The single largest book retailer in the world.",
-    features: [
-      "eBook, paperback and hardcover",
-      "Proofreading",
-      "Editing",
-      "Formatting",
-      "Book cover design",
-      "Finalized digital files",
-      "Shared Project Manager",
-    ],
-    action: "See if this fits",
-  },
-  {
-    name: "Professional Publishing",
-    description: "A fully produced book, listed across the major stores.",
-    badge: "MOST POPULAR",
-    platform: "The top 6 platforms",
-    platformDescription: "Amazon Kindle, Barnes & Noble and four more.",
-    features: [
-      "eBook, paperback and hardcover",
-      "Proofreading",
-      "Editing",
-      "Formatting",
-      "Typesetting and layout set to publishing standards",
-      "Author and book profiles",
-      "Book cover design",
-      "ISBN and barcode",
-      "Retail distribution setup",
-      "Keywords and categories",
-      "Dedicated project manager",
-    ],
-    action: "Talk this through",
-    featured: true,
-  },
-  {
-    name: "Premium Publishing",
-    description: "Everything produced, everywhere listed, and a launch plan.",
-    badge: "WIDEST REACH",
-    platform: "20+ bestselling platforms",
-    platformDescription: "Every store that matters for your genre.",
-    features: [
-      "eBook, paperback and hardcover",
-      "Proofreading",
-      "Developmental editing",
-      "Formatting",
-      "Typesetting and layout set to publishing standards",
-      "Author and book profiles",
-      "Book cover design",
-      "ISBN and barcode",
-      "Wide distribution setup",
-      "A+ content and ads",
-      "Launch plan",
-    ],
-    action: "Start the conversation",
   },
 ];
 
@@ -475,15 +448,18 @@ get the support they need throughout the process.</p>
       <section className={styles.platformStrip} aria-labelledby="publishing-platforms-heading">
         <div className={styles.platformInner}>
           <h2 id="publishing-platforms-heading">PUBLISH EVERYWHERE READERS BUY</h2>
-          <div className={styles.platformLogos} aria-label="Publishing platforms">
-            <div className={`${styles.platformLogo} ${styles.amazonLogo}`} aria-label="Amazon Kindle"><span>amazon<span>kindle</span></span></div>
-            <div className={styles.platformLogo}><span className={styles.googleLogo}>Google Books</span></div>
-            <div className={styles.platformLogo}><span className={styles.scribdLogo}><span aria-hidden="true">◉</span> SCRIBD</span></div>
-            <div className={styles.platformLogo}><img className={styles.smashwordsLogo} src="/images/Smashwords.png" alt="Smashwords" /></div>
-            <div className={styles.platformLogo}><img className={styles.draftLogo} src="/images/Draft2digital.png" alt="Draft2Digital" /></div>
-            <div className={styles.platformLogo}><span className={styles.createSpaceLogo}>create<span>space</span><small>⌣</small></span></div>
-            <div className={styles.platformLogo}><span className={styles.blurbLogo}>blurb</span></div>
-            <div className={styles.platformLogo}><span className={styles.kitabooLogo}>KITABOO</span></div>
+          <div className={styles.platformLogos} role="group" aria-label="Publishing platforms">
+            <div className={styles.platformTrack}>
+              {[0, 1, 2].map((group) => (
+                <div className={styles.platformSet} key={group} aria-hidden={group > 0}>
+                  {publishingPlatforms.map((platform) => (
+                    <div className={styles.platformLogo} key={platform.name}>
+                      <img src={platform.src} alt={group === 0 ? platform.name : ""} />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
           <ul className={styles.formatList} aria-label="Available book formats">
             <li>Kindle eBook</li>
@@ -509,17 +485,27 @@ get the support they need throughout the process.</p>
           <div className={styles.portfolioEyebrow}><span />Covers We Have Put on Shelf</div>
           <h2 id="published-work-title">A LOOK AT OUR BOOK COVERS</h2>
           <p className={styles.portfolioIntro}>Here are some of the covers we've designed for our authors, across a range of genres and styles.</p>
-          <div className={styles.coverGrid}>
-            {publishedCovers.map((cover) => (
-              <div className={styles.coverTile} key={cover.src}>
-                <img src={cover.src} alt={cover.title} width="132" height="200" loading="lazy" />
-                <div className={styles.coverOverlay}>
-                  <span className={styles.coverCategory}>{cover.category}</span>
-                  <strong className={styles.coverTitle}>{cover.title}</strong>
-                  <span className={styles.coverAuthor}>{cover.author}</span>
-                  <a className={styles.coverStoryLink} href="#" onClick={(event) => event.preventDefault()} aria-label={`Read the author story for ${cover.title}`}>
-                    Read the author&apos;s story <ArrowRight size={11} aria-hidden="true" />
-                  </a>
+          <div className={styles.coverMarquee} aria-label="Book cover design gallery">
+            {coverRows.map((row, rowIndex) => (
+              <div className={styles.coverMarqueeRow} key={rowIndex}>
+                <div className={`${styles.coverTrack} ${rowIndex === 1 ? styles.coverTrackReverse : ""}`}>
+                  {[false, true].map((duplicate) => (
+                    <div className={styles.coverSet} key={duplicate ? "duplicate" : "original"} aria-hidden={duplicate}>
+                      {row.map((cover) => (
+                        <div className={styles.coverTile} key={cover.src}>
+                          <img className={cover.fullWrap ? styles.coverFullWrap : undefined} src={cover.src} alt={duplicate ? "" : `${cover.title} book cover`} width="132" height="200" loading="lazy" />
+                          <div className={styles.coverOverlay}>
+                            <span className={styles.coverCategory}>{cover.category}</span>
+                            <strong className={styles.coverTitle}>{cover.title}</strong>
+                            <span className={styles.coverAuthor}>{cover.author}</span>
+                            <a className={styles.coverStoryLink} href="#" tabIndex={duplicate ? -1 : undefined} onClick={(event) => event.preventDefault()} aria-label={`Read the author story for ${cover.title}`}>
+                              Read the author&apos;s story <ArrowRight size={11} aria-hidden="true" />
+                            </a>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ))}
                 </div>
               </div>
             ))}
@@ -597,51 +583,7 @@ Publishing.</p>
         </div>
       </section>
 
-      <section className={styles.packagesSection} id="packages" aria-labelledby="packages-title">
-        <div className={styles.packagesInner}>
-          <div className={styles.portfolioEyebrow}><span />PUBLISHING PACKAGES</div>
-          <h2 id="packages-title"><span>Publishing Your Book</span></h2>
-          <p className={styles.packagesIntro}>We offer packages that cover different parts of the publishing process, including editing,
-proofreading, cover design, formatting, and publication. Have a look at what's included in each
-package and see which services you need.</p>
-          <div className={styles.packagesGrid}>
-            {publishingPackages.map((publishingPackage) => (
-              <article className={`${styles.packageCard} ${publishingPackage.featured ? styles.packageCardFeatured : ""}`} key={publishingPackage.name}>
-                <div className={styles.packageHeading}>
-                  <div className={styles.packageTitleRow}>
-                    <h3>{publishingPackage.featured ? <>Professional<br />Publishing</> : publishingPackage.name}</h3>
-                    {publishingPackage.badge && <span className={styles.packageBadge}>{publishingPackage.badge}</span>}
-                  </div>
-                  <p>{publishingPackage.description}</p>
-                </div>
-                <div className={styles.packagePlatform}>
-                  <span className={styles.packagePlatformIcon}><Globe2 size={17} aria-hidden="true" /></span>
-                  <div>
-                    <span className={styles.packagePlatformLabel}>LISTED ON</span>
-                    <strong>{publishingPackage.platform}</strong>
-                    <p>{publishingPackage.platformDescription}</p>
-                  </div>
-                </div>
-                <div className={`${styles.packageFeatureWindow} ${publishingPackage.featured || publishingPackage.badge === "WIDEST REACH" ? styles.packageFeatureWindowScrollable : ""}`}>
-                  <ul className={styles.packageFeatureList} aria-label={`${publishingPackage.name} features`}>
-                    {publishingPackage.features.map((feature) => (
-                      <li key={feature}><span className={styles.packageFeatureCheck}><Check size={11} strokeWidth={2.5} aria-hidden="true" /></span>{feature}</li>
-                    ))}
-                  </ul>
-                </div>
-                <a className={`${styles.packageAction} ${publishingPackage.featured ? styles.packageActionFeatured : ""}`} href="#free-plan" onClick={publishingPackage.featured ? openPlanModal : undefined}>{publishingPackage.action}<ArrowRight size={16} aria-hidden="true" /></a>
-              </article>
-            ))}
-          </div>
-          <div className={styles.packageGuarantees} aria-label="Publishing guarantees">
-            <span><Shield size={16} aria-hidden="true" />100% ownership rights</span>
-            <span><Shield size={16} aria-hidden="true" />100% satisfaction guaranteed</span>
-            <span><Shield size={16} aria-hidden="true" />No hidden charges</span>
-            <span><Shield size={16} aria-hidden="true" />Money-back guarantee</span>
-          </div>
-          <p className={styles.packagesNote}>Not sure which one fits? Send us the manuscript — we&apos;ll tell you which package your book actually needs, and quote it in writing.</p>
-        </div>
-      </section>
+      <BookPublishingCompanyBundles onOpenPlan={openPlanModal} onOpenChat={openChat} />
 
       <section className={styles.writtenReviewsSection} id="written-reviews" aria-labelledby="written-reviews-title">
         <div className={styles.writtenReviewsInner}>
