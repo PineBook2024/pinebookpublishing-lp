@@ -39,16 +39,16 @@ const formatTimePart = (value) =>
 export default function HomePopupNewLp({ respectSchedule = true, openRequest = 0 } = {}) {
   const openOnLoad = false;
   const { submitPopupContactFormScreen } = useHubspotForm();
-  const [offerState, setOfferState] = useState(() => getChristmasOfferState(respectSchedule));
+  const [offerState, setOfferState] = useState({ isActive: false, secondsLeft: 0 });
   const [form, setForm] = useState(initialForm);
-  const [isOpen, setIsOpen] = useState(() => openOnLoad && getChristmasOfferState(respectSchedule).isActive);
-  const [showTab, setShowTab] = useState(() => !openOnLoad && getChristmasOfferState(respectSchedule).isActive);
+  const [isOpen, setIsOpen] = useState(false);
+  const [showTab, setShowTab] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
   const [phoneError, setPhoneError] = useState("");
   const [artworkReady, setArtworkReady] = useState(false);
   const artworkSrc = "/images/CHRISTMAS-POPUP.jpg";
-  const previousActiveRef = useRef(offerState.isActive);
+  const previousActiveRef = useRef(false);
 
   useEffect(() => {
     if (!openRequest || !getChristmasOfferState(respectSchedule).isActive) return;
@@ -72,8 +72,8 @@ export default function HomePopupNewLp({ respectSchedule = true, openRequest = 0
         setIsOpen(false);
         setShowTab(false);
       } else if (!previousActiveRef.current) {
-        setIsOpen(openOnLoad);
-        setShowTab(!openOnLoad);
+        setIsOpen(openOnLoad || openRequest > 0);
+        setShowTab(!openOnLoad && !openRequest);
       }
 
       previousActiveRef.current = nextOfferState.isActive;
@@ -83,7 +83,7 @@ export default function HomePopupNewLp({ respectSchedule = true, openRequest = 0
     const timer = setInterval(updateOffer, 1000);
 
     return () => clearInterval(timer);
-  }, [openOnLoad, respectSchedule]);
+  }, [openOnLoad, openRequest, respectSchedule]);
 
   useEffect(() => {
     if (!offerState.isActive) return undefined;
