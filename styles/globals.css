@@ -8108,6 +8108,14 @@ header#navbar.brand-navbar.fixed-top .brand-navbar-inner {
   height: 100%;
   cursor: pointer;
   opacity: 0;
+  color: #172033;
+  background-color: #fff;
+  color-scheme: light;
+}
+
+.country-phone-country select option {
+  color: #172033;
+  background-color: #fff;
 }
 
 .country-phone-chevron {
