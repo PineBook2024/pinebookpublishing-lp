@@ -5,6 +5,7 @@ import { ArrowRight, Book, Check, ChevronLeft, ChevronRight, Clock3, Gift, Headp
 import BrandFooterBook from "../components/BrandFooterBook";
 import BookPublishingCompanyBundles from "../../components/BookPublishingCompanyBundles";
 import styles from "./BookPublishingCompany.module.css";
+import CountryPhoneInput from "../../components/CountryPhoneInput";
 
 const navigation = [
   ["Our Client Reviews", "#written-reviews"],
@@ -235,6 +236,7 @@ export default function BookPublishingCompanyPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  const [phones, setPhones] = useState({ hero: "", final: "", modal: "" });
   const [formMessage, setFormMessage] = useState("");
   const [finalSubmitting, setFinalSubmitting] = useState(false);
   const [finalFormMessage, setFinalFormMessage] = useState("");
@@ -246,6 +248,21 @@ export default function BookPublishingCompanyPage() {
   const modalNameRef = useRef(null);
   const testimonialViewportRef = useRef(null);
   const testimonialVideoRefs = useRef({});
+  const coverDialogRef = useRef(null);
+  const [activeCover, setActiveCover] = useState(null);
+
+  useEffect(() => {
+    if (!activeCover) return;
+    const dialog = coverDialogRef.current;
+    const previousOverflow = document.body.style.overflow;
+    dialog.showModal();
+    document.body.style.overflow = "hidden";
+    return () => {
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [activeCover]);
+
   const [activeTestimonialVideo, setActiveTestimonialVideo] = useState(null);
   const [testimonialArrows, setTestimonialArrows] = useState({ previous: false, next: true });
 
@@ -293,7 +310,7 @@ export default function BookPublishingCompanyPage() {
         return;
       }
       if (event.key !== "Tab") return;
-      const focusable = Array.from(modalPanelRef.current?.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])') || []);
+      const focusable = Array.from(modalPanelRef.current?.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled])') || []);
       if (!focusable.length) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
@@ -338,6 +355,7 @@ export default function BookPublishingCompanyPage() {
       if (!response.ok) throw new Error("We couldn't send your request. Please call us instead.");
       setMessage(formKind === "final" ? "Thanks! We'll be in touch about your strategy call." : "Thanks! We'll be in touch with your free plan.");
       form.reset();
+      setPhones((current) => ({ ...current, [formKind]: "" }));
     } catch (error) {
       setMessage(error.message || "We couldn't send your request. Please call us instead.");
     } finally {
@@ -347,6 +365,13 @@ export default function BookPublishingCompanyPage() {
 
   return (
     <div className={styles.page}>
+      <dialog ref={coverDialogRef} className={styles.coverDialog} aria-label={activeCover ? activeCover.title + " book cover preview" : "Book cover preview"} onClose={() => setActiveCover(null)} onClick={(event) => { if (event.target === event.currentTarget) setActiveCover(null); }}>
+        {activeCover && <div className={styles.coverPreview}>
+          <button type="button" className={styles.coverPreviewClose} aria-label="Close book cover preview" onClick={() => setActiveCover(null)} autoFocus><X size={24} /></button>
+          <img src={activeCover.src} alt={activeCover.title + " full book cover"} />
+          <p>{activeCover.title}</p>
+        </div>}
+      </dialog>
       <Head>
         <title>Book Publishing Company | Pine Book Publishing</title>
         <meta name="description" content="Professional book editing, design, publishing and Amazon launch support for authors." />
@@ -400,7 +425,7 @@ export default function BookPublishingCompanyPage() {
               <input id="book-author-name" name="name" autoComplete="name" placeholder="Your name" required />
               <div className={styles.formRow}>
                 <div><label className={styles.visuallyHidden} htmlFor="book-author-email">Email address</label><input id="book-author-email" name="email" type="email" autoComplete="email" placeholder="Email address" required /></div>
-                <div><label className={styles.visuallyHidden} htmlFor="book-author-phone">Phone number</label><input id="book-author-phone" name="phone" type="tel" autoComplete="tel" placeholder="Phone number" required /></div>
+                <div><label className={styles.visuallyHidden} htmlFor="book-author-phone">Phone number</label><CountryPhoneInput id="book-author-phone" name="phone" value={phones.hero} onChange={(event) => setPhones((current) => ({ ...current, hero: event.target.value }))} wrapperClassName={styles.countryPhone} placeholder="Phone number" required /></div>
               </div>
               <label className={styles.visuallyHidden} htmlFor="book-author-message">Tell us about your book</label>
               <textarea id="book-author-message" name="message" placeholder="Message — genre, length, where your book is right now" rows="4" required />
@@ -435,13 +460,6 @@ export default function BookPublishingCompanyPage() {
               ))}
             </div>
           </div>
-          <ul className={styles.formatList} aria-label="Available book formats">
-            <li>Kindle eBook</li>
-            <li>Paperback</li>
-            <li>Hardcover</li>
-            <li>Audiobook</li>
-            <li>Kindle Unlimited</li>
-          </ul>
         </div>
       </section>
 
@@ -466,17 +484,17 @@ export default function BookPublishingCompanyPage() {
                   {[0, 1, 2].map((copyIndex) => (
                     <div className={styles.coverSet} key={copyIndex} aria-hidden={copyIndex > 0}>
                       {row.map((cover) => (
-                        <div className={styles.coverTile} key={cover.src}>
+                        <button type="button" className={styles.coverTile} key={cover.src} tabIndex={copyIndex > 0 ? -1 : 0} aria-label={`View ${cover.title} book cover`} onClick={() => setActiveCover(cover)}>
                           <img className={cover.fullWrap ? styles.coverFullWrap : undefined} src={cover.src} alt={copyIndex > 0 ? "" : `${cover.title} book cover`} width="132" height="200" loading="lazy" />
-                          <div className={styles.coverOverlay}>
+                          <span className={styles.coverOverlay}>
                             <span className={styles.coverCategory}>{cover.category}</span>
                             <strong className={styles.coverTitle}>{cover.title}</strong>
                             <span className={styles.coverAuthor}>{cover.author}</span>
-                            <a className={styles.coverStoryLink} href="#" tabIndex={copyIndex > 0 ? -1 : undefined} onClick={(event) => event.preventDefault()} aria-label={`Read the author story for ${cover.title}`}>
-                              Read the author&apos;s story <ArrowRight size={11} aria-hidden="true" />
-                            </a>
-                          </div>
-                        </div>
+                            <span className={styles.coverStoryLink}>
+                              View cover <Search size={11} aria-hidden="true" />
+                            </span>
+                          </span>
+                        </button>
                       ))}
                     </div>
                   ))}
@@ -502,10 +520,10 @@ export default function BookPublishingCompanyPage() {
       <section className={styles.authorVoicesSection} id="author-stories" aria-labelledby="author-stories-title">
         <div className={styles.authorVoicesInner}>
           <div className={styles.portfolioEyebrow}><span />Authors Video Testimonials
-</div>
+          </div>
           <h2 id="author-stories-title">Authors on what it was actually like</h2>
           <p className={styles.authorVoicesIntro}>Take a look at what authors have to say about their experience working with Pine Book
-Publishing.</p>
+            Publishing.</p>
           <div className={styles.testimonialCarousel}>
             <div className={styles.testimonialViewport} ref={testimonialViewportRef} onScroll={updateTestimonialArrows}>
               <div className={styles.testimonialTrack}>
@@ -562,12 +580,12 @@ Publishing.</p>
       <section className={styles.writtenReviewsSection} id="written-reviews" aria-labelledby="written-reviews-title">
         <div className={styles.writtenReviewsInner}>
           <h3><span>REVIEWS</span></h3>
-           <h2 id="written-reviews-title"><span>WHAT AUTHORS SAY ABOUT WORKING WITH
-US</span></h2>
+          <h2 id="written-reviews-title"><span>WHAT AUTHORS SAY ABOUT WORKING WITH
+            US</span></h2>
 
           <p className={styles.writtenReviewsIntro}>Rated
-  <strong> 4.4 out of 5 on Trustpilot.</strong> Here's what some of our authors have shared about their experience.
-</p>
+            <strong> 4.4 out of 5 on Trustpilot.</strong> Here's what some of our authors have shared about their experience.
+          </p>
           <div className={styles.writtenReviewsGrid}>
             {writtenReviews.map((review) => (
               <article className={`${styles.writtenReviewCard} ${review.featured ? styles.writtenReviewCardFeatured : ""}`} key={review.author}>
@@ -588,9 +606,9 @@ US</span></h2>
         <div className={styles.publishingChallengesInner}>
           <div className={styles.portfolioEyebrow}><span />SOUND FAMILIAR?</div>
           <h2 id="publishing-challenges-title"><span>PUBLISHING A BOOK INVOLVES MORE THAN
-WRITING IT</span></h2>
+            WRITING IT</span></h2>
           <p className={styles.publishingChallengesIntro}>Finishing your manuscript is a big step. But before readers can buy your book, there's the cover,
-the inside layout, the publishing setup and a few other things to sort out.</p>
+            the inside layout, the publishing setup and a few other things to sort out.</p>
           <div className={styles.publishingChallengesGrid}>
             {publishingChallenges.map((challenge) => (
               <article className={styles.publishingChallengeCard} key={challenge.title}>
@@ -603,7 +621,7 @@ the inside layout, the publishing setup and a few other things to sort out.</p>
             ))}
           </div>
           <p className={styles.publishingChallengesStatement}>Pine Book Publishing can help with every stage, from preparing your<br /> manuscript and
-designing your cover to publishing and promoting your finished book</p>
+            designing your cover to publishing and promoting your finished book</p>
           <div className={`${styles.portfolioCta} ${styles.publishingChallengesCta}`}>
             <strong>Your book does not have to be one of them.</strong>
             <div className={styles.portfolioCtaActions}>
@@ -777,7 +795,7 @@ designing your cover to publishing and promoting your finished book</p>
               <input id="strategy-author-name" name="name" autoComplete="name" placeholder="Your Name" required />
               <div className={styles.finalFormRow}>
                 <div><label className={styles.visuallyHidden} htmlFor="strategy-author-email">Email Address</label><input id="strategy-author-email" name="email" type="email" autoComplete="email" placeholder="Email Address" required /></div>
-                <div><label className={styles.visuallyHidden} htmlFor="strategy-author-phone">Phone Number</label><input id="strategy-author-phone" name="phone" type="tel" autoComplete="tel" placeholder="Phone Number" required /></div>
+                <div><label className={styles.visuallyHidden} htmlFor="strategy-author-phone">Phone Number</label><CountryPhoneInput id="strategy-author-phone" name="phone" value={phones.final} onChange={(event) => setPhones((current) => ({ ...current, final: event.target.value }))} wrapperClassName={styles.countryPhone} placeholder="Phone Number" required /></div>
               </div>
               <label className={styles.visuallyHidden} htmlFor="strategy-author-message">Tell Us About Your Book</label>
               <textarea id="strategy-author-message" name="message" placeholder="Tell Us About Your Book" rows="4" required />
@@ -812,7 +830,7 @@ designing your cover to publishing and promoting your finished book</p>
               <p className={styles.planModalCall}>Prefer to talk now? <a href="tel:+18887867135">(888) 786-7135</a></p>
             </div>
             <div className={styles.planModalFormSide}>
-              <div className={styles.planModalFormEyebrow}><span />PUBLISH YOUR BOOK ON AMAZON</div>
+              <div className={styles.planModalFormEyebrow}><span />PUBLISH YOUR BOOK WORLDWIDE</div>
               <h3>&amp; Become a <span>Best-Selling Author!</span></h3>
               <div className={styles.planModalRule} />
               <h4>Where should we send it?</h4>
@@ -822,8 +840,10 @@ designing your cover to publishing and promoting your finished book</p>
                 <input id="popup-author-name" ref={modalNameRef} name="name" autoComplete="name" placeholder="Your name" required />
                 <div className={styles.planModalFormRow}>
                   <div><label className={styles.visuallyHidden} htmlFor="popup-author-email">Email address</label><input id="popup-author-email" name="email" type="email" autoComplete="email" placeholder="Email address" required /></div>
-                  <div><label className={styles.visuallyHidden} htmlFor="popup-author-phone">Phone number</label><input id="popup-author-phone" name="phone" type="tel" autoComplete="tel" placeholder="Phone number" required /></div>
+                  <div><label className={styles.visuallyHidden} htmlFor="popup-author-phone">Phone number</label><CountryPhoneInput id="popup-author-phone" name="phone" value={phones.modal} onChange={(event) => setPhones((current) => ({ ...current, modal: event.target.value }))} wrapperClassName={styles.countryPhone} placeholder="Phone number" required /></div>
                 </div>
+                <label className={styles.visuallyHidden} htmlFor="popup-author-message">Message</label>
+                <textarea id="popup-author-message" name="message" placeholder="Message — genre, length, where your book is right now" />
                 <button className={styles.planModalSubmit} type="submit" disabled={modalSubmitting}>{modalSubmitting ? "Sending..." : "Send me the plan"}<ArrowRight size={17} aria-hidden="true" /></button>
                 {modalMessage && <p className={styles.planModalFormMessage} role="status">{modalMessage}</p>}
               </form>
