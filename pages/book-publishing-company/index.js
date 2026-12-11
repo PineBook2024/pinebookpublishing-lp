@@ -26,9 +26,9 @@ const publishingPlatforms = [
 ];
 
 const benefits = [
-  "You keep your book rights and receive 100% of the royalties.",
+  "You keep your book rights and receive 100% of your royalties.",
   "We'll design your cover and book interior to suit your genre.",
-  "We'll also take care of Amazon keywords, categories, A+ Content and ads.",
+  "We'll also take care of keyword optimization, book categories, enhanced product listings, and advertising.",
 ];
 
 // These are the ten covers shown in Book Cover Design on /book-publishing-offer.
@@ -117,8 +117,8 @@ const writtenReviews = [
 
 const publishingChallenges = [
   {
-    title: "Getting Your Book on Amazon",
-    description: "Amazon KDP asks for trim size, ISBNs, keywords, categories and pricing. First-time authors may find the setup confusing at first.",
+    title: "Getting Your Book Published",
+    description: "Self-publishing platforms require details such as trim size, ISBNs, keywords, categories, and pricing. First-time authors may find the setup confusing at first.",
     icon: "kdp",
   },
   {
@@ -210,7 +210,7 @@ const faqItems = [
   { question: "How long does it take to publish?", answer: "A finished manuscript usually takes 6–8 weeks to publish. Books that need ghostwriting can take around 4–6 months." },
   { question: "What if I have already published my book?", answer: "We can help improve an existing book with a new cover, listing updates and marketing. Mention it on the form, and we'll review your current listing during the call." },
   { question: "Do I keep the rights and royalties to my book?", answer: "Yes. Your book belongs to you. You keep the copyright and all royalties from your sales. We never take a share." },
-  { question: "Are you affiliated with Amazon?", answer: "No. Pine Book Publishing is an independent publishing company that helps authors publish their books through Amazon KDP." },
+  { question: "Are you an independent book publishing company?", answer: "Yes. Pine Book Publishing is an independent publishing company that helps authors professionally publish and distribute their books across leading online publishing platforms." },
   { question: "What genres do you work with?", answer: "We work with fiction, non-fiction, memoirs, biographies, children's books and more. Our team helps with books across a wide range of genres." },
   { question: "Is my manuscript kept confidential?", answer: "Yes. We keep your manuscript and project details private throughout the publishing process." },
 ];
@@ -375,11 +375,8 @@ export default function BookPublishingCompanyPage() {
           <div className={styles.heroCopy}>
             <div className={styles.eyebrow}><span />DONE-FOR-YOU · EDITING, DESIGN, LAUNCH &amp; ADS</div>
             <h1>Top-Rated <span className={styles.titleAccent}>Book</span><br />Publishing <span className={styles.titleAccent}>Company</span></h1>
-            <h2>Your book, professionally<br /><span>published</span> on Amazon.</h2>
-            <p className={styles.intro}>We help authors publish their books on Amazon without having to figure out KDP on
-their own. From editing and cover design to formatting, publishing, and Amazon Ads, we
-handle the work involved in getting your book ready for readers. First-time authors can
-get the support they need throughout the process.</p>
+            <h2>Your book, professionally<br /><span>published</span> worldwide.</h2>
+            <p className={styles.intro}>We help authors publish their books without having to navigate the complexities of self-publishing on their own. From editing and cover design to formatting, publishing, and book advertising, we handle the work involved in getting your book ready for readers. First-time authors can get the support they need throughout the process.</p>
             <ul className={styles.benefits}>
               {benefits.map((benefit) => <li key={benefit}><span className={styles.check}><Check size={12} strokeWidth={2.5} /></span>{benefit}</li>)}
             </ul>
