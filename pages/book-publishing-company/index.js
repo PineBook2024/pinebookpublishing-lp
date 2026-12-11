@@ -429,7 +429,7 @@ export default function BookPublishingCompanyPage() {
               </div>
               <label className={styles.visuallyHidden} htmlFor="book-author-message">Tell us about your book</label>
               <textarea id="book-author-message" name="message" placeholder="Message — genre, length, where your book is right now" rows="4" required />
-              <button className={styles.submitButton} type="submit" disabled={submitting}>{submitting ? "Sending..." : "Get my free plan"}<ArrowRight size={17} /></button>
+              <button className={styles.submitButton} type="submit" disabled={submitting}>{submitting ? "Sending..." : "Get Started"}<ArrowRight size={17} /></button>
               {formMessage && <p className={styles.formMessage} role="status">{formMessage}</p>}
             </form>
             <p className={styles.privacy}><LockKeyhole size={12} />Your manuscript stays confidential. No spam, no royalty share — ever.</p>
