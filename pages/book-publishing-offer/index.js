@@ -1329,7 +1329,7 @@ export default function Home() {
           <div className="book-offer-stats__grid">
             <div className="book-offer-stats__item">
               <strong>
-                <Counter from={0} to={250} val={"+"} className="book-offer-stats__count" />
+                <Counter from={0} to={100} val={"+"} className="book-offer-stats__count" />
               </strong>
               <span>
                 #1 NEW YORK TIMES
@@ -1339,7 +1339,7 @@ export default function Home() {
             </div>
             <div className="book-offer-stats__item">
               <strong>
-                <Counter from={0} to={200} val={"+"} className="book-offer-stats__count" />
+                <Counter from={0} to={150} val={"+"} className="book-offer-stats__count" />
               </strong>
               <span>
                 NATIONAL
@@ -1359,7 +1359,7 @@ export default function Home() {
             </div>
             <div className="book-offer-stats__item">
               <strong>
-                <Counter from={0} to={2} val={"MIL"} className="book-offer-stats__count" />
+                <Counter from={0} to={50} val={"k+"} className="book-offer-stats__count" />
               </strong>
               <span>
                 BOOKS
