@@ -1,22 +1,25 @@
-import { useState } from "react";
-import { ArrowRight, Check, ChevronDown, MessageCircle, Phone } from "lucide-react";
+import { Fragment, useState } from "react";
+import { ArrowRight, Check, ChevronDown, Globe2, Shield } from "lucide-react";
 import bundleData from "../data/bookPublishingCompanyBundles.json";
 import styles from "./BookPublishingCompanyBundles.module.css";
 
-export default function BookPublishingCompanyBundles({ onOpenPlan, onOpenChat }) {
+export default function BookPublishingCompanyBundles({ onOpenPlan }) {
   const [activeTab, setActiveTab] = useState("publishing");
-  const [comparisonOpen, setComparisonOpen] = useState(false);
+  const [openComparisonIndex, setOpenComparisonIndex] = useState(null);
   const data = bundleData[activeTab];
+  const tiers = activeTab === "publishing"
+    ? [data.packages.slice(0, 3), data.packages.slice(3)]
+    : [data.packages];
 
   const changeTab = (tab) => {
     setActiveTab(tab);
-    setComparisonOpen(false);
+    setOpenComparisonIndex(null);
   };
 
   return (
     <section className={styles.section} id="packages" aria-labelledby="packages-title">
       <div className={styles.inner}>
-        <div className={styles.eyebrow}><span />PUBLISHING PACKAGES</div>
+        <div className={styles.eyebrow}><span />{activeTab === "publishing" ? "PUBLISHING PACKAGES" : "MARKETING PACKAGES"}</div>
         <h2 id="packages-title">Book Publishing Bundles</h2>
         <div className={styles.tabs} role="tablist" aria-label="Book publishing bundles">
           <button type="button" role="tab" id="publishing-tab" aria-controls="bundle-panel" aria-selected={activeTab === "publishing"} className={activeTab === "publishing" ? styles.active : ""} onClick={() => changeTab("publishing")}>Publishing Packages</button>
@@ -25,40 +28,65 @@ export default function BookPublishingCompanyBundles({ onOpenPlan, onOpenChat })
 
         <div id="bundle-panel" role="tabpanel" aria-labelledby={`${activeTab}-tab`}>
           {activeTab === "publishing" && <p className={styles.offer}>Limited Time Offer - Save <strong>50%</strong> On Book Publishing Services</p>}
-          <div className={styles.cards}>
-            {data.packages.map((bundle) => (
-              <article className={styles.card} key={bundle.name}>
-                <header className={styles.cardHeader}>
-                  <h3>{bundle.name}</h3>
-                  <div className={styles.price}><del>{bundle.originalPrice}</del><span>{bundle.price}</span></div>
-                </header>
-                <div className={styles.features}>
-                  {bundle.groups.map((group) => (
-                    <div className={styles.group} key={group.title}>
-                      <h4>{group.title}</h4>
-                      <ul>{group.items.map((feature) => <li key={feature}><Check size={15} aria-hidden="true" />{feature}</li>)}</ul>
-                    </div>
-                  ))}
-                </div>
-                <button className={styles.start} type="button" onClick={onOpenPlan}>START PROJECT <ArrowRight size={16} aria-hidden="true" /></button>
-                <footer className={styles.cardFooter}>
-                  <div><strong>Share your idea!</strong><a href="tel:+18887867135"><Phone size={13} aria-hidden="true" />(888) 786-7135</a></div>
-                  <div><strong>Want to discuss?</strong><button type="button" onClick={onOpenChat}><MessageCircle size={13} aria-hidden="true" />Live Chat Now</button></div>
-                </footer>
-              </article>
-            ))}
-          </div>
+          {tiers.map((tier, tierIndex) => (
+            <Fragment key={`${activeTab}-${tierIndex}`}>
+              <div className={styles.cards}>
+                {tier.map((bundle) => {
+                  const featured = bundle.featured || bundle.name === "Standard Package";
+                  const hasOffer = Boolean(bundle.price || bundle.discount);
+                  return (
+                    <article className={`${styles.card} ${featured ? styles.featured : ""} ${hasOffer ? "" : styles.unpriced}`} key={bundle.name}>
+                      <header className={styles.cardHeader}>
+                        <div className={styles.titleRow}>
+                          <h3>{bundle.name}</h3>
+                          {(featured || bundle.discount) && <span className={styles.badge}>{featured ? "BEST SELLER" : bundle.discount}</span>}
+                        </div>
+                      </header>
+                      {hasOffer && <div className={styles.pricePanel}>
+                        <span className={styles.priceIcon}><Globe2 size={17} aria-hidden="true" /></span>
+                        <div>
+                          <span className={styles.priceLabel}>{bundle.price ? "PACKAGE OFFER" : "MARKETING OFFER"}</span>
+                          {bundle.price ? <strong><del>{bundle.originalPrice}</del> {bundle.price}</strong> : <strong>{bundle.discount}</strong>}
+                        </div>
+                      </div>}
+                      {bundle.label && <p className={styles.description}>{bundle.label}</p>}
+                      <div className={styles.featureWindow}>
+                        {bundle.groups.map((group) => (
+                          <div className={styles.group} key={group.title}>
+                            <h4>{group.title}</h4>
+                            <ul>{group.items.map((feature) => <li key={feature}><span className={styles.featureCheck}><Check size={11} strokeWidth={2.5} aria-hidden="true" /></span>{feature}</li>)}</ul>
+                          </div>
+                        ))}
+                      </div>
+                      <button className={`${styles.action} ${featured ? styles.actionFeatured : ""}`} type="button" onClick={onOpenPlan}>{activeTab === "publishing" ? "Start project" : "Get a quote"}<ArrowRight size={16} aria-hidden="true" /></button>
+                    </article>
+                  );
+                })}
+              </div>
 
-          <button className={styles.compareButton} type="button" aria-expanded={comparisonOpen} aria-controls="bundle-comparison" onClick={() => setComparisonOpen(!comparisonOpen)}>Comparison <ChevronDown size={17} className={comparisonOpen ? styles.chevronOpen : ""} aria-hidden="true" /></button>
-          {comparisonOpen && <div className={styles.comparisonScroll} id="bundle-comparison">
-            <table className={styles.comparison}>
-              <thead><tr><th scope="col">Services</th>{data.packages.map((bundle) => <th scope="col" key={bundle.name}>{bundle.name}</th>)}</tr></thead>
-              <tbody>{data.comparison.map((row, index) => row.length === 1
-                ? <tr className={styles.comparisonGroup} key={`${row[0]}-${index}`}><th colSpan="4" scope="rowgroup">{row[0]}</th></tr>
-                : <tr key={`${row[0]}-${index}`}><th scope="row">{row[0]}</th>{row.slice(1).map((value, column) => <td className={value.includes("❌") ? styles.no : value.includes("✔") ? styles.yes : ""} key={column}>{value}</td>)}</tr>
-              )}</tbody>
-            </table>
-          </div>}
+              {data.comparisons?.[tierIndex] && <>
+                <button className={styles.compareToggle} type="button" aria-expanded={openComparisonIndex === tierIndex} aria-controls={`bundle-comparison-${tierIndex}`} onClick={() => setOpenComparisonIndex(openComparisonIndex === tierIndex ? null : tierIndex)}>
+                  Compare {tier.map((bundle) => bundle.name.replace(" Package", "").replace(" Author Program", "")).join(", ")} <ChevronDown size={18} className={openComparisonIndex === tierIndex ? styles.chevronOpen : ""} aria-hidden="true" />
+                </button>
+                {openComparisonIndex === tierIndex && <div className={styles.comparisonScroll} id={`bundle-comparison-${tierIndex}`}>
+                  <table className={styles.comparison}>
+                    <thead><tr><th scope="col">Services</th>{tier.map((bundle) => <th scope="col" key={bundle.name}>{bundle.name}</th>)}</tr></thead>
+                    <tbody>{data.comparisons[tierIndex].map((row, index) => row.length === 1
+                      ? <tr className={styles.comparisonGroup} key={`${row[0]}-${index}`}><th colSpan={tier.length + 1} scope="rowgroup">{row[0]}</th></tr>
+                      : <tr key={`${row[0]}-${index}`}><th scope="row">{row[0]}</th>{row.slice(1).map((value, column) => <td className={value.includes("❌") || value === "—" ? styles.no : value.includes("✔") ? styles.yes : ""} key={column}>{value}</td>)}</tr>
+                    )}</tbody>
+                  </table>
+                </div>}
+              </>}
+            </Fragment>
+          ))}
+          <div className={styles.guarantees} aria-label="Publishing guarantees">
+            <span><Shield size={16} aria-hidden="true" />100% ownership rights</span>
+            <span><Shield size={16} aria-hidden="true" />100% satisfaction guaranteed</span>
+            <span><Shield size={16} aria-hidden="true" />No hidden charges</span>
+            <span><Shield size={16} aria-hidden="true" />Money-back guarantee</span>
+          </div>
+          <p className={styles.note}>Not sure which one fits? Send us the manuscript — we&apos;ll tell you which package your book actually needs, and quote it in writing.</p>
         </div>
       </div>
     </section>

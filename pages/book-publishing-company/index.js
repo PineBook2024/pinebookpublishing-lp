@@ -31,28 +31,6 @@ const benefits = [
   "We'll also take care of Amazon keywords, categories, A+ Content and ads.",
 ];
 
-const publishedCovers = [
-  [39, "Healing in Africa", "Edited by Edward Agbai et al.", "HEALTH & WELLNESS"],
-  [31, "Warring From the Standpoint of the Throne Room", "Margelee Hylton-Benjamin", "FAITH & SPIRITUALITY"],
-  [16, "Isaac Adaka Boro", "Mondy S. Gold", "BIOGRAPHY & HISTORY"],
-  [20, "Embracing My Grace Place", "S. Grace Love", "FAITH & SPIRITUALITY"],
-  [7, "Two Worlds One Family", "Felicia J. Kenny", "CHILDREN'S BOOKS"],
-  [18, "Fearless Friendships", "Philip A. Grimes, PhD", "PERSONAL GROWTH"],
-  [37, "My Journey Vol. 1", "John M. Suits", "MEMOIR"],
-  [40, "Elephant Seal Beach", "Peter Hemming", "NATURE & WILDLIFE"],
-  [10, "Jesus and Rodeo", "Jo Alexander", "CHILDREN'S BOOKS"],
-  [25, "The Broken Road to Redemption", "Andrew G. Robbins", "MEMOIR"],
-  [12, "Anything for Her", "B. R. Lukey", "FICTION"],
-  [6, "The Cocktail Playbook", "Zach Berger", "FOOD & DRINK"],
-  [19, "Is That All There Is?", "Debra J. Benner", "MEMOIR & SPIRITUALITY"],
-  [24, "The Inheritance", "Peter C. Ricci", "MYSTERY & FICTION"],
-].map(([number, title, author, category]) => ({
-  src: `/brand-img/new-lp/book-covers/new-book-covers/${number}.jpg`,
-  title,
-  author,
-  category,
-}));
-
 // These are the ten covers shown in Book Cover Design on /book-publishing-offer.
 const offerDesignCovers = [
   ["Chhavyvann So 2-01.png", "Silent Fear", "Chhavyvann So", "MEMOIR"],
@@ -73,8 +51,7 @@ const offerDesignCovers = [
   fullWrap: filename !== "PB-cover-portrait.jpg",
 }));
 
-const allPublishedCovers = [...publishedCovers, ...offerDesignCovers];
-const coverRows = [allPublishedCovers.slice(0, 12), allPublishedCovers.slice(12)];
+const coverRows = [offerDesignCovers.slice(0, 5), offerDesignCovers.slice(5)];
 
 const authorTestimonials = [
   {
@@ -489,16 +466,16 @@ get the support they need throughout the process.</p>
             {coverRows.map((row, rowIndex) => (
               <div className={styles.coverMarqueeRow} key={rowIndex}>
                 <div className={`${styles.coverTrack} ${rowIndex === 1 ? styles.coverTrackReverse : ""}`}>
-                  {[false, true].map((duplicate) => (
-                    <div className={styles.coverSet} key={duplicate ? "duplicate" : "original"} aria-hidden={duplicate}>
+                  {[0, 1, 2].map((copyIndex) => (
+                    <div className={styles.coverSet} key={copyIndex} aria-hidden={copyIndex > 0}>
                       {row.map((cover) => (
                         <div className={styles.coverTile} key={cover.src}>
-                          <img className={cover.fullWrap ? styles.coverFullWrap : undefined} src={cover.src} alt={duplicate ? "" : `${cover.title} book cover`} width="132" height="200" loading="lazy" />
+                          <img className={cover.fullWrap ? styles.coverFullWrap : undefined} src={cover.src} alt={copyIndex > 0 ? "" : `${cover.title} book cover`} width="132" height="200" loading="lazy" />
                           <div className={styles.coverOverlay}>
                             <span className={styles.coverCategory}>{cover.category}</span>
                             <strong className={styles.coverTitle}>{cover.title}</strong>
                             <span className={styles.coverAuthor}>{cover.author}</span>
-                            <a className={styles.coverStoryLink} href="#" tabIndex={duplicate ? -1 : undefined} onClick={(event) => event.preventDefault()} aria-label={`Read the author story for ${cover.title}`}>
+                            <a className={styles.coverStoryLink} href="#" tabIndex={copyIndex > 0 ? -1 : undefined} onClick={(event) => event.preventDefault()} aria-label={`Read the author story for ${cover.title}`}>
                               Read the author&apos;s story <ArrowRight size={11} aria-hidden="true" />
                             </a>
                           </div>
@@ -583,7 +560,7 @@ Publishing.</p>
         </div>
       </section>
 
-      <BookPublishingCompanyBundles onOpenPlan={openPlanModal} onOpenChat={openChat} />
+      <BookPublishingCompanyBundles onOpenPlan={openPlanModal} />
 
       <section className={styles.writtenReviewsSection} id="written-reviews" aria-labelledby="written-reviews-title">
         <div className={styles.writtenReviewsInner}>

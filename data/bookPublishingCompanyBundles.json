@@ -131,173 +131,9 @@
             ]
           }
         ]
-      }
-    ],
-    "comparison": [
-      [
-        "Preparing Your Manuscript"
-      ],
-      [
-        "Editorial Support",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Proofreading",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Typesetting",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Layout Adjustment",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Basic Formatting",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Publishing Standard Formatting",
-        "❌",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Revisions Per Draft",
-        "2",
-        "3",
-        "5"
-      ],
-      [
-        "Preparing your Book Cover"
-      ],
-      [
-        "Graphic OR Illustrated Design",
-        "❌",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Cover Layout",
-        "❌",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Cover Formatting",
-        "❌",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Front, Back & Spine",
-        "❌",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "ISBN + Barcode (2X)",
-        "❌",
-        "❌",
-        "✔️"
-      ],
-      [
-        "Preparing for Print and Distribution"
-      ],
-      [
-        "Account Creation",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Account Verification",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Account Optimization",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Kindle",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Amazon",
-        "❌",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Barnes and Noble",
-        "❌",
-        "❌",
-        "✔️"
-      ],
-      [
-        "eBook Format",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Paperback Format",
-        "❌",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Hardcover Format",
-        "❌",
-        "❌",
-        "✔️"
-      ],
-      [
-        "Guarantees"
-      ],
-      [
-        "No Royalties Share",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "100% Ownership Rights",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "100% Satisfaction",
-        "✔️",
-        "✔️",
-        "✔️"
-      ]
-    ]
-  },
-  "marketing": {
-    "packages": [
+      },
       {
         "name": "Expert Package",
-        "originalPrice": "$7,000",
-        "price": "$3,499 USD",
         "groups": [
           {
             "title": "Preparing Your Manuscript",
@@ -354,8 +190,6 @@
       },
       {
         "name": "Premium Package",
-        "originalPrice": "$15,000",
-        "price": "$7,499 USD",
         "groups": [
           {
             "title": "Preparing Your Manuscript",
@@ -412,12 +246,11 @@
               "100% Satisfaction"
             ]
           }
-        ]
+        ],
+        "featured": true
       },
       {
         "name": "Enterprise Package",
-        "originalPrice": "$25,000",
-        "price": "$12,499 USD",
         "groups": [
           {
             "title": "Preparing Your Manuscript",
@@ -482,262 +315,570 @@
         ]
       }
     ],
-    "comparison": [
+    "comparisons": [
       [
-        "Preparing Your Manuscript"
+        [
+          "Preparing Your Manuscript"
+        ],
+        [
+          "Editorial Support",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Proofreading",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Typesetting",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Layout Adjustment",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Basic Formatting",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Publishing Standard Formatting",
+          "❌",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Revisions Per Draft",
+          "2",
+          "3",
+          "5"
+        ],
+        [
+          "Preparing your Book Cover"
+        ],
+        [
+          "Graphic OR Illustrated Design",
+          "❌",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Cover Layout",
+          "❌",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Cover Formatting",
+          "❌",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Front, Back & Spine",
+          "❌",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "ISBN + Barcode (2X)",
+          "❌",
+          "❌",
+          "✔️"
+        ],
+        [
+          "Preparing for Print and Distribution"
+        ],
+        [
+          "Account Creation",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Account Verification",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Account Optimization",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Kindle",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Amazon",
+          "❌",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Barnes and Noble",
+          "❌",
+          "❌",
+          "✔️"
+        ],
+        [
+          "eBook Format",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Paperback Format",
+          "❌",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Hardcover Format",
+          "❌",
+          "❌",
+          "✔️"
+        ],
+        [
+          "Guarantees"
+        ],
+        [
+          "No Royalties Share",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "100% Ownership Rights",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "100% Satisfaction",
+          "✔️",
+          "✔️",
+          "✔️"
+        ]
       ],
       [
-        "Editorial Support",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Proofreading",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Typesetting",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Layout Adjustment",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Basic Formatting",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Publishing Standard Formatting",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Revisions Per Draft",
-        "5",
-        "5",
-        "5"
-      ],
-      [
-        "Preparing your Book Cover"
-      ],
-      [
-        "Graphic OR Illustrated Design",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Cover Layout",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Cover Formatting",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Front, Back & Spine",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "ISBN + Barcode (2X)",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Preparing for Print and Distribution"
-      ],
-      [
-        "Account Creation",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Account Verification",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Account Optimization",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Kindle",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Amazon",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Barnes and Noble",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Google Books",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Smashwords",
-        "❌",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Draft2Digital",
-        "❌",
-        "❌",
-        "✔️"
-      ],
-      [
-        "ACX",
-        "❌",
-        "❌",
-        "✔️"
-      ],
-      [
-        "eBook Format",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Paperback Format",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Hardcover Format",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Audiobook Format",
-        "❌",
-        "❌",
-        "✔️"
-      ],
-      [
-        "Guarantees"
-      ],
-      [
-        "No Royalties Share",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "100% Ownership Rights",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "100% Satisfaction",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "Online Presence"
-      ],
-      [
-        "Author Website",
-        "3-5 Pages",
-        "3-5 Pages",
-        "3-5 Pages"
-      ],
-      [
-        "Domain & Hosting",
-        "1 Year",
-        "1 Year",
-        "2 Year"
-      ],
-      [
-        "Marketing & Branding"
-      ],
-      [
-        "Book Trailer",
-        "30-60 Seconds",
-        "30-60 Seconds",
-        "60-90 Seconds"
-      ],
-      [
-        "Social Media Marketing",
-        "❌",
-        "3 Platforms",
-        "6 Platforms"
-      ],
-      [
-        "Organic Google Marketing",
-        "❌",
-        "6 Months",
-        "12 Months"
-      ],
-      [
-        "Blog & Article Posting",
-        "❌",
-        "❌",
-        "✔️"
-      ],
-      [
-        "Press Releases",
-        "❌",
-        "❌",
-        "150+ Platforms"
-      ],
-      [
-        "Guarantees"
-      ],
-      [
-        "100% Royalties",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "100% Ownership Rights",
-        "✔️",
-        "✔️",
-        "✔️"
-      ],
-      [
-        "100% Satisfaction",
-        "✔️",
-        "✔️",
-        "✔️"
+        [
+          "Preparing Your Manuscript"
+        ],
+        [
+          "Editorial Support",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Proofreading",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Typesetting",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Layout Adjustment",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Basic Formatting",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Publishing Standard Formatting",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Revisions Per Draft",
+          "5",
+          "5",
+          "5"
+        ],
+        [
+          "Preparing your Book Cover"
+        ],
+        [
+          "Graphic OR Illustrated Design",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Cover Layout",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Cover Formatting",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Front, Back & Spine",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "ISBN + Barcode (2X)",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Preparing for Print and Distribution"
+        ],
+        [
+          "Account Creation",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Account Verification",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Account Optimization",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Kindle",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Amazon",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Barnes and Noble",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Google Books",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Smashwords",
+          "❌",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Draft2Digital",
+          "❌",
+          "❌",
+          "✔️"
+        ],
+        [
+          "ACX",
+          "❌",
+          "❌",
+          "✔️"
+        ],
+        [
+          "eBook Format",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Paperback Format",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Hardcover Format",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Audiobook Format",
+          "❌",
+          "❌",
+          "✔️"
+        ],
+        [
+          "Guarantees"
+        ],
+        [
+          "No Royalties Share",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "100% Ownership Rights",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "100% Satisfaction",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "Online Presence"
+        ],
+        [
+          "Author Website",
+          "3-5 Pages",
+          "3-5 Pages",
+          "3-5 Pages"
+        ],
+        [
+          "Domain & Hosting",
+          "1 Year",
+          "1 Year",
+          "2 Year"
+        ],
+        [
+          "Marketing & Branding"
+        ],
+        [
+          "Book Trailer",
+          "30-60 Seconds",
+          "30-60 Seconds",
+          "60-90 Seconds"
+        ],
+        [
+          "Social Media Marketing",
+          "❌",
+          "3 Platforms",
+          "6 Platforms"
+        ],
+        [
+          "Organic Google Marketing",
+          "❌",
+          "6 Months",
+          "12 Months"
+        ],
+        [
+          "Blog & Article Posting",
+          "❌",
+          "❌",
+          "✔️"
+        ],
+        [
+          "Press Releases",
+          "❌",
+          "❌",
+          "150+ Platforms"
+        ],
+        [
+          "Guarantees"
+        ],
+        [
+          "100% Royalties",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "100% Ownership Rights",
+          "✔️",
+          "✔️",
+          "✔️"
+        ],
+        [
+          "100% Satisfaction",
+          "✔️",
+          "✔️",
+          "✔️"
+        ]
       ]
+    ]
+  },
+  "marketing": {
+    "packages": [
+      {
+        "name": "Rising Author Program",
+        "label": "",
+        "discount": "37% OFF",
+        "groups": [
+          {
+            "title": "Elite Visibility",
+            "items": [
+              "Times Square Promotion",
+              "Literary Exhibition Placement"
+            ]
+          },
+          {
+            "title": "Media Exposure",
+            "items": [
+              "Author Interviews",
+              "Press Campaigns"
+            ]
+          },
+          {
+            "title": "Sales Acceleration",
+            "items": [
+              "Amazon Best Seller Campaign"
+            ]
+          },
+          {
+            "title": "Long-Term Support",
+            "items": [
+              "Dedicated Marketing Strategist",
+              "12 Months Author Branding Support"
+            ]
+          },
+          {
+            "title": "Guarantees",
+            "items": [
+              "No Royalties Share",
+              "100% Ownership Rights",
+              "100% Satisfaction"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Bestselling Author Program",
+        "label": "Everything included in the Author Visibility Package, plus:",
+        "discount": "28% OFF",
+        "groups": [
+          {
+            "title": "Elite Visibility",
+            "items": [
+              "International Book Fair Representation"
+            ]
+          },
+          {
+            "title": "Media Exposure",
+            "items": [
+              "Podcast Tour Campaign",
+              "Premium Author Interview Placements"
+            ]
+          },
+          {
+            "title": "Sales Acceleration",
+            "items": [
+              "Advanced Amazon Best Seller Campaigns",
+              "Influencer Marketing Campaign"
+            ]
+          },
+          {
+            "title": "Brand Expansion",
+            "items": [
+              "Retail Bookstore Placement",
+              "Global Distribution Growth"
+            ]
+          },
+          {
+            "title": "Long-Term Support",
+            "items": [
+              "Quarterly Performance Reviews",
+              "24 Months Author Branding Support"
+            ]
+          },
+          {
+            "title": "Guarantees",
+            "items": [
+              "No Royalties Share",
+              "100% Ownership Rights",
+              "100% Satisfaction"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Legacy Author Program",
+        "label": "Everything included in the Author Influence Package, plus:",
+        "discount": "28% OFF",
+        "groups": [
+          {
+            "title": "Elite Visibility",
+            "items": [
+              "Premium International Book Fair Representation",
+              "Multi-Event Literary Exhibition Placement"
+            ]
+          },
+          {
+            "title": "Media Exposure",
+            "items": [
+              "Multi-Podcast Tour Campaign",
+              "National & International Press Outreach"
+            ]
+          },
+          {
+            "title": "Sales Acceleration",
+            "items": [
+              "Comprehensive Amazon Best Seller Campaigns",
+              "Expanded Influencer Marketing Network",
+              "Reader Outreach Campaigns"
+            ]
+          },
+          {
+            "title": "Brand Expansion",
+            "items": [
+              "Merchandise Creation & Development",
+              "Expanded Retail Placement Opportunities",
+              "Enhanced Global Distribution Strategy"
+            ]
+          },
+          {
+            "title": "Long-Term Support",
+            "items": [
+              "Dedicated Marketing Team",
+              "Quarterly Performance Reviews",
+              "36 Months Author Branding Support"
+            ]
+          },
+          {
+            "title": "Guarantees",
+            "items": [
+              "No Royalties Share",
+              "100% Ownership Rights",
+              "100% Satisfaction"
+            ]
+          }
+        ]
+      }
     ]
   }
 }
