@@ -1,0 +1,69 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import styles from "../pages/book-publishing-company/BookPublishingCompany.module.css";
+
+const stories = [
+  { title: "Angel of Death", author: "Mark E. Hammond", image: "/brand-img/MarkEHammondCaseStudy/Mark E Hammond Book Mockup 01.webp", href: "/case-studies/mark-e-hammond-angel-of-death", description: "A supernatural thriller shaped through publishing, author branding, and long-term marketing." },
+  { title: "Jesus & Rodeo", author: "Jo Alexander", image: "/brand-img/jo_alexender/Jo Alexander Book Mockup 01.webp", href: "/case-studies/jo-alexander-jesus-rodeo", description: "A faith-based children's book brought to market with editorial support, publishing, and branding." },
+  { title: "Universe Within You", author: "Jerimy Des", image: "/brand-img/CaseStudy Jerimybell/Jerimybell Book Mockup 01.webp", href: "/case-studies/jerimy-des-universe-within-you", description: "A personal development book launched with expert publishing, website development, and media outreach." },
+];
+
+export default function BookPublishingCompanyShowcase() {
+  return (
+    <>
+      <section className={styles.showcaseSection} aria-labelledby="billboard-title">
+        <div className={styles.showcaseInner}>
+          <div className={styles.portfolioEyebrow}><span />A Bigger Stage for Your Book</div>
+          <h2 id="billboard-title">NY TIMES SQUARE BILLBOARD REVEALS</h2>
+          <p className={styles.showcaseIntro}>Every book deserves a big celebration. Check out these real moments we helped our authors launch their hard work right into the heart of Times Square!</p>
+          <div className={styles.billboardGrid}>
+            {[1, 2].map((number) => (
+              <div className={styles.billboardCard} key={number}>
+                <video controls playsInline preload="metadata" aria-label={`Times Square billboard reveal ${number}`}>
+                  <source src={`/brand-img/videos/video-board-${number}.mp4`} type="video/mp4" />
+                  Your browser does not support video playback.
+                </video>
+                <span>Times Square Billboard Reveal {number}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={`${styles.showcaseSection} ${styles.showcaseTint}`} aria-labelledby="signing-title">
+        <div className={styles.showcaseInner}>
+          <div className={styles.portfolioEyebrow}><span />Meet the Readers</div>
+          <h2 id="signing-title">EXCLUSIVE BOOK SIGNING EVENTS</h2>
+          <div className={styles.signingGrid}>
+            {["01", "02", "03", "05", "06", "07"].map((number, index) => (
+              <div className={styles.signingCard} key={number}>
+                <img src={`/images/Img%20${number}.jpg`} alt={`Author meeting readers at book signing event ${index + 1}`} width="600" height="360" loading="lazy" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.showcaseSection} id="case-studies" aria-labelledby="success-stories-title">
+        <div className={styles.showcaseInner}>
+          <div className={styles.portfolioEyebrow}><span />Case Studies</div>
+          <h2 id="success-stories-title">RECENT AUTHOR SUCCESS STORIES</h2>
+          <div className={styles.successGrid}>
+            {stories.map((story) => (
+              <Link href={story.href} className={styles.successCard} key={story.href}>
+                <div className={styles.successImage}><img src={story.image} alt={`${story.title} by ${story.author}`} width="600" height="500" loading="lazy" /></div>
+                <div className={styles.successContent}>
+                  <span>{story.author}</span>
+                  <h3>{story.title}</h3>
+                  <p>{story.description}</p>
+                  <strong>Read case study <ArrowRight size={16} aria-hidden="true" /></strong>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <div className={styles.showcaseAction}><Link href="/case-studies" className={styles.portfolioPrimary}>View All Case Studies <ArrowRight size={17} aria-hidden="true" /></Link></div>
+        </div>
+      </section>
+    </>
+  );
+}

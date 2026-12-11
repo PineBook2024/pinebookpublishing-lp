@@ -728,6 +728,42 @@
   line-height: 20px;
 }
 
+.showcaseSection { padding: 56px 0; background: #fff; border-top: 1px solid #e7ece9; }
+.showcaseTint { background: #f2f5f3; }
+.showcaseInner { width: min(1150px, calc(100% - 48px)); margin: 0 auto; }
+.showcaseInner h2 { margin: 12px 0 0; color: #181f27; font-size: clamp(28px, 3.3vw, 46.5px); font-weight: 800; letter-spacing: -.055em; line-height: 1.1; }
+.showcaseIntro { max-width: 800px; margin: 14px 0 0; color: #525e70; font-size: 16px; line-height: 1.8; }
+.billboardGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 30px; }
+.billboardCard { overflow: hidden; border: 1px solid #dce5e0; border-radius: 16px; background: #f2f5f3; }
+.billboardCard video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #17232e; }
+.billboardCard > span { display: block; padding: 15px 18px; color: #167e6f; font-size: 13px; font-weight: 700; }
+.signingGrid, .successGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 30px; }
+.signingCard { overflow: hidden; border-radius: 16px; border: 1px solid #dce5e0; box-shadow: 0 10px 25px rgba(22, 126, 111, .08); }
+.signingCard img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.successCard { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #dce5e0; border-radius: 16px; background: #fff; color: #181f27; text-decoration: none; transition: box-shadow .2s; }
+.successCard:hover { box-shadow: 0 12px 28px rgba(22, 126, 111, .15); }
+.successImage { background: #f2f5f3; padding: 18px; }
+.successImage img { display: block; width: 100%; height: 260px; object-fit: contain; }
+.successContent { display: flex; flex-direction: column; flex: 1; align-items: flex-start; padding: 22px; }
+.successContent > span { color: #167e6f; font-size: 12px; font-weight: 700; }
+.successContent h3 { margin: 9px 0; color: #181f27; font-size: 23px; font-weight: 800; line-height: 1.2; }
+.successContent p { margin: 0 0 20px; color: #525e70; font-size: 14px; line-height: 1.7; }
+.successContent strong { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; color: #167e6f; font-size: 13px; }
+.showcaseAction { display: flex; justify-content: center; margin-top: 30px; }
+@media (max-width: 850px) {
+  .successGrid { grid-template-columns: 1fr; }
+  .successCard { display: grid; grid-template-columns: 1fr 1fr; }
+  .signingGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+@media (max-width: 600px) {
+  .showcaseSection { padding: 40px 0; }
+  .showcaseInner { width: calc(100% - 32px); }
+  .billboardGrid { grid-template-columns: 1fr; gap: 16px; }
+  .signingGrid { grid-template-columns: 1fr; }
+  .successCard { display: flex; }
+  .successImage img { height: 240px; }
+}
+
 .portfolioSection {
   position: relative;
   margin-top: 0;

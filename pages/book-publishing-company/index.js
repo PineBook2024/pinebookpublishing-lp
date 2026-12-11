@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Book, Check, ChevronLeft, ChevronRight, Clock3, Gift, Headphones, Loader, LockKeyhole, Menu, MessageCircle, PenLine, Phone, Play, Rocket, Search, Shield, Volume2, X } from "lucide-react";
 import BrandFooterBook from "../components/BrandFooterBook";
 import BookPublishingCompanyBundles from "../../components/BookPublishingCompanyBundles";
+import BookPublishingCompanyShowcase from "../../components/BookPublishingCompanyShowcase";
 import styles from "./BookPublishingCompany.module.css";
 import CountryPhoneInput from "../../components/CountryPhoneInput";
 
@@ -576,6 +577,8 @@ export default function BookPublishingCompanyPage() {
       </section>
 
       <BookPublishingCompanyBundles onOpenPlan={openPlanModal} />
+
+      <BookPublishingCompanyShowcase />
 
       <section className={styles.writtenReviewsSection} id="written-reviews" aria-labelledby="written-reviews-title">
         <div className={styles.writtenReviewsInner}>
