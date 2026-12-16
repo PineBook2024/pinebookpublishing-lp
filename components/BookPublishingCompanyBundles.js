@@ -1,9 +1,10 @@
+import BookPublishingCompanyCta from "./BookPublishingCompanyCta";
 import { Fragment, useState } from "react";
 import { ArrowRight, Check, ChevronDown, Globe2, Shield } from "lucide-react";
 import bundleData from "../data/bookPublishingCompanyBundles.json";
 import styles from "./BookPublishingCompanyBundles.module.css";
 
-export default function BookPublishingCompanyBundles({ onOpenPlan }) {
+export default function BookPublishingCompanyBundles({ onOpenPlan, onOpenChat }) {
   const [activeTab, setActiveTab] = useState("publishing");
   const [openComparisonIndex, setOpenComparisonIndex] = useState(null);
   const data = bundleData[activeTab];
@@ -89,6 +90,7 @@ export default function BookPublishingCompanyBundles({ onOpenPlan }) {
           <p className={styles.note}>Not sure which one fits? Send us the manuscript — we&apos;ll tell you which package your book actually needs, and quote it in writing.</p>
         </div>
       </div>
-    </section>
+    <BookPublishingCompanyCta onOpenPlan={onOpenPlan} onOpenChat={onOpenChat} />
+      </section>
   );
 }

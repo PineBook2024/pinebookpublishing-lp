@@ -77,6 +77,66 @@
   font-weight: 800;
 }
 
+.announcementInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: min(1150px, 100%);
+}
+
+.announcementMessage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.languageBar {
+  position: relative;
+  z-index: 20;
+  flex: none;
+  text-align: left;
+}
+
+.page .languageBar :global(.language-button) {
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 14px 14px 14px 3px;
+  background: rgb(22, 126, 111);
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 8px 18px rgba(22, 126, 111, .16);
+  white-space: nowrap;
+}
+
+.page .languageBar :global(.language-button:hover) {
+  background: rgb(22, 126, 111);
+  border: 0;
+  box-shadow: 0 8px 18px rgba(22, 126, 111, .16);
+}
+
+.page .languageBar :global(.language-button:focus-visible) {
+  outline: 2px solid #52a99a;
+  outline-offset: 3px;
+}
+
+.page .languageBar :global(.flag-icon) { display: none; }
+.page .languageBar :global(.language-name) { font-size: 12px; font-weight: 800; }
+.page .languageBar :global(.dropdown-icon) { width: 13px; height: 13px; color: #e5e9ee; }
+.page .languageBar :global(.dropdown-menu) { max-width: calc(100vw - 24px); }
+
+@media (max-width: 600px) {
+  .announcementInner { gap: 10px; }
+  .announcementMessage { gap: 6px; text-align: left; }
+  .page .languageBar :global(.language-button) { padding: 4px 8px; }
+  .page .languageBar :global(.language-name) { font-size: 11px; }
+}
+
 .header {
   position: relative;
   height: 70px;
@@ -3195,4 +3255,52 @@
   .finalSubmitWrap { margin-inline: -8px; padding-inline: 6px; }
   .finalSubmit { font-size: 12px !important; }
   .finalPrivacy, .finalAssurance { font-size: 10px !important; line-height: 17px; }
+}
+
+.successSlider {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 48px) / 3);
+  gap: 24px;
+  margin-top: 30px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.successSlider::-webkit-scrollbar { display: none; }
+.successSlider > .successCard { display: flex; min-width: 0; scroll-snap-align: start; }
+.successSlider:focus-visible { outline: 2px solid #167e6f; outline-offset: 4px; }
+.successControls { display: flex; justify-content: center; gap: 12px; margin-top: 28px; }
+.successControls button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #167e6f; border-radius: 50%; background: #fff; color: #167e6f; cursor: pointer; }
+.successControls button:hover { background: #167e6f; color: #fff; }
+.successControls button:focus-visible { outline: 2px solid #167e6f; outline-offset: 3px; }
+@media (max-width: 850px) {
+  .successSlider { grid-auto-columns: calc((100% - 24px) / 2); }
+}
+@media (max-width: 600px) {
+  .successSlider { grid-auto-columns: 100%; gap: 16px; }
+}
+
+.reviewsMarquee { --review-width: 560px; overflow: hidden; margin-top: 44px; padding: 2px 0 30px; }
+.reviewsMarqueeTrack { display: flex; width: max-content; animation: companyReviewsScroll 65s linear infinite; }
+.reviewsMarqueeGroup { display: flex; align-items: stretch; gap: 16px; padding-right: 16px; }
+.reviewsMarqueeGroup > article { flex: 0 0 var(--review-width); width: var(--review-width); }
+.reviewsMarquee:hover .reviewsMarqueeTrack,
+.reviewsMarquee:focus-within .reviewsMarqueeTrack { animation-play-state: paused; }
+.reviewsMarquee:focus-visible { outline: 2px solid #167e6f; outline-offset: 4px; }
+@keyframes companyReviewsScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 850px) { .reviewsMarquee { --review-width: 420px; } }
+@media (max-width: 600px) { .reviewsMarquee { --review-width: min(85vw, 380px); margin-top: 28px; } }
+@media (prefers-reduced-motion: reduce) {
+  .reviewsMarquee { overflow-x: auto; }
+  .reviewsMarqueeTrack { animation: none; }
+  .reviewsMarqueeGroup[aria-hidden="true"] { display: none; }
+}
+
+.sectionCtaWrap { width: min(1150px, calc(100% - 48px)); margin: 0 auto; text-align: left; }
+@media (max-width: 600px) {
+  .sectionCtaWrap { width: calc(100% - 32px); }
+  .sectionCtaWrap .portfolioCtaActions { flex-direction: column; align-items: stretch; }
+  .sectionCtaWrap .portfolioCtaActions > * { width: 100%; min-width: 0; }
 }

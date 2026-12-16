@@ -7,7 +7,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTiktok, faFacebook, faInstagram, faLinkedin, faTwitter, faXTwitter, faYoutube, faThreads } from "@fortawesome/free-brands-svg-icons";
 import WhatsAppChat from "./WhatsAppChat";
 
-export default function BrandFooterBook() {
+export default function BrandFooterBook({ phoneHref } = {}) {
     const [isVisible, setIsVisible] = useState(false);
 
     // Function to toggle visibility based on scroll position
@@ -51,7 +51,7 @@ export default function BrandFooterBook() {
                             {/* <nav className="list-none mb-10 mt-5">
                                 <li>
                                     <Link
-                                        href="tel:8668417469"
+                                        href={phoneHref || "tel:8668417469"}
                                         className="text-white text-sm hover:text-white font-poppins flex justify-center md:justify-start"
                                     >
                                         <FontAwesomeIcon icon={faPhone} className="me-3" />
@@ -218,14 +218,14 @@ export default function BrandFooterBook() {
                                 Contact Info
                             </h2>
                             {/* <Link
-                                href="tel:8668417469"
+                                href={phoneHref || "tel:8668417469"}
                                 className="text-white text-sm hover:text-white font-poppins flex justify-center md:justify-start mb-5"
                             >
                                 <FontAwesomeIcon icon={faPhone} className="me-3" />
                                 (888) 786-7135
                             </Link> */}
                             <Link
-                                href="tel:8887867135"
+                                href={phoneHref || "tel:8887867135"}
                                 className="text-white text-sm hover:text-white font-poppins flex justify-center md:justify-start mb-5"
                             >
                                 <FontAwesomeIcon icon={faPhone} className="me-3" />

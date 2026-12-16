@@ -1,3 +1,4 @@
+import BookPublishingCompanyCta from "../../components/BookPublishingCompanyCta";
 import Head from "next/head";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -7,6 +8,10 @@ import BookPublishingCompanyBundles from "../../components/BookPublishingCompany
 import BookPublishingCompanyShowcase from "../../components/BookPublishingCompanyShowcase";
 import styles from "./BookPublishingCompany.module.css";
 import CountryPhoneInput from "../../components/CountryPhoneInput";
+import GoogleTranslateWidget from "../components/GoogleTranslateWidget";
+import LanguageSelectorDropdown from "../components/LanguageSelectorDropdown";
+
+const preferredPhoneCountries = ["US", "GB", "CA"];
 
 const navigation = [
   ["Our Client Reviews", "#written-reviews"],
@@ -366,6 +371,7 @@ export default function BookPublishingCompanyPage() {
 
   return (
     <div className={styles.page}>
+      <GoogleTranslateWidget />
       <dialog ref={coverDialogRef} className={styles.coverDialog} aria-label={activeCover ? activeCover.title + " book cover preview" : "Book cover preview"} onClose={() => setActiveCover(null)} onClick={(event) => { if (event.target === event.currentTarget) setActiveCover(null); }}>
         {activeCover && <div className={styles.coverPreview}>
           <button type="button" className={styles.coverPreviewClose} aria-label="Close book cover preview" onClick={() => setActiveCover(null)} autoFocus><X size={24} /></button>
@@ -378,8 +384,15 @@ export default function BookPublishingCompanyPage() {
         <meta name="description" content="Professional book editing, design, publishing and Amazon launch support for authors." />
       </Head>
       <div className={styles.announcement}>
-        <Clock3 size={13} aria-hidden="true" />
-        <span>Now booking this quarter&apos;s launches. <strong>We take on only 12 new authors a month,</strong> so every book gets real attention.</span>
+        <div className={styles.announcementInner}>
+          <div className={styles.announcementMessage}>
+            <Clock3 size={13} aria-hidden="true" />
+            <span>Now booking this quarter&apos;s launches. <strong>We take on only 12 new authors a month,</strong> so every book gets real attention.</span>
+          </div>
+          <div className={styles.languageBar}>
+            <LanguageSelectorDropdown />
+          </div>
+        </div>
       </div>
       <header className={styles.header}>
         <div className={styles.headerInner}>
@@ -417,7 +430,7 @@ export default function BookPublishingCompanyPage() {
             </div>
           </div>
           <aside className={styles.formCard} id="free-plan" aria-labelledby="form-title">
-            <div className={styles.cardEyebrow}><span />PUBLISH YOUR BOOK ON AMAZON</div>
+            <div className={styles.cardEyebrow}><span />PUBLISH YOUR BOOK ON GLOBAL</div>
             <h2 id="form-title">&amp; Become a <span>Best-Selling Author!</span></h2>
             <div className={styles.goldRule} />
             <p className={styles.formDescription}>Tell us about your book. We&apos;ll map the launch and send a written scope.</p>
@@ -426,7 +439,7 @@ export default function BookPublishingCompanyPage() {
               <input id="book-author-name" name="name" autoComplete="name" placeholder="Your name" required />
               <div className={styles.formRow}>
                 <div><label className={styles.visuallyHidden} htmlFor="book-author-email">Email address</label><input id="book-author-email" name="email" type="email" autoComplete="email" placeholder="Email address" required /></div>
-                <div><label className={styles.visuallyHidden} htmlFor="book-author-phone">Phone number</label><CountryPhoneInput id="book-author-phone" name="phone" value={phones.hero} onChange={(event) => setPhones((current) => ({ ...current, hero: event.target.value }))} wrapperClassName={styles.countryPhone} placeholder="Phone number" required /></div>
+                <div><label className={styles.visuallyHidden} htmlFor="book-author-phone">Phone number</label><CountryPhoneInput preferredCountries={preferredPhoneCountries} id="book-author-phone" name="phone" value={phones.hero} onChange={(event) => setPhones((current) => ({ ...current, hero: event.target.value }))} wrapperClassName={styles.countryPhone} placeholder="Phone number" required /></div>
               </div>
               <label className={styles.visuallyHidden} htmlFor="book-author-message">Tell us about your book</label>
               <textarea id="book-author-message" name="message" placeholder="Message — genre, length, where your book is right now" rows="4" required />
@@ -503,19 +516,13 @@ export default function BookPublishingCompanyPage() {
               </div>
             ))}
           </div>
-          <div className={styles.portfolioCta}>
-            <strong>Have a book that needs a cover? Let's talk about it.</strong>
-            <div className={styles.portfolioCtaActions}>
-              <a className={styles.portfolioPrimary} href="#free-plan" onClick={openPlanModal}>See what mine would look like <ArrowRight size={17} /></a>
-              <a className={styles.portfolioPhone} href="tel:+18887867135"><Phone size={16} />(888) 786-7135</a>
-              <button className={styles.portfolioChat} type="button" onClick={openChat}><MessageCircle size={16} />Live chat</button>
-            </div>
-          </div>
+
         </div>
         <div className={styles.portfolioFloats}>
           <a href="tel:+18887867135" aria-label="Call us"><Phone size={21} /></a>
           <a href="#free-plan" onClick={openPlanModal} aria-label="Get your free publishing plan"><Gift size={21} /></a>
         </div>
+        <BookPublishingCompanyCta onOpenPlan={openPlanModal} onOpenChat={openChat} />
       </section>
 
       <section className={styles.authorVoicesSection} id="author-stories" aria-labelledby="author-stories-title">
@@ -565,20 +572,14 @@ export default function BookPublishingCompanyPage() {
             <button className={`${styles.testimonialArrow} ${styles.testimonialArrowPrevious}`} type="button" onClick={() => scrollTestimonials(-1)} disabled={!testimonialArrows.previous} aria-label="Previous author stories"><ChevronLeft size={22} /></button>
             <button className={`${styles.testimonialArrow} ${styles.testimonialArrowNext}`} type="button" onClick={() => scrollTestimonials(1)} disabled={!testimonialArrows.next} aria-label="Next author stories"><ChevronRight size={22} /></button>
           </div>
-          <div className={`${styles.portfolioCta} ${styles.testimonialCta}`}>
-            <strong>Your launch could be the next one on this list.</strong>
-            <div className={styles.portfolioCtaActions}>
-              <a className={`${styles.portfolioPrimary} ${styles.testimonialPrimary}`} href="#free-plan" onClick={openPlanModal}>Start my book <ArrowRight size={17} /></a>
-              <a className={styles.portfolioPhone} href="tel:+18887867135"><Phone size={16} />(888) 786-7135</a>
-              <button className={styles.portfolioChat} type="button" onClick={openChat}><MessageCircle size={16} />Live chat</button>
-            </div>
-          </div>
+
         </div>
+        <BookPublishingCompanyCta onOpenPlan={openPlanModal} onOpenChat={openChat} />
       </section>
 
-      <BookPublishingCompanyBundles onOpenPlan={openPlanModal} />
+      <BookPublishingCompanyBundles onOpenPlan={openPlanModal} onOpenChat={openChat} />
 
-      <BookPublishingCompanyShowcase />
+      <BookPublishingCompanyShowcase onOpenPlan={openPlanModal} onOpenChat={openChat} />
 
       <section className={styles.writtenReviewsSection} id="written-reviews" aria-labelledby="written-reviews-title">
         <div className={styles.writtenReviewsInner}>
@@ -589,20 +590,28 @@ export default function BookPublishingCompanyPage() {
           <p className={styles.writtenReviewsIntro}>Rated
             <strong> 4.4 out of 5 on Trustpilot.</strong> Here's what some of our authors have shared about their experience.
           </p>
-          <div className={styles.writtenReviewsGrid}>
-            {writtenReviews.map((review) => (
-              <article className={`${styles.writtenReviewCard} ${review.featured ? styles.writtenReviewCardFeatured : ""}`} key={review.author}>
-                <span className={styles.writtenReviewBadge}>{review.label}</span>
-                <span className={styles.writtenReviewStars} role="img" aria-label="5 out of 5 stars">★★★★★</span>
-                <blockquote>“{review.quote}”</blockquote>
-                <div className={styles.writtenReviewAttribution}>
-                  <h3>{review.author}</h3>
-                  <span>Trustpilot review</span>
+          <div className={styles.reviewsMarquee} tabIndex={0} role="region" aria-label="Author reviews. Hover or focus to pause scrolling.">
+            <div className={styles.reviewsMarqueeTrack}>
+              {[0, 1].map((copy) => (
+                <div className={styles.reviewsMarqueeGroup} key={copy} aria-hidden={copy === 1 ? true : undefined}>
+                  {writtenReviews.map((review) => (
+                    <article className={`${styles.writtenReviewCard} ${review.featured ? styles.writtenReviewCardFeatured : ""}`} key={review.author}>
+                      <span className={styles.writtenReviewBadge}>{review.label}</span>
+                      <span className={styles.writtenReviewStars} role="img" aria-label="5 out of 5 stars">★★★★★</span>
+                      <blockquote>“{review.quote}”</blockquote>
+                      <div className={styles.writtenReviewAttribution}>
+                        <h3>{review.author}</h3>
+                        <span>Trustpilot review</span>
+                      </div>
+                    </article>
+                  ))}
+
                 </div>
-              </article>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
+        <BookPublishingCompanyCta onOpenPlan={openPlanModal} onOpenChat={openChat} />
       </section>
 
       <section className={styles.publishingChallengesSection} id="publishing-challenges" aria-labelledby="publishing-challenges-title">
@@ -625,15 +634,9 @@ export default function BookPublishingCompanyPage() {
           </div>
           <p className={styles.publishingChallengesStatement}>Pine Book Publishing can help with every stage, from preparing your<br /> manuscript and
             designing your cover to publishing and promoting your finished book</p>
-          <div className={`${styles.portfolioCta} ${styles.publishingChallengesCta}`}>
-            <strong>Your book does not have to be one of them.</strong>
-            <div className={styles.portfolioCtaActions}>
-              <a className={`${styles.portfolioPrimary} ${styles.publishingChallengesPrimary}`} href="#free-plan" onClick={openPlanModal}>Talk to Our Team <ArrowRight size={17} /></a>
-              <a className={styles.portfolioPhone} href="tel:+18887867135"><Phone size={16} />(866) 841-7469</a>
-              <button className={styles.portfolioChat} type="button" onClick={openChat}><MessageCircle size={16} />Live chat</button>
-            </div>
-          </div>
+
         </div>
+        <BookPublishingCompanyCta onOpenPlan={openPlanModal} onOpenChat={openChat} />
       </section>
 
       <section className={styles.servicesSection} id="services" aria-labelledby="services-title">
@@ -653,15 +656,9 @@ export default function BookPublishingCompanyPage() {
               );
             })}
           </div>
-          <div className={styles.servicesCta}>
-            <strong>Every one of these is handled by a specialist, <br />under one named project manager.</strong>
-            <div className={styles.portfolioCtaActions}>
-              <a className={`${styles.portfolioPrimary} ${styles.servicesPrimary}`} href="#free-plan" onClick={openPlanModal}>Build my scope on a free call <ArrowRight size={17} /></a>
-              <a className={styles.portfolioPhone} href="tel:+18668417469"><Phone size={16} />(866) 841-7469</a>
-              <button className={styles.portfolioChat} type="button" onClick={openChat}><MessageCircle size={16} />Live chat</button>
-            </div>
-          </div>
+
         </div>
+        <BookPublishingCompanyCta onOpenPlan={openPlanModal} onOpenChat={openChat} />
       </section>
 
       <section className={styles.comparisonSection} id="why-choose-us" aria-labelledby="comparison-title">
@@ -687,15 +684,9 @@ export default function BookPublishingCompanyPage() {
               </tbody>
             </table>
           </div>
-          <div className={`${styles.portfolioCta} ${styles.comparisonCta}`}>
-            <strong>A book takes a lot of work beyond writing it. Let us help with the parts you need.</strong>
-            <div className={styles.portfolioCtaActions}>
-              <a className={`${styles.portfolioPrimary} ${styles.comparisonPrimary}`} href="#free-plan" onClick={openPlanModal}>Talk to Our Team <ArrowRight size={17} aria-hidden="true" /></a>
-              <a className={styles.portfolioPhone} href="tel:+18668417469"><Phone size={16} aria-hidden="true" />(866) 841-7469</a>
-              <button className={styles.portfolioChat} type="button" onClick={openChat}><MessageCircle size={16} aria-hidden="true" />Live chat</button>
-            </div>
-          </div>
+
         </div>
+        <BookPublishingCompanyCta onOpenPlan={openPlanModal} onOpenChat={openChat} />
       </section>
 
       <section className={styles.processSection} id="how-it-works" aria-labelledby="process-title">
@@ -712,11 +703,9 @@ export default function BookPublishingCompanyPage() {
               </article>
             ))}
           </div>
-          <div className={styles.processAction}>
-            <a className={styles.portfolioPrimary} href="#free-plan" onClick={openPlanModal}>Talk to Us About Your Book <ArrowRight size={17} aria-hidden="true" /></a>
-            <span className={styles.processCall}>or call <a href="tel:+18668417469">(866) 841-7469</a></span>
-          </div>
+
         </div>
+        <BookPublishingCompanyCta onOpenPlan={openPlanModal} onOpenChat={openChat} />
       </section>
 
       <section className={styles.guaranteeSection} id="satisfaction-guarantee" aria-labelledby="guarantee-title">
@@ -737,15 +726,9 @@ export default function BookPublishingCompanyPage() {
               </ul>
             </div>
           </div>
-          <div className={`${styles.portfolioCta} ${styles.guaranteeCta}`}>
-            <strong>We&apos;ll only get started once you&apos;ve agreed to the services and details outlined in your scope.</strong>
-            <div className={styles.portfolioCtaActions}>
-              <a className={`${styles.portfolioPrimary} ${styles.guaranteePrimary}`} href="#free-plan" onClick={openPlanModal}>Get My Publishing Scope <ArrowRight size={17} aria-hidden="true" /></a>
-              <a className={styles.portfolioPhone} href="tel:+18668417469"><Phone size={16} aria-hidden="true" />(866) 841-7469</a>
-              <button className={styles.portfolioChat} type="button" onClick={openChat}><MessageCircle size={16} aria-hidden="true" />Live chat</button>
-            </div>
-          </div>
+
         </div>
+        <BookPublishingCompanyCta onOpenPlan={openPlanModal} onOpenChat={openChat} />
       </section>
 
       <section className={styles.faqSection} id="faq" aria-labelledby="faq-title">
@@ -771,7 +754,7 @@ export default function BookPublishingCompanyPage() {
                 <h3>Have a few questions?</h3>
                 <p>Not sure what your book needs or where to start? Talk to our team. We&apos;re happy to discuss your manuscript, publishing costs, our services, or anything else you&apos;d like to know before getting started.</p>
                 <a className={`${styles.portfolioPrimary} ${styles.faqContact}`} href="#free-plan" onClick={openPlanModal}>Talk to Our Team <ArrowRight size={17} aria-hidden="true" /></a>
-                <div className={styles.faqCall}>or call <a href="tel:+18668417469">(866) 841-7469</a></div>
+                <div className={styles.faqCall}>or call <a href="tel:+18887867135">(888) 786-7135</a></div>
               </div>
             </aside>
           </div>
@@ -788,7 +771,7 @@ export default function BookPublishingCompanyPage() {
               {contactBenefits.map((benefit) => <li key={benefit}><span className={styles.finalCheck}><Check size={12} strokeWidth={2.5} aria-hidden="true" /></span>{benefit}</li>)}
             </ul>
             <div className={styles.finalActions}>
-              <a className={styles.portfolioPhone} href="tel:+18668417469"><Phone size={16} aria-hidden="true" />(866) 841-7469</a>
+              <a className={styles.portfolioPhone} href="tel:+18887867135"><Phone size={16} aria-hidden="true" />(888) 786-7135</a>
               <button className={styles.portfolioChat} type="button" onClick={openChat}><MessageCircle size={16} aria-hidden="true" />Live chat</button>
             </div>
           </div>
@@ -798,7 +781,7 @@ export default function BookPublishingCompanyPage() {
               <input id="strategy-author-name" name="name" autoComplete="name" placeholder="Your Name" required />
               <div className={styles.finalFormRow}>
                 <div><label className={styles.visuallyHidden} htmlFor="strategy-author-email">Email Address</label><input id="strategy-author-email" name="email" type="email" autoComplete="email" placeholder="Email Address" required /></div>
-                <div><label className={styles.visuallyHidden} htmlFor="strategy-author-phone">Phone Number</label><CountryPhoneInput id="strategy-author-phone" name="phone" value={phones.final} onChange={(event) => setPhones((current) => ({ ...current, final: event.target.value }))} wrapperClassName={styles.countryPhone} placeholder="Phone Number" required /></div>
+                <div><label className={styles.visuallyHidden} htmlFor="strategy-author-phone">Phone Number</label><CountryPhoneInput preferredCountries={preferredPhoneCountries} id="strategy-author-phone" name="phone" value={phones.final} onChange={(event) => setPhones((current) => ({ ...current, final: event.target.value }))} wrapperClassName={styles.countryPhone} placeholder="Phone Number" required /></div>
               </div>
               <label className={styles.visuallyHidden} htmlFor="strategy-author-message">Tell Us About Your Book</label>
               <textarea id="strategy-author-message" name="message" placeholder="Tell Us About Your Book" rows="4" required />
@@ -808,8 +791,9 @@ export default function BookPublishingCompanyPage() {
             <p className={styles.finalPrivacy}><LockKeyhole size={12} aria-hidden="true" />Your manuscript and personal details will be treated confidentially.</p>
           </div>
         </div>
+        <BookPublishingCompanyCta onOpenPlan={openPlanModal} onOpenChat={openChat} />
       </section>
-      <BrandFooterBook />
+      <BrandFooterBook phoneHref="tel:+18887867135" />
       {planModalOpen && (
         <div className={styles.planModalBackdrop} onClick={() => setPlanModalOpen(false)}>
           <div className={styles.planModal} ref={modalPanelRef} role="dialog" aria-modal="true" aria-labelledby="plan-modal-title" aria-describedby="plan-modal-description" onClick={(event) => event.stopPropagation()}>
@@ -843,7 +827,7 @@ export default function BookPublishingCompanyPage() {
                 <input id="popup-author-name" ref={modalNameRef} name="name" autoComplete="name" placeholder="Your name" required />
                 <div className={styles.planModalFormRow}>
                   <div><label className={styles.visuallyHidden} htmlFor="popup-author-email">Email address</label><input id="popup-author-email" name="email" type="email" autoComplete="email" placeholder="Email address" required /></div>
-                  <div><label className={styles.visuallyHidden} htmlFor="popup-author-phone">Phone number</label><CountryPhoneInput id="popup-author-phone" name="phone" value={phones.modal} onChange={(event) => setPhones((current) => ({ ...current, modal: event.target.value }))} wrapperClassName={styles.countryPhone} placeholder="Phone number" required /></div>
+                  <div><label className={styles.visuallyHidden} htmlFor="popup-author-phone">Phone number</label><CountryPhoneInput preferredCountries={preferredPhoneCountries} id="popup-author-phone" name="phone" value={phones.modal} onChange={(event) => setPhones((current) => ({ ...current, modal: event.target.value }))} wrapperClassName={styles.countryPhone} placeholder="Phone number" required /></div>
                 </div>
                 <label className={styles.visuallyHidden} htmlFor="popup-author-message">Message</label>
                 <textarea id="popup-author-message" name="message" placeholder="Message — genre, length, where your book is right now" />
