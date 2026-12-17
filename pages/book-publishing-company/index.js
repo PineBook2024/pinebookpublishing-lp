@@ -501,7 +501,7 @@ export default function BookPublishingCompanyPage() {
       <section className={styles.statsSection} aria-label="Publishing results">
         <div className={styles.statsGrid}>
           <div className={styles.stat}><strong>500+</strong><span>Books published</span></div>
-          <div className={styles.stat}><strong>99+</strong><span>Client satisfaction</span></div>
+          <div className={styles.stat}><strong>99%</strong><span>Client satisfaction</span></div>
           <div className={styles.stat}><strong>100%</strong><span>Rights ownership</span></div>
           <div className={styles.stat}><strong>400+</strong><span>Publishing platforms</span></div>
         </div>
