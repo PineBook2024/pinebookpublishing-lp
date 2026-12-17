@@ -152,7 +152,8 @@ const publishingChallenges = [
     title: "Getting Your Book in Front of Readers",
     description: " Listing your book doesn't guarantee readers will find it. Your description, keywords, categories and marketing all help them discover it.",
     icon: "launch",
-  },
+  }
+
 ];
 
 const publishingServices = [
@@ -214,6 +215,10 @@ const publishingProcess = [
   {
     title: "Publishing",
     description: "Once the book is finalized, we prepare the publishing files and handle the agreed publishing steps.",
+  },
+  {
+    title: "Marketing",
+    description: "After publication, we can help promote your book through our marketing services and reach more potential readers.",
   },
 ];
 
