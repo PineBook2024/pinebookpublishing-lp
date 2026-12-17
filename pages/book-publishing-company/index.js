@@ -410,6 +410,7 @@ export default function BookPublishingCompanyPage() {
             <span>Now booking this quarter&apos;s launches. <strong>We take on only 12 new authors a month,</strong> so every book gets real attention.</span>
           </div>
           <div className={styles.languageBar}>
+            <a className={styles.headerPhone} href="tel:+18887867135"><Phone size={15} aria-hidden="true" /><span>(888) 786-7135</span></a>
             <a className={styles.supportEmail} href="mailto:support@pinebookpublishing.com">support@pinebookpublishing.com</a>
             <LanguageSelectorDropdown />
           </div>
@@ -422,7 +423,6 @@ export default function BookPublishingCompanyPage() {
             {navigation.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
           </nav>
           <div className={styles.headerActions}>
-            <a className={styles.headerPhone} href="tel:+18887867135"><Phone size={15} aria-hidden="true" /><span>(888) 786-7135</span></a>
             <a className={styles.headerButton} href="#free-plan" onClick={openPlanModal}>Book a free call</a>
           </div>
           <button className={styles.menuToggle} type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
