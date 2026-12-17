@@ -15,9 +15,9 @@ import LanguageSelectorDropdown from "../components/LanguageSelectorDropdown";
 const preferredPhoneCountries = ["US", "GB", "CA"];
 
 const navigation = [
-  ["Our Client Reviews", "#written-reviews"],
   ["Services", "#services"],
   ["Packages", "#packages"],
+  ["Our Client Reviews", "#written-reviews"],
   ["How it works", "#how-it-works"],
   ["FAQ", "#faq"],
 ];
@@ -446,7 +446,7 @@ export default function BookPublishingCompanyPage() {
             </div>
           </div>
           <aside className={styles.formCard} id="free-plan" aria-labelledby="form-title">
-            <div className={styles.cardEyebrow}><span />PUBLISH YOUR BOOK ON GLOBAL</div>
+            <div className={styles.cardEyebrow}><span />PUBLISH YOUR BOOK WORLDWIDE</div>
             <h2 id="form-title">&amp; Become a <span>Best-Selling Author!</span></h2>
             <div className={styles.goldRule} />
             <p className={styles.formDescription}>Tell us about your book. We&apos;ll map the launch and send a written scope.</p>
@@ -495,10 +495,10 @@ export default function BookPublishingCompanyPage() {
 
       <section className={styles.statsSection} aria-label="Publishing results">
         <div className={styles.statsGrid}>
-          <div className={styles.stat}><strong>100+</strong><span>Books published</span></div>
-          <div className={styles.stat}><strong>98+</strong><span>Client satisfaction</span></div>
+          <div className={styles.stat}><strong>500+</strong><span>Books published</span></div>
+          <div className={styles.stat}><strong>99+</strong><span>Client satisfaction</span></div>
           <div className={styles.stat}><strong>100%</strong><span>Rights ownership</span></div>
-          <div className={styles.stat}><strong>20+</strong><span>Publishing platforms</span></div>
+          <div className={styles.stat}><strong>400+</strong><span>Publishing platforms</span></div>
         </div>
       </section>
 
