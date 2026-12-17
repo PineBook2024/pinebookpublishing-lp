@@ -1,5 +1,6 @@
 import BookPublishingCompanyCta from "../../components/BookPublishingCompanyCta";
 import Head from "next/head";
+import videoTestimonials from "../../lib/authorTestimonials";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Book, Check, ChevronLeft, ChevronRight, Clock3, Gift, Headphones, Loader, LockKeyhole, Menu, MessageCircle, PenLine, Phone, Play, Rocket, Search, Shield, Volume2, X } from "lucide-react";
@@ -60,45 +61,59 @@ const offerDesignCovers = [
 
 const coverRows = [offerDesignCovers.slice(0, 5), offerDesignCovers.slice(5)];
 
-const authorTestimonials = [
-  {
-    name: "Stacey L. Joiner",
-    book: "Rising 2 B'Come",
-    description: "Stacey shares her publishing experience.",
-    poster: "/brand-img/book-publishing-company/testimonials/v4-poster.jpg",
-    videoUrl: "/images/v4.mp4",
-  },
-  {
-    name: "Edward Agbai",
-    book: "The 2023 Elections in Nigeria",
-    description: "Edward shares his publishing experience.",
-    poster: "/brand-img/book-publishing-company/testimonials/v1-poster.jpg",
-    videoUrl: "/images/v1.mp4",
-  },
-  {
-    name: "Pamela Harry",
-    book: "I Am a BOY | I Am a GIRL",
-    description: "Pamela shares her children's books and her experience.",
-    poster: "/brand-img/book-publishing-company/testimonials/v6-poster.jpg",
-    videoUrl: "/images/v6.mp4",
-  },
-  {
-    name: "Lesvi Ferrel",
-    book: "Author video testimonial",
-    description: "Lesvi shares her publishing experience.",
-    poster: "/brand-img/book-publishing-company/testimonials/v5-poster.jpg",
-    videoUrl: "/images/v5.mp4",
-  },
-  {
-    name: "Katie Loftis",
-    book: "Thorns Are More Deadly",
-    description: "Katie shares her book and her publishing experience.",
-    poster: "/brand-img/book-publishing-company/testimonials/v3-poster.jpg",
-    videoUrl: "/images/v3.mp4",
-  },
-];
+const authorTestimonials = videoTestimonials.map((video) => ({
+  name: video.clientname.trim(),
+  book: video.BookTitle.trim(),
+  consultant: video.Consultant,
+  projectManager: video.ProjectManager.trim(),
+  youtube: true,
+  videoUrl: video.src,
+  poster: `https://img.youtube.com/vi/${video.src.split('/embed/')[1].split('?')[0]}/hqdefault.jpg`,
+}));
 
 const writtenReviews = [
+  {
+    "label": "Aside from issues on what I wanted…",
+    "quote": "Aside from issues on what I wanted regarding cover art and stuff regarding my first PM, I’ve been enjoying working with Pine Book. Thanks to my new PM Amara I’m feeling more confident about my book once it’s done as like with any soon to be publisher/author they’ll wonder if their work will do well and make many want to read it. Whatever happens I’m confident that things will go well especially with my continued partnership with Pine Book.",
+    "author": "EvanF",
+    "date": "Oct 16, 2024",
+    "url": "https://www.trustpilot.com/reviews/670ebb76b0812c1bb50e9102"
+  },
+  {
+    "label": "I came to Pine Book Writing to…",
+    "quote": "I came to Pine Book Writing to re-launch my books. My project manager was Lia and she helped me so much with the editing process which, is by far the hardest thing to do. She then helped me with my covers and I know it wasn’t easy but, Lia knew I had a vision and she helped me recreate it! Thank you to everyone that assisted on this project!!!",
+    "author": "Unique Spencer",
+    "date": "Oct 16, 2024",
+    "url": "https://www.trustpilot.com/reviews/670ec0c34bd9530b421c7a35"
+  },
+  {
+    "label": "Highly recommended",
+    "quote": "After two disappointing experiences with other publishers, I finally found Pine Book Writing, and it was a game-changer. Their professionalism was outstanding, and working with them was a pleasure. Steve, Ryan, and Fiona were exceptional, guiding me through every step of the project with expertise and care. I highly recommend Pine Book Writing for anyone seeking a top-notch publishing experience.",
+    "author": "Mary Gunn",
+    "date": "Sep 5, 2024",
+    "url": "https://www.trustpilot.com/reviews/66d8f839c119e14570f3cc3a"
+  },
+  {
+    "label": "Top notch from beginning to end",
+    "quote": "Top notch from beginning to end. Finally found a publishing company who does what they promise. Lia and the group at Pine book is the real deal. I'm not easy to work with, because I expect to get what I pay for. Let me tell you I got everything and more. They delivered my book when they said they would and followed up even after the release to make sure I was still happy with everything. They made this more enjoyable by keeping me in the loop the whole time. Also they weren’t pushy, they did it the way I asked. Will definitely turn to them for my second book. If you want a fair price and the best service look no further. Thank you Pine book.",
+    "author": "BigKid Gamez",
+    "date": "Sep 13, 2024",
+    "url": "https://www.trustpilot.com/users/64ed33d046ee6200126f1c6c"
+  },
+  {
+    "label": "This is John Bowman",
+    "quote": "This is John Bowman. I would just love to give a shout out to Pine Book Writing, my experience with them has really been beyond words. From.Lia Sinclair, Damon Peters for taking me on. I am a Christian and it has been an answer to my prayers after 4 1/2 years looking for an honest publisher thank you all so much.",
+    "author": "John Bowman",
+    "date": "May 30, 2024",
+    "url": "https://www.trustpilot.com/reviews/6659123899d40666a7b06b45"
+  },
+  {
+    "label": "results for value.",
+    "quote": "I had a great experience because as a first-time author I didn't really know the process. They helped walk me through the process step by step. Whenever I needed to talk with them, they made time for me. We had a big project, and they helped me finish it. My time spent with Pine Book Publishing produced results. They helped me finish my project and for that I am very thankful.",
+    "author": "kyle climer",
+    "date": "Jul 21, 2024",
+    "url": "https://www.trustpilot.com/reviews/669d127512bc98c19572c5d1"
+  },
   {
     label: "PROJECT SUPPORT & COMMUNICATION",
     quote: "I had a very positive experience working with Pine Book Writing. My Project Manager, Rex Brown, was very knowledgeable and professional. He was also very patient, kind and answered all my emails and texts in a timely manner. I was very satisfied with the whole process and I love my book! I highly recommend Pine Book Writing.",
@@ -390,6 +405,7 @@ export default function BookPublishingCompanyPage() {
             <span>Now booking this quarter&apos;s launches. <strong>We take on only 12 new authors a month,</strong> so every book gets real attention.</span>
           </div>
           <div className={styles.languageBar}>
+            <a className={styles.supportEmail} href="mailto:support@pinebookpublishing.com">support@pinebookpublishing.com</a>
             <LanguageSelectorDropdown />
           </div>
         </div>
@@ -536,9 +552,21 @@ export default function BookPublishingCompanyPage() {
             <div className={styles.testimonialViewport} ref={testimonialViewportRef} onScroll={updateTestimonialArrows}>
               <div className={styles.testimonialTrack}>
                 {authorTestimonials.map((testimonial) => (
-                  <article className={styles.testimonialCard} key={testimonial.name}>
+                  <article className={styles.testimonialCard} key={testimonial.videoUrl}>
                     <div className={styles.testimonialMedia}>
-                      <video
+                      {testimonial.youtube ? (
+                        activeTestimonialVideo === testimonial.videoUrl ? (
+                          <iframe className={styles.testimonialVideo} src={`${testimonial.videoUrl}${testimonial.videoUrl.includes("?") ? "&" : "?"}autoplay=1`} title={`${testimonial.name} ? ${testimonial.book}`} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen style={{ border: 0 }} />
+                        ) : (
+                          <>
+                            <img className={styles.testimonialVideo} src={testimonial.poster} alt={`${testimonial.name} video testimonial`} loading="lazy" />
+                            <button className={styles.testimonialPlay} type="button" aria-label={`Play ${testimonial.name} video testimonial for ${testimonial.book}`} onClick={() => {
+                              Object.values(testimonialVideoRefs.current).forEach((video) => video.pause());
+                              setActiveTestimonialVideo(testimonial.videoUrl);
+                            }}><Play size={17} fill="currentColor" /></button>
+                          </>
+                        )
+                      ) : <video
                         ref={(element) => { if (element) testimonialVideoRefs.current[testimonial.videoUrl] = element; else delete testimonialVideoRefs.current[testimonial.videoUrl]; }}
                         className={styles.testimonialVideo}
                         controls
@@ -553,8 +581,8 @@ export default function BookPublishingCompanyPage() {
                         }}
                         onPause={() => setActiveTestimonialVideo((current) => current === testimonial.videoUrl ? null : current)}
                         onEnded={() => setActiveTestimonialVideo((current) => current === testimonial.videoUrl ? null : current)}
-                      />
-                      {activeTestimonialVideo !== testimonial.videoUrl && (
+                      />}
+                      {!testimonial.youtube && activeTestimonialVideo !== testimonial.videoUrl && (
                         <button className={styles.testimonialPlay} type="button" aria-label={`Play ${testimonial.name} video testimonial`} onClick={() => testimonialVideoRefs.current[testimonial.videoUrl]?.play()}><Play size={17} fill="currentColor" /></button>
                       )}
                     </div>
@@ -563,7 +591,8 @@ export default function BookPublishingCompanyPage() {
                         <h3>{testimonial.name}</h3>
                       </div>
                       <p className={styles.testimonialBook}>{testimonial.book}</p>
-                      <p className={styles.testimonialDescription}>{testimonial.description}</p>
+                      {testimonial.consultant && <p className={styles.testimonialDescription}><strong>Consultant:</strong> {testimonial.consultant}<br /><strong>Project Manager:</strong> {testimonial.projectManager}</p>}
+                      {testimonial.description && <p className={styles.testimonialDescription}>{testimonial.description}</p>}
                     </div>
                   </article>
                 ))}
@@ -601,7 +630,8 @@ export default function BookPublishingCompanyPage() {
                       <blockquote>“{review.quote}”</blockquote>
                       <div className={styles.writtenReviewAttribution}>
                         <h3>{review.author}</h3>
-                        <span>Trustpilot review</span>
+                        <span>{review.date ? `Trustpilot review ? ${review.date}` : "Trustpilot review"}</span>
+                        {review.url && <a href={review.url} target="_blank" rel="noopener noreferrer" tabIndex={copy === 1 ? -1 : undefined}>Read review on Trustpilot</a>}
                       </div>
                     </article>
                   ))}
@@ -800,7 +830,7 @@ export default function BookPublishingCompanyPage() {
             <button className={styles.planModalClose} type="button" aria-label="Close publishing plan popup" onClick={() => setPlanModalOpen(false)}><X size={18} aria-hidden="true" /></button>
             <div className={styles.planModalInfo}>
               <div className={styles.planModalEyebrow}><Gift size={14} aria-hidden="true" />FREE 30-MINUTE STRATEGY CALL</div>
-              <h2 id="plan-modal-title">Get your free publishing plan.</h2>
+              <h2 id="plan-modal-title">Get your publishing plan.</h2>
               <p id="plan-modal-description">Tell us where your book is. A publishing consultant reads it, maps the launch and sends back a written scope and a fixed quote — whether you go ahead or not.</p>
               <ul className={styles.planModalChecklist}>
                 <li><Check size={15} aria-hidden="true" />A written publishing plan for your book</li>
