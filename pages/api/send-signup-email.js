@@ -47,6 +47,10 @@ export default async function handler(req, res) {
     const isContactForm = formType === 'contact' || fullName;
     const userName = isContactForm ? fullName : firstName;
     const userPhone = isContactForm ? phoneNumber : phone;
+    const phoneText = String(userPhone || "").trim();
+    const displayPhone = !phoneText || phoneText.startsWith("+")
+      ? phoneText
+      : `${countryCode || (isContactForm ? "+1" : "")} ${phoneText}`.trim();
 
     if (isContactForm) {
       // Contact Form Email Templates
@@ -69,7 +73,7 @@ export default async function handler(req, res) {
                 </tr>
                 <tr>
                   <td style="padding:8px 0; font-weight:600;">Phone:</td>
-                  <td>${countryCode || "+1"} ${userPhone}</td>
+                  <td>${displayPhone}</td>
                 </tr>
                 <tr>
                   <td style="padding:8px 0; font-weight:600;">Message:</td>
@@ -143,7 +147,7 @@ export default async function handler(req, res) {
                   </tr>
                   <tr>
                     <td style="padding:6px 0; color:#666;">Phone:</td>
-                    <td style="padding:6px 0;">${countryCode || "+1"} ${userPhone}</td>
+                    <td style="padding:6px 0;">${displayPhone}</td>
                   </tr>
                   <tr>
                     <td style="padding:6px 0; color:#666;">Prefered Meeting Time:</td>
@@ -226,7 +230,7 @@ export default async function handler(req, res) {
                 </tr>
                 <tr>
                   <td style="padding:8px 0; font-weight:600;">Phone:</td>
-                  <td>${countryCode || ""} ${userPhone}</td>
+                  <td>${displayPhone}</td>
                 </tr> 
                 <tr>
                   <td style="padding:8px 0; font-weight:600;">Service:</td>
@@ -297,7 +301,7 @@ export default async function handler(req, res) {
                   </tr>
                   <tr>
                     <td style="padding:6px 0; color:#666;">Phone:</td>
-                    <td style="padding:6px 0;">${countryCode || ""} ${userPhone}</td>
+                    <td style="padding:6px 0;">${displayPhone}</td>
                   </tr>
                   <tr>
                     <td style="padding:6px 0; color:#666;">Prefered Meeting Time:</td>

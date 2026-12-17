@@ -3,6 +3,7 @@
 import React, { useEffect } from "react";
 import Footer from "./components/Footer";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import Head from "next/head";
 import Script from "next/script";
 
@@ -14,7 +15,8 @@ import Script from "next/script";
 
 
 export default function Home() {
-   
+    const router = useRouter();
+    const fromPublishingCompany = router.query.from === "book-publishing-company";
     return (
 
         <>
@@ -36,14 +38,14 @@ export default function Home() {
                             </svg>
                             <h1 className="text-4xl font-bold">Thank You !</h1>
                             <p>Thank you for your interest!</p>
-                            <Link href={'/'}
+                            <Link href={fromPublishingCompany ? "/book-publishing-company" : "/"}
                                 className="inline-flex items-center px-4 py-2 header-submit-btn border border-indigo-300 rounded rounded-full hover:text-black">
                                 <svg xmlns="http://www.w3.org/2000/svg" className="w-3 h-3 mr-2" fill="none" viewBox="0 0 24 24"
                                     stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M7 16l-4-4m0 0l4-4m-4 4h18" />
                                 </svg>
                                 <span className="text-sm font-medium">
-                                    Home
+                                    {fromPublishingCompany ? "Back" : "Home"}
                                 </span>
                             </Link>
                         </div>

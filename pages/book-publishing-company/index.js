@@ -1,5 +1,6 @@
 import BookPublishingCompanyCta from "../../components/BookPublishingCompanyCta";
 import Head from "next/head";
+import { useRouter } from "next/router";
 import videoTestimonials from "../../lib/authorTestimonials";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -11,6 +12,8 @@ import styles from "./BookPublishingCompany.module.css";
 import CountryPhoneInput from "../../components/CountryPhoneInput";
 import GoogleTranslateWidget from "../components/GoogleTranslateWidget";
 import LanguageSelectorDropdown from "../components/LanguageSelectorDropdown";
+import useHubspotForm from "../../hooks/hubspot";
+import firstSuccessfulSubmission from "../../utils/firstSuccessfulSubmission";
 
 const preferredPhoneCountries = ["US", "GB", "CA"];
 
@@ -259,6 +262,8 @@ function ComparisonValue({ value }) {
 }
 
 export default function BookPublishingCompanyPage() {
+  const router = useRouter();
+  const { submitMainContactForm } = useHubspotForm();
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState(null);
   const [submitting, setSubmitting] = useState(false);
@@ -367,21 +372,41 @@ export default function BookPublishingCompanyPage() {
     const form = event.currentTarget;
     const fields = new FormData(form);
     try {
-      const response = await fetch("/api/lead-capture", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fullName: fields.get("name"),
-          email: fields.get("email"),
-          phoneNumber: fields.get("phone"),
-          message: fields.get("message") || "Requested a free publishing plan from the popup.",
-          service: formKind === "modal" ? "Book publishing company free plan popup" : formKind === "final" ? "Book publishing company strategy call" : "Book publishing company free plan",
+      const payload = {
+        fullName: fields.get("name"),
+        email: fields.get("email"),
+        phoneNumber: fields.get("phone"),
+        message: fields.get("message") || "Requested a free publishing plan from the popup.",
+        service: formKind === "modal" ? "Book publishing company free plan popup" : formKind === "final" ? "Book publishing company strategy call" : "Book publishing company free plan",
+      };
+      const postSubmission = async (url, body) => {
+        const response = await fetch(url, {
+          method: "POST",
+          keepalive: true,
+          signal: AbortSignal.timeout(15000),
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const result = await response.json().catch(() => null);
+        return response.ok && result?.success === true;
+      };
+      const accepted = await firstSuccessfulSubmission([
+        submitMainContactForm(payload.fullName, payload.email, payload.phoneNumber,
+          `${payload.message}\n\nService: ${payload.service}\nSource: ${window.location.href}`).then(Boolean),
+        postSubmission("/api/send-signup-email", {
+          ...payload,
+          message: `${payload.message}\n\nService: ${payload.service}`,
+          formType: payload.service,
+          referringPage: document.referrer || "Direct",
+          currentPage: window.location.href,
         }),
-      });
-      if (!response.ok) throw new Error("We couldn't send your request. Please call us instead.");
+        postSubmission("/api/lead-capture", payload),
+      ]);
+      if (!accepted) throw new Error("We couldn't send your request. Please try again or call (888) 786-7135.");
       setMessage(formKind === "final" ? "Thanks! We'll be in touch about your strategy call." : "Thanks! We'll be in touch with your free plan.");
       form.reset();
       setPhones((current) => ({ ...current, [formKind]: "" }));
+      await router.push("/thank-you?from=book-publishing-company");
     } catch (error) {
       setMessage(error.message || "We couldn't send your request. Please call us instead.");
     } finally {
