@@ -28,7 +28,7 @@ export default function BookPublishingCompanyShowcase({ onOpenPlan, onOpenChat }
         <div className={styles.showcaseInner}>
           <div className={styles.portfolioEyebrow}><span />A Bigger Stage for Your Book</div>
           <h2 id="billboard-title">NY TIMES SQUARE BILLBOARD REVEALS</h2>
-          <p className={styles.showcaseIntro}>Every book deserves a big celebration. Check out these real moments we helped our authors launch their hard work right into the heart of Times Square!</p>
+          <p className={styles.showcaseIntro}>Every book deserves a big celebration. Take a look at how we've helped our authors celebrate their book launches right in the heart of Times Square!</p>
           <div className={styles.billboardGrid}>
             {[1, 2].map((number) => (
               <div className={styles.billboardCard} key={number}>
@@ -41,7 +41,7 @@ export default function BookPublishingCompanyShowcase({ onOpenPlan, onOpenChat }
             ))}
           </div>
         </div>
-      <BookPublishingCompanyCta onOpenPlan={onOpenPlan} onOpenChat={onOpenChat} />
+        <BookPublishingCompanyCta onOpenPlan={onOpenPlan} onOpenChat={onOpenChat} />
       </section>
 
       <section className={`${styles.showcaseSection} ${styles.showcaseTint}`} aria-labelledby="signing-title">
@@ -56,7 +56,7 @@ export default function BookPublishingCompanyShowcase({ onOpenPlan, onOpenChat }
             ))}
           </div>
         </div>
-      <BookPublishingCompanyCta onOpenPlan={onOpenPlan} onOpenChat={onOpenChat} />
+        <BookPublishingCompanyCta onOpenPlan={onOpenPlan} onOpenChat={onOpenChat} />
       </section>
 
       <section className={styles.showcaseSection} id="case-studies" aria-labelledby="success-stories-title">
@@ -81,7 +81,7 @@ export default function BookPublishingCompanyShowcase({ onOpenPlan, onOpenChat }
             <button type="button" onClick={() => slideStories(1)} aria-label="Next case study" aria-controls="company-case-studies-slider"><ChevronRight size={22} aria-hidden="true" /></button>
           </div>
         </div>
-      <BookPublishingCompanyCta onOpenPlan={onOpenPlan} onOpenChat={onOpenChat} />
+        <BookPublishingCompanyCta onOpenPlan={onOpenPlan} onOpenChat={onOpenChat} />
       </section>
     </>
   );

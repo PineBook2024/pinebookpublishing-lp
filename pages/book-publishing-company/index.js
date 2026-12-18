@@ -37,9 +37,9 @@ const publishingPlatforms = [
 ];
 
 const benefits = [
-  "You keep your book rights and receive 100% of your royalties.",
-  "We'll design your cover and book interior to suit your genre.",
-  "We'll also take care of keyword optimization, book categories, enhanced product listings, and advertising.",
+  "You keep the rights to your book and receive 100% of your royalties.",
+  "We'll design your book cover and interior to suit your genre.",
+  "We'll handle keyword optimization, category selection, enhanced product listings, and advertising.",
 ];
 
 // These are the ten covers shown in Book Cover Design on /book-publishing-offer.
@@ -142,13 +142,13 @@ const writtenReviews = [
 
 const publishingChallenges = [
   {
-    title: "Getting Your Book Published",
+    title: "Getting Your Book Published How to Publish a Book",
     description: "Self-publishing platforms require details such as trim size, ISBNs, keywords, categories, and pricing. First-time authors may find the setup confusing at first.",
     icon: "kdp",
   },
   {
-    title: "Getting the Cover and Pages Ready",
-    description: "Your cover should suit its genre, while fonts, spacing, margins and layout should work well in print and digital formats",
+    title: "Closing statement",
+    description: "We offers book publishing services for every stage, from preparing your manuscript and designing your cover to publishing and promoting your finished book.",
     icon: "cover",
   },
   {
@@ -461,7 +461,7 @@ export default function BookPublishingCompanyPage() {
             <div className={styles.eyebrow}><span />DONE-FOR-YOU · EDITING, DESIGN, LAUNCH &amp; ADS</div>
             <h1>Top-Rated <span className={styles.titleAccent}>Book</span><br />Publishing <span className={styles.titleAccent}>Company</span></h1>
             <h2>Your book, professionally<br /><span>published</span> worldwide.</h2>
-            <p className={styles.intro}>We help authors publish their books without having to navigate the complexities of self-publishing on their own. From editing and cover design to formatting, publishing, and book advertising, we handle the work involved in getting your book ready for readers. First-time authors can get the support they need throughout the process.</p>
+            <p className={styles.intro}>Looking for a book publisher to help you publish your book? We help authors with the work involved in self-publishing, from editing and cover design to formatting, publishing, and book advertising. Whether you're a first-time author or looking to publish a book you've already written, our team can help get your manuscript ready for readers.</p>
             <ul className={styles.benefits}>
               {benefits.map((benefit) => <li key={benefit}><span className={styles.check}><Check size={12} strokeWidth={2.5} /></span>{benefit}</li>)}
             </ul>
@@ -536,7 +536,7 @@ export default function BookPublishingCompanyPage() {
         <div className={styles.portfolioInner}>
           <div className={styles.portfolioEyebrow}><span />Covers We Have Put on Shelf</div>
           <h2 id="published-work-title">A LOOK AT OUR BOOK COVERS</h2>
-          <p className={styles.portfolioIntro}>Here are some of the covers we've designed for our authors, across a range of genres and styles.</p>
+          <p className={styles.portfolioIntro}>Take a look at some of our book cover designs, created for authors across a range of genres and styles.</p>
           <div className={styles.coverMarquee} aria-label="Book cover design gallery">
             {coverRows.map((row, rowIndex) => (
               <div className={styles.coverMarqueeRow} key={rowIndex}>
@@ -753,7 +753,7 @@ export default function BookPublishingCompanyPage() {
         <div className={styles.processInner}>
           <div className={styles.portfolioEyebrow}><span />HOW IT WORKS</div>
           <h2 id="process-title">Getting Your Book Published</h2>
-          <p className={styles.processIntro}>Not sure what happens after you get in touch? Here&apos;s what the process looks like, from discussing your manuscript to getting the finished book published.</p>
+          <p className={styles.processIntro}>We'll go through the book publishing services available, along with the options and package details, so you know what's included before getting started.</p>
           <div className={styles.processTimeline}>
             {publishingProcess.map((step, index) => (
               <article className={styles.processStep} key={step.title}>
@@ -777,8 +777,7 @@ export default function BookPublishingCompanyPage() {
             </div>
             <div className={styles.guaranteeCopy}>
               <div className={styles.portfolioEyebrow}><span />YOUR SATISFACTION MATTERS</div>
-              <h2 id="guarantee-title">We&apos;re Not Done Until You&apos;re Happy With the Result.</h2>
-              <p>We&apos;ll continue making changes to your book cover and interior until you&apos;re happy with how everything looks. Before work begins, you&apos;ll receive a written outline of what&apos;s included, and we&apos;ll get your approval before moving on to each next step.</p>
+              <h2 id="guarantee-title">We'll continue making changes to your book cover design and interior layout until you're happy with how everything looks. Before work begins, you'll receive a written outline of what's included, and we'll get your approval before moving on to each next step.</p>
               <ul>
                 <li><span><Check size={12} aria-hidden="true" /></span>Unlimited changes to your cover and interior design.</li>
                 <li><span><Check size={12} aria-hidden="true" /></span>Your approval before moving forward at each stage.</li>
@@ -812,7 +811,7 @@ export default function BookPublishingCompanyPage() {
               <div className={styles.faqAsideContent}>
                 <div className={styles.faqRating}><span className={styles.faqStars} aria-label="5 stars">★★★★★</span><strong>4.4 / 5</strong><span>Trustpilot Reviews</span></div>
                 <h3>Have a few questions?</h3>
-                <p>Not sure what your book needs or where to start? Talk to our team. We&apos;re happy to discuss your manuscript, publishing costs, our services, or anything else you&apos;d like to know before getting started.</p>
+                <p>Not sure what your book needs or where to start? Talk to our team. We're happy to discuss your manuscript, publishing costs, our book publishing services, or anything else you'd like to know before getting started.</p>
                 <a className={`${styles.portfolioPrimary} ${styles.faqContact}`} href="#free-plan" onClick={openPlanModal}>Talk to Our Team <ArrowRight size={17} aria-hidden="true" /></a>
                 <div className={styles.faqCall}>or call <a href="tel:+18887867135">(888) 786-7135</a></div>
               </div>
@@ -826,7 +825,7 @@ export default function BookPublishingCompanyPage() {
           <div className={styles.finalCopy}>
             <div className={styles.finalEyebrow}><span />YOUR STORY DESERVES READERS</div>
             <h2 id="strategy-call-title">Stop sitting on<br />your manuscript.</h2>
-            <p className={styles.finalIntro}>Have a manuscript ready but aren&apos;t sure what to do next? Get in touch with us. Tell us about your book, and we&apos;ll discuss the publishing services you may need.</p>
+            <p className={styles.finalIntro}>Have a manuscript ready but aren't sure what to do next? Get in touch with us. Tell us about your book, and we'll discuss the services you need to publish your book.</p>
             <ul className={styles.finalBenefits}>
               {contactBenefits.map((benefit) => <li key={benefit}><span className={styles.finalCheck}><Check size={12} strokeWidth={2.5} aria-hidden="true" /></span>{benefit}</li>)}
             </ul>

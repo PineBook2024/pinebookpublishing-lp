@@ -87,10 +87,10 @@ export default function BookPublishingCompanyBundles({ onOpenPlan, onOpenChat })
             <span><Shield size={16} aria-hidden="true" />No hidden charges</span>
             <span><Shield size={16} aria-hidden="true" />Money-back guarantee</span>
           </div>
-          <p className={styles.note}>Not sure which one fits? Send us the manuscript — we&apos;ll tell you which package your book actually needs, and quote it in writing.</p>
+          <p className={styles.note}>Not sure which book publishing package is right for you? Send us your manuscript, and we'll help you choose the services your book needs and provide a written quote.</p>
         </div>
       </div>
-    <BookPublishingCompanyCta onOpenPlan={onOpenPlan} onOpenChat={onOpenChat} />
-      </section>
+      <BookPublishingCompanyCta onOpenPlan={onOpenPlan} onOpenChat={onOpenChat} />
+    </section>
   );
 }
