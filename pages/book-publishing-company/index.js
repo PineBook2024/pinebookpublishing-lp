@@ -777,7 +777,7 @@ export default function BookPublishingCompanyPage() {
             </div>
             <div className={styles.guaranteeCopy}>
               <div className={styles.portfolioEyebrow}><span />YOUR SATISFACTION MATTERS</div>
-              <h2 id="guarantee-title">We'll continue making changes to your book cover design and interior layout until you're happy with how everything looks. Before work begins, you'll receive a written outline of what's included, and we'll get your approval before moving on to each next step.</p>
+              <h2 id="guarantee-title">We'll continue making changes to your book cover design and interior layout until you're happy with how everything looks. Before work begins, you'll receive a written outline of what's included, and we'll get your approval before moving on to each next step.</h2>
               <ul>
                 <li><span><Check size={12} aria-hidden="true" /></span>Unlimited changes to your cover and interior design.</li>
                 <li><span><Check size={12} aria-hidden="true" /></span>Your approval before moving forward at each stage.</li>
