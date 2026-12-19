@@ -1751,7 +1751,7 @@
 }
 
 .publishingChallengeCard {
-  height: 219px;
+  height: auto;
   padding: 26px 24px;
   border: 1px solid rgba(255, 255, 255, .85);
   border-radius: 20px;
