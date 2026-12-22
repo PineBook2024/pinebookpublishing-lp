@@ -599,8 +599,8 @@ export default function HeroFormBookOffer({ children, christmasTheme = false }) 
                   Your Story Deserves to be Heard!
                 </h5>
               </div>
-              <div className={`grid grid-cols-1 ${christmasTheme ? 'md:grid-cols-3' : 'md:grid-cols-1'} gap-8`}>
-                <div className={`${christmasTheme ? 'md:col-span-2' : 'col-span-2'} w-full relative`}>
+              <div className="grid grid-cols-1 gap-8">
+                <div className="w-full relative">
 
                   <form className="flex flex-col gap-4 justify-start items-start" onSubmit={handleSubmit}>
                     <div className="relative w-full">
@@ -724,9 +724,6 @@ export default function HeroFormBookOffer({ children, christmasTheme = false }) 
                     </button>
                   </form>
                 </div>
-                {christmasTheme && <div className="col-span-1 flex justify-center items-center">
-                  <Image alt="Christmas publishing decoration" className="text-center christmas-banner-img" src="/brand-img/crishtmis-img.png" width={250} height={500} />
-                </div>}
               </div>
             </div>
           </div>

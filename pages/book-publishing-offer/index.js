@@ -119,7 +119,6 @@ import GoogleTranslate from "../components/GoogleTranslate";
 import CustomLanguageSelector from "../components/CustomLanguageSelector";
 import GoogleTranslateWidget from "../components/GoogleTranslateWidget";
 import LanguageSelectorDropdown from "../components/LanguageSelectorDropdown";
-import GlobalAuthorSection from "@/components/GlobalAuthorSection";
 import OfferActionButtons, { openExpertChat } from "@/components/OfferActionButtons";
 
 const GLightbox = dynamic(
@@ -1586,7 +1585,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <GlobalAuthorSection onTalkToExpert={openQuotePopup} />
 
         <section id="packages" className="package pb-5 pt-12">
           <div className="container mx-auto max-w-screen-xl">
