@@ -4305,6 +4305,7 @@ a.close-chat:hover {
     max-width: 420px;
     margin: 24px auto;
     padding: 0;
+    flex-wrap: wrap !important;
   }
 
   .book-publishing-offer-page .offer-section-actions > button,
@@ -4731,14 +4732,47 @@ html {
     flex: 0 0 12px;
   }
 
-  .book-offer-topbar__inner {
-    align-items: center;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    width: min(100% - 20px, 420px);
-    gap: 7px;
-    padding: 8px 0;
-  }
+     .book-offer-topbar__inner {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        grid-template-rows: auto auto !important;
+        align-items: center !important;
+        justify-items: center !important;
+        gap: 8px 5px !important;
+        padding: 10px 10px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        height: auto !important;
+        min-height: 0 !important;
+    }
+
+    .book-offer-topbar__inner > * {
+        grid-column: auto !important;
+        grid-row: auto !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 4px !important;
+    }
+
+    .book-offer-topbar__inner a {
+        font-size: 10px !important;
+        line-height: 1.4 !important;
+        white-space: nowrap !important;
+    }
+
+    .book-offer-topbar__inner svg {
+        width: 12px !important;
+        height: 12px !important;
+        flex-shrink: 0 !important;
+    }
 
   .book-offer-topbar__inner a,
   .book-offer-topbar__inner button {
@@ -9241,7 +9275,7 @@ input.home-connect-form-input {
   letter-spacing: -1px;
   line-height: 70px;
   color: #000;
-    white-space: nowrap;
+    /* white-space: nowrap; */
 
 }
 
@@ -9551,7 +9585,7 @@ input.home-connect-form-input {
 }
 
 @media (max-width: 991px) {
-  .book-publishing-offer-page .book-offer-navbar__inner { gap: 12px; padding-left: 16px; }
+  .book-publishing-offer-page .book-offer-navbar__inner { gap: 12px; padding-left: 4px; }
   .book-publishing-offer-page .book-offer-navbar__logo { margin-right: auto; }
   .book-publishing-offer-page .book-offer-navbar__toggle { order: 3; border-radius: 50%; }
   .book-publishing-offer-page .book-offer-navbar__menu { top: calc(100% + 8px); left: 0; right: 0; border: 1px solid #dfe4e2; border-radius: 20px; background: #fff; }

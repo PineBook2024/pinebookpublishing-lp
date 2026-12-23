@@ -24,7 +24,7 @@ export default function BookPublishingCompanyShowcase({ onOpenPlan, onOpenChat }
   };
   return (
     <>
-      <section className={styles.showcaseSection} aria-labelledby="billboard-title">
+      <section id="portfolio" className={styles.showcaseSection} aria-labelledby="billboard-title">
         <div className={styles.showcaseInner}>
           <div className={styles.portfolioEyebrow}><span />A Bigger Stage for Your Book</div>
           <h2 id="billboard-title">NY TIMES SQUARE BILLBOARD REVEALS</h2>

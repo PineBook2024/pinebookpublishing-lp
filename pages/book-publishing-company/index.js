@@ -18,9 +18,11 @@ import firstSuccessfulSubmission from "../../utils/firstSuccessfulSubmission";
 const preferredPhoneCountries = ["US", "GB", "CA"];
 
 const navigation = [
-  ["Services", "#services"],
+
   ["Packages", "#packages"],
   ["Our Client Reviews", "#author-stories"],
+  ["Portfolio", "#portfolio"],
+  ["Services", "#services"],
   ["How it works", "#how-it-works"],
   ["FAQ", "#faq"],
 ];
