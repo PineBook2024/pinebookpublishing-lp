@@ -221,6 +221,72 @@ export default function Home() {
     }
   }, [activeCategory]);
 
+  const writtenReviews = [
+    {
+      "label": "Aside from issues on what I wanted…",
+      "quote": "Aside from issues on what I wanted regarding cover art and stuff regarding my first PM, I’ve been enjoying working with Pine Book. Thanks to my new PM Amara I’m feeling more confident about my book once it’s done as like with any soon to be publisher/author they’ll wonder if their work will do well and make many want to read it. Whatever happens I’m confident that things will go well especially with my continued partnership with Pine Book.",
+      "author": "EvanF",
+      "date": "Oct 16, 2024",
+      "url": "https://www.trustpilot.com/reviews/670ebb76b0812c1bb50e9102"
+    },
+    {
+      "label": "I came to Pine Book Writing to…",
+      "quote": "I came to Pine Book Writing to re-launch my books. My project manager was Lia and she helped me so much with the editing process which, is by far the hardest thing to do. She then helped me with my covers and I know it wasn’t easy but, Lia knew I had a vision and she helped me recreate it! Thank you to everyone that assisted on this project!!!",
+      "author": "Unique Spencer",
+      "date": "Oct 16, 2024",
+      "url": "https://www.trustpilot.com/reviews/670ec0c34bd9530b421c7a35"
+    },
+    {
+      "label": "Highly recommended",
+      "quote": "After two disappointing experiences with other publishers, I finally found Pine Book Writing, and it was a game-changer. Their professionalism was outstanding, and working with them was a pleasure. Steve, Ryan, and Fiona were exceptional, guiding me through every step of the project with expertise and care. I highly recommend Pine Book Writing for anyone seeking a top-notch publishing experience.",
+      "author": "Mary Gunn",
+      "date": "Sep 5, 2024",
+      "url": "https://www.trustpilot.com/reviews/66d8f839c119e14570f3cc3a"
+    },
+    {
+      "label": "Top notch from beginning to end",
+      "quote": "Top notch from beginning to end. Finally found a publishing company who does what they promise. Lia and the group at Pine book is the real deal. I'm not easy to work with, because I expect to get what I pay for. Let me tell you I got everything and more. They delivered my book when they said they would and followed up even after the release to make sure I was still happy with everything. They made this more enjoyable by keeping me in the loop the whole time. Also they weren’t pushy, they did it the way I asked. Will definitely turn to them for my second book. If you want a fair price and the best service look no further. Thank you Pine book.",
+      "author": "BigKid Gamez",
+      "date": "Sep 13, 2024",
+      "url": "https://www.trustpilot.com/users/64ed33d046ee6200126f1c6c"
+    },
+    {
+      "label": "This is John Bowman",
+      "quote": "This is John Bowman. I would just love to give a shout out to Pine Book Writing, my experience with them has really been beyond words. From.Lia Sinclair, Damon Peters for taking me on. I am a Christian and it has been an answer to my prayers after 4 1/2 years looking for an honest publisher thank you all so much.",
+      "author": "John Bowman",
+      "date": "May 30, 2024",
+      "url": "https://www.trustpilot.com/reviews/6659123899d40666a7b06b45"
+    },
+    {
+      "label": "results for value.",
+      "quote": "I had a great experience because as a first-time author I didn't really know the process. They helped walk me through the process step by step. Whenever I needed to talk with them, they made time for me. We had a big project, and they helped me finish it. My time spent with Pine Book Publishing produced results. They helped me finish my project and for that I am very thankful.",
+      "author": "kyle climer",
+      "date": "Jul 21, 2024",
+      "url": "https://www.trustpilot.com/reviews/669d127512bc98c19572c5d1"
+    },
+    {
+      label: "PROJECT SUPPORT & COMMUNICATION",
+      quote: "I had a very positive experience working with Pine Book Writing. My Project Manager, Rex Brown, was very knowledgeable and professional. He was also very patient, kind and answered all my emails and texts in a timely manner. I was very satisfied with the whole process and I love my book! I highly recommend Pine Book Writing.",
+      author: "Joanne Miller",
+      featured: true,
+    },
+    {
+      label: "A PROFESSIONAL TEAM",
+      quote: "Their team was professional, supportive...",
+      author: "Wenston Gimme",
+    },
+    {
+      label: "ILLUSTRATIONS & ATTENTION TO DETAIL",
+      quote: "I was very particular about the illustrations for my book and they worked with me diligently to apply my requests to the illustrator. And everything went smoothly and worked out beautifully",
+      author: "Terri Oblack",
+    },
+    {
+      label: "GUIDANCE THROUGH PUBLISHING",
+      quote: "Her guidance through the process of editing, creating illustrations, and finally publishing a book has been fantastic. She is patient, knowledgeable, and flexible.",
+      author: "Dr. Bonny Porter",
+    },
+  ];
+
 
   const bookss = [
     {
@@ -3723,7 +3789,90 @@ export default function Home() {
           <Story><OfferActionButtons label="Publish Your Book Now" onTalkToExpert={openQuotePopup} /></Story>
         </div>
 
+
+        <section
+          className="writtenReviewsSection"
+          id="written-reviews"
+          aria-labelledby="written-reviews-title"
+        >
+          <div className="writtenReviewsInner">
+            <h3>
+              <span>REVIEWS</span>
+            </h3>
+
+            <h2 id="written-reviews-title">
+              <span>WHAT AUTHORS SAY ABOUT WORKING WITH US</span>
+            </h2>
+
+            <p className="writtenReviewsIntro">
+              Rated <strong>4.4 out of 5 on Trustpilot.</strong> Here's
+              what some of our authors have shared about their experience.
+            </p>
+
+            <div
+              className="reviewsMarquee"
+              tabIndex={0}
+              role="region"
+              aria-label="Author reviews. Hover or focus to pause scrolling."
+            >
+              <div className="reviewsMarqueeTrack">
+                {[0, 1].map((copy) => (
+                  <div
+                    className="reviewsMarqueeGroup"
+                    key={copy}
+                    aria-hidden={copy === 1 ? true : undefined}
+                  >
+                    {writtenReviews.map((review) => (
+                      <article
+                        className={`writtenReviewCard ${review.featured ? "writtenReviewCardFeatured" : ""
+                          }`}
+                        key={review.author}
+                      >
+                        <span className="writtenReviewBadge">
+                          {review.label}
+                        </span>
+
+                        <span
+                          className="writtenReviewStars"
+                          role="img"
+                          aria-label="5 out of 5 stars"
+                        >
+                          ★★★★★
+                        </span>
+
+                        <blockquote>“{review.quote}”</blockquote>
+
+                        <div className="writtenReviewAttribution">
+                          <h3>{review.author}</h3>
+
+                          <span>
+                            {review.date
+                              ? `Trustpilot review • ${review.date}`
+                              : "Trustpilot review"}
+                          </span>
+
+                          {review.url && (
+                            <a
+                              href={review.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              tabIndex={copy === 1 ? -1 : undefined}
+                            >
+                              Read review on Trustpilot
+                            </a>
+                          )}
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
         <DeferredSection><BrandVideoShowcase /></DeferredSection>
+
 
         <ExclusiveBookSigningParallax><OfferActionButtons label="Publish Your Book Now" onTalkToExpert={openQuotePopup} /></ExclusiveBookSigningParallax>
 
