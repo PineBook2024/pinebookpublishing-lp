@@ -4737,7 +4737,7 @@ html {
         grid-template-columns: 1fr 1fr !important;
         grid-template-rows: auto auto !important;
         align-items: center !important;
-        justify-items: center !important;
+        justify-items: self-start !important;
         gap: 8px 5px !important;
         padding: 10px 10px !important;
         width: 100% !important;
