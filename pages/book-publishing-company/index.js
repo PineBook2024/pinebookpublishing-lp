@@ -20,7 +20,7 @@ const preferredPhoneCountries = ["US", "GB", "CA"];
 const navigation = [
   ["Services", "#services"],
   ["Packages", "#packages"],
-  ["Our Client Reviews", "#written-reviews"],
+  ["Our Client Reviews", "#author-stories"],
   ["How it works", "#how-it-works"],
   ["FAQ", "#faq"],
 ];
@@ -570,7 +570,7 @@ export default function BookPublishingCompanyPage() {
         </div>
         <BookPublishingCompanyCta onOpenPlan={openPlanModal} onOpenChat={openChat} />
       </section>
-
+      <BookPublishingCompanyBundles onOpenPlan={openPlanModal} onOpenChat={openChat} />
       <section className={styles.authorVoicesSection} id="author-stories" aria-labelledby="author-stories-title">
         <div className={styles.authorVoicesInner}>
           <div className={styles.portfolioEyebrow}><span />Authors Video Testimonials
@@ -635,11 +635,6 @@ export default function BookPublishingCompanyPage() {
         </div>
         <BookPublishingCompanyCta onOpenPlan={openPlanModal} onOpenChat={openChat} />
       </section>
-
-      <BookPublishingCompanyBundles onOpenPlan={openPlanModal} onOpenChat={openChat} />
-
-      <BookPublishingCompanyShowcase onOpenPlan={openPlanModal} onOpenChat={openChat} />
-
       <section className={styles.writtenReviewsSection} id="written-reviews" aria-labelledby="written-reviews-title">
         <div className={styles.writtenReviewsInner}>
           <h3><span>REVIEWS</span></h3>
@@ -674,6 +669,48 @@ export default function BookPublishingCompanyPage() {
         <BookPublishingCompanyCta onOpenPlan={openPlanModal} onOpenChat={openChat} />
       </section>
 
+
+      <BookPublishingCompanyShowcase onOpenPlan={openPlanModal} onOpenChat={openChat} />
+
+      <section className={styles.servicesSection} id="services" aria-labelledby="services-title">
+        <div className={styles.servicesInner}>
+          <div className={styles.servicesEyebrow}><span />OUR PROCESS</div>
+          <h2 id="services-title"><span>FROM MANUSCRIPT TO</span><span> PUBLISHED BOOK</span></h2>
+          <p className={styles.servicesIntro}>First, we work on the manuscript itself. Then we prepare the inside pages and cover, make the necessary adjustments, and get the finished book ready for publication.</p>
+          <div className={styles.servicesGrid}>
+            {publishingServices.map((service) => {
+              const Icon = service.icon;
+              return (
+                <article className={styles.serviceCard} key={service.title}>
+                  <span className={styles.serviceIcon} aria-hidden="true"><Icon size={21} /></span>
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                </article>
+              );
+            })}
+          </div>
+
+        </div>
+        <BookPublishingCompanyCta onOpenPlan={openPlanModal} onOpenChat={openChat} />
+      </section>
+      <section className={styles.processSection} id="how-it-works" aria-labelledby="process-title">
+        <div className={styles.processInner}>
+          <div className={styles.portfolioEyebrow}><span />HOW IT WORKS</div>
+          <h2 id="process-title">Getting Your Book Published</h2>
+          <p className={styles.processIntro}>We'll go through the book publishing services available, along with the options and package details, so you know what's included before getting started.</p>
+          <div className={styles.processTimeline}>
+            {publishingProcess.map((step, index) => (
+              <article className={styles.processStep} key={step.title}>
+                <span className={styles.processNumber}>{index + 1}</span>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </article>
+            ))}
+          </div>
+
+        </div>
+        <BookPublishingCompanyCta onOpenPlan={openPlanModal} onOpenChat={openChat} />
+      </section>
       <section className={styles.publishingChallengesSection} id="publishing-challenges" aria-labelledby="publishing-challenges-title">
         <div className={styles.publishingChallengesInner}>
           <div className={styles.portfolioEyebrow}><span />SOUND FAMILIAR?</div>
@@ -699,27 +736,7 @@ export default function BookPublishingCompanyPage() {
         <BookPublishingCompanyCta onOpenPlan={openPlanModal} onOpenChat={openChat} />
       </section>
 
-      <section className={styles.servicesSection} id="services" aria-labelledby="services-title">
-        <div className={styles.servicesInner}>
-          <div className={styles.servicesEyebrow}><span />OUR PROCESS</div>
-          <h2 id="services-title"><span>FROM MANUSCRIPT TO</span><span> PUBLISHED BOOK</span></h2>
-          <p className={styles.servicesIntro}>First, we work on the manuscript itself. Then we prepare the inside pages and cover, make the necessary adjustments, and get the finished book ready for publication.</p>
-          <div className={styles.servicesGrid}>
-            {publishingServices.map((service) => {
-              const Icon = service.icon;
-              return (
-                <article className={styles.serviceCard} key={service.title}>
-                  <span className={styles.serviceIcon} aria-hidden="true"><Icon size={21} /></span>
-                  <h3>{service.title}</h3>
-                  <p>{service.description}</p>
-                </article>
-              );
-            })}
-          </div>
 
-        </div>
-        <BookPublishingCompanyCta onOpenPlan={openPlanModal} onOpenChat={openChat} />
-      </section>
 
       <section className={styles.comparisonSection} id="why-choose-us" aria-labelledby="comparison-title">
         <div className={styles.comparisonInner}>
@@ -749,24 +766,7 @@ export default function BookPublishingCompanyPage() {
         <BookPublishingCompanyCta onOpenPlan={openPlanModal} onOpenChat={openChat} />
       </section>
 
-      <section className={styles.processSection} id="how-it-works" aria-labelledby="process-title">
-        <div className={styles.processInner}>
-          <div className={styles.portfolioEyebrow}><span />HOW IT WORKS</div>
-          <h2 id="process-title">Getting Your Book Published</h2>
-          <p className={styles.processIntro}>We'll go through the book publishing services available, along with the options and package details, so you know what's included before getting started.</p>
-          <div className={styles.processTimeline}>
-            {publishingProcess.map((step, index) => (
-              <article className={styles.processStep} key={step.title}>
-                <span className={styles.processNumber}>{index + 1}</span>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
-              </article>
-            ))}
-          </div>
 
-        </div>
-        <BookPublishingCompanyCta onOpenPlan={openPlanModal} onOpenChat={openChat} />
-      </section>
 
       <section className={styles.guaranteeSection} id="satisfaction-guarantee" aria-labelledby="guarantee-title">
         <div className={styles.guaranteeInner}>
