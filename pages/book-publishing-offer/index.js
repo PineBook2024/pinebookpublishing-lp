@@ -1,6 +1,7 @@
 import useHubspotForm from "/hooks/hubspot";
 import React, { useEffect, useRef, useState } from "react";
 import CountryPhoneInput from "../../components/CountryPhoneInput";
+import { Phone, Mail, MessageCircle, ArrowUpRight, Award, Trophy, BookOpen, Library } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import Head from "next/head";
@@ -44,7 +45,7 @@ import {
 } from "framer-motion";
 
 import { Swiper, SwiperSlide } from "swiper/react";
-import Story from "../components/Story";
+import Story from "../components/OfferSuccessStories";
 import Chart from "../components/Chart";
 import Faq from "../components/Faq";
 import dynamic from 'next/dynamic';
@@ -1163,7 +1164,9 @@ export default function Home() {
 
   return (
     <>
-      <HomePopupNewLp openRequest={thanksgivingOpenRequest} />
+      <div className="book-offer-popup-theme">
+        <HomePopupNewLp openRequest={thanksgivingOpenRequest} />
+      </div>
       {/* <HalloweenScrollPumpkin /> */}
       <Head>
         <title>Book Publishing Services | Pine Book Publishing</title>
@@ -1235,9 +1238,9 @@ export default function Home() {
         <header className={`book-offer-header${offerHeaderScrolled ? " is-scrolled" : ""}`}>
           <div className="book-offer-topbar">
             <div className="book-offer-topbar__inner">
-              <Link href="tel:8887867135">Call Now</Link>
-              <Link href="mailto:support@pinebookpublishing.com">support@pinebookpublishing.com</Link>
-              <button type="button" onClick={handleOpenChat}>Talk to an Expert</button>
+              <Link href="tel:8887867135"><Phone size={14} aria-hidden="true" />Call Now</Link>
+              <Link href="mailto:support@pinebookpublishing.com"><Mail size={14} aria-hidden="true" />support@pinebookpublishing.com</Link>
+              <button type="button" onClick={handleOpenChat}><MessageCircle size={14} aria-hidden="true" />Talk to an Expert<ArrowUpRight size={14} aria-hidden="true" /></button>
               <LanguageSelectorDropdown />
             </div>
           </div>
@@ -1246,7 +1249,7 @@ export default function Home() {
             <div ref={offerNavbarRef} className="book-offer-navbar">
               <div className="book-offer-navbar__inner">
                 <Link className="book-offer-navbar__logo" href="/book-publishing-offer" aria-label="Pine Book Publishing">
-                  <Image alt="Pine Book Publishing" src="/brand-img/christmas-logo.gif" width={330} height={120} priority />
+                  <Image alt="Pine Book Publishing" src="/brand-img/black-logo.png" width={330} height={120} priority />
                 </Link>
 
                 <button
@@ -1270,13 +1273,14 @@ export default function Home() {
                     ))}
                   </ul>
                 </nav>
+                <button type="button" className="book-offer-navbar__quote" onClick={openQuotePopup}>Get a Quote <span aria-hidden="true">→</span></button>
               </div>
             </div>
           </div>
         </header>
         {/* <HomePopup /> */}
         {/* <Hero  /> */}
-        <Hero Component={HeroFormBookOffer} videoSrc="/images/brand-vid%20christmis%20comp.mp4" christmasTheme>
+        <Hero Component={HeroFormBookOffer} lightBackground christmasTheme>
           <OfferActionButtons label="Publish Your Book Now" alignLeft allGreen onTalkToExpert={openQuotePopup} />
         </Hero>
         {/* <HeroFormBookOffer /> */}
@@ -1325,45 +1329,45 @@ export default function Home() {
 
 
         <section className="book-offer-stats">
+          {/* <div className="book-offer-stats__intro"><span>OUR IMPACT</span><h2>Stories published. Milestones achieved.</h2></div> */}
           <div className="book-offer-stats__grid">
             <div className="book-offer-stats__item">
+              <div className="book-offer-stats__icon"><Award size={22} aria-hidden="true" /></div>
               <strong>
-                <Counter from={0} to={100} val={"+"} className="book-offer-stats__count" />
+                <Counter from={0} to={100} val={"%"} className="book-offer-stats__count" />
               </strong>
               <span>
-                #1 NEW YORK TIMES
-                <br />
-                BESTSELLERS
+                Rights Ownership
               </span>
             </div>
             <div className="book-offer-stats__item">
+              <div className="book-offer-stats__icon"><Trophy size={22} aria-hidden="true" /></div>
               <strong>
-                <Counter from={0} to={150} val={"+"} className="book-offer-stats__count" />
+                <Counter from={0} to={99} val={"%"} className="book-offer-stats__count" />
               </strong>
               <span>
-                NATIONAL
-                <br />
-                BESTSELLERS
+                Client Satisfaction
               </span>
             </div>
             <div className="book-offer-stats__item">
+              <div className="book-offer-stats__icon"><BookOpen size={22} aria-hidden="true" /></div>
               <strong>
-                <Counter from={0} to={10000} val={"+"} className="book-offer-stats__count" />
+                <Counter from={0} to={500} val={"+"} className="book-offer-stats__count" />
               </strong>
               <span>
-                PUBLISHED
-                <br />
-                BOOKS
+                Published Books
+
               </span>
             </div>
             <div className="book-offer-stats__item">
+              <div className="book-offer-stats__icon"><Library size={22} aria-hidden="true" /></div>
               <strong>
                 <Counter from={0} to={50} val={"k+"} className="book-offer-stats__count" />
               </strong>
               <span>
-                BOOKS
-                <br />
-                SOLD
+                Books Sold
+                {/* <br /> */}
+
               </span>
             </div>
           </div>
@@ -1371,17 +1375,22 @@ export default function Home() {
 
         <section id="about" className="about pt-14 overflow-hidden">
           <div className="container mx-auto px-5 md:px-0 w-100 lg:w-5/6">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 items-center">
+            <div className="offer-about-layout grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 items-center">
               {/* <AnimateFade type={"top"}> */}
               <div className="abt-txt m1-h p1">
-                <h3 className="font-poppins text-3xl md:text-5xl font-bold">
-                  About<span>Pine Book Publishing</span>
-                </h3>
+                <div className="offer-about-eyebrow"><span />ABOUT US</div>
+                <h2 className="offer-about-title">Pine Book <span>Publishing</span></h2>
                 <p className="pt-3">
                   At Pine Book Publishing, we know that many authors have great stories but often need the right support to get them ready for readers. That's why we're here. Our goal is to make publishing easier by offering professional editing, publishing, and marketing services that help every book stand out in a competitive market. We believe every author deserves a smooth publishing experience and a team they can trust.
-                  <br></br>
+                </p>
+                <p className="offer-about-support">
                   From the day you decide to publish until your book reaches readers around the world, our experienced professionals work closely with you, offering guidance, honest support, and the attention your book deserves every step of the way.
                 </p>
+                <div className="offer-about-services">
+                  <span><Award size={16} aria-hidden="true" />Expert editing</span>
+                  <span><BookOpen size={16} aria-hidden="true" />Publishing support</span>
+                  <span><MessageCircle size={16} aria-hidden="true" />Book marketing</span>
+                </div>
                 <div className="offer-section-actions flex flex-wrap gap-6">
                   <button type="button" className="book-publishing-cta-btn-3 shadow-xl mt-10 cursor-pointer bg-white" onClick={openQuotePopup}>Publish Your Book Now</button>
                   <button className="book-publishing-cta-btn-2 shadow-xl mt-10 cursor-pointer bg-white"><Link href="tel:8887867135">Call Now</Link></button>
@@ -1401,21 +1410,29 @@ export default function Home() {
                 </div> */}
               </div>
               {/* </AnimateFade> */}
-              <div className="abt-pic text-center">
+              <div className="abt-pic offer-about-visual text-center">
                 {/* <AnimateFade type={"left"}> */}
                 <Image src={"/images/About-us-img.webp"} width={500} height={570}
                   layout="responsive"
                   loading="lazy"
-                  alt="about img"
+                  alt="Pine Book Publishing illustration of the creative publishing process"
                 />
                 {/* </AnimateFade> */}
+                {/* <div className="offer-about-caption"><BookOpen size={20} aria-hidden="true" /><div><strong>From manuscript to bookshelf</strong><span>Support at every chapter.</span></div></div> */}
               </div>
             </div>
 
             <div className="book-joun relative p-5 rounded-lg md:p-10 mb-9">
+              <div className="offer-genres__heading">
+                <div><span></span></div>
+                <div className="offer-genres__arrows">
+                  <button type="button" aria-label="Previous book genre" onClick={() => swiperRef3.current?.slidePrev()}><ArrowUpRight style={{ transform: "rotate(-135deg)" }} size={18} aria-hidden="true" /></button>
+                  <button type="button" aria-label="Next book genre" onClick={() => swiperRef3.current?.slideNext()}><ArrowUpRight style={{ transform: "rotate(45deg)" }} size={18} aria-hidden="true" /></button>
+                </div>
+              </div>
               <div className="text-center">
                 <Swiper
-                  className="px-20"
+                  className="offer-genres__slider"
                   spaceBetween={15}
                   slidesPerView={3}
                   loop={true}
@@ -1579,8 +1596,6 @@ export default function Home() {
                     </div>
                   </SwiperSlide>
                 </Swiper>
-                <div className="bk-sil prev cursor-pointer" onClick={() => swiperRef3.current?.slidePrev()}><FontAwesomeIcon icon={faArrowLeft} /></div>
-                <div className="bk-sil next cursor-pointer" onClick={() => swiperRef3.current?.slideNext()}><FontAwesomeIcon icon={faArrowRight} /></div>
               </div>
             </div>
           </div>
@@ -2018,7 +2033,7 @@ export default function Home() {
 
                   <section className="table-sec overflow-x-scroll max-w-screen-xl mx-auto">
                     <div className="container mx-auto m1-h mt-10 text-center">
-                      <button className="compare-now-btn mb-10 mt-5" onClick={togglePackages2}>Comparison
+                      <button className="compare-now-btn mb-10 mt-5" onClick={togglePackages2} aria-expanded={showPackages2}>Compare Packages
                         <FontAwesomeIcon
                           className="ml-2"
                           icon={collapseOpen2 ? faArrowUp : faArrowDown}
@@ -2865,7 +2880,7 @@ export default function Home() {
 
             <section className="table-sec overflow-x-scroll max-w-screen-xl mx-auto">
               <div className="container mx-auto m1-h mt-10 text-center">
-                <button className="compare-now-btn mb-10 mt-5" onClick={togglePackages}>Comparison
+                <button className="compare-now-btn mb-10 mt-5" onClick={togglePackages} aria-expanded={showPackages}>Compare Packages
                   <FontAwesomeIcon
                     className="ml-2"
                     icon={collapseOpen1 ? faArrowUp : faArrowDown}
@@ -3556,7 +3571,7 @@ export default function Home() {
             </div>
           </div>
         </section> */}
-        <section id="portfolio" className="bg-[#f5f5f5] pt-10">
+        <section id="portfolio" className="bg-[#fff] pt-10">
           <PortfolioSlider4><OfferActionButtons label="Publish Your Book Now" onTalkToExpert={openQuotePopup} /></PortfolioSlider4>
           <PortfolioSlider1 />
           <PortfolioSlider2 />
@@ -3705,7 +3720,7 @@ export default function Home() {
         </section>
 
         <div id="testimonials">
-          <Story><OfferActionButtons label="Publish Your Book Now" onTalkToExpert={openQuotePopup} onGreen /></Story>
+          <Story><OfferActionButtons label="Publish Your Book Now" onTalkToExpert={openQuotePopup} /></Story>
         </div>
 
         <DeferredSection><BrandVideoShowcase /></DeferredSection>
@@ -3719,9 +3734,10 @@ export default function Home() {
         <section className="book-publishing-cta-section mx-auto px-6 py-10 md:py-0 relative">
           <div className="container flex items-center flex-col md:flex-row max-w-screen-xl mx-auto">
             <div className="basis-1/2 text-center flex justify-end">
-              <Image src={"/images/book-image-big.png"} width={400} height={200} className="aos-init aos-animate book-publishing-cta-img" ></Image>
+              <Image src={"/images/book-image-big.png"} width={400} height={200} className="aos-init aos-animate book-publishing-cta-img" alt="Why Quit book cover" ></Image>
             </div>
             <div className="basis-1/2 md:ml-20">
+              <span className="offer-book-cta-eyebrow">YOUR NEXT CHAPTER</span>
               <h2 className="text-white font-poppins text-3xl md:text-5xl aos-init aos-animate font-bold" data-aos="flip-down">Let's Tell Your Story to the World!
               </h2>
               <p className="text-white mt-7">Ready to share your fascinating story with your potential audience? Contact Pine Book Publishing and get a free quote now!
@@ -3740,8 +3756,8 @@ export default function Home() {
         <section id="contact" className="btm-form overflow-hidden width-container">
           <div className="container mx-auto px-8 md:px-20">
             <div className="form-mid-wrap pt-4 bg-gray-200 connect-form-border mb-12">
-              <div className="flex flex-col md:flex-row items-end">
-                <div className="basis-1/3 hidden md:block position-relative">
+              <div className="offer-contact-layout flex flex-col md:flex-row items-end">
+                <div className="offer-contact-portrait basis-1/3 hidden md:block position-relative">
                   {/* <AnimateFade type={"right"} className="position-relative"> */}
                   <Image
                     className="text-center pt-10 contact-form-img"
@@ -3750,11 +3766,14 @@ export default function Home() {
                     height={250}
                     layout="responsive"
                     loading="lazy"
+                    alt="Publishing support representative"
                   ></Image>
                   {/* </AnimateFade> */}
+                  <div className="offer-contact-note"><MessageCircle size={20} aria-hidden="true" /><span>Your next chapter<br /><strong>starts with a conversation.</strong></span></div>
                 </div>
 
                 <form className="basis-1/2 px-5 mb-5  md:ml-20" onSubmit={handleSubmit}>
+                  <span className="offer-contact-eyebrow">LET'S TALK ABOUT YOUR BOOK</span>
                   <h3 className="text-black leading-20 font-bold text-4xl md:text-4xl font-poppins text-start">
                     Connect Us Now!
                   </h3>

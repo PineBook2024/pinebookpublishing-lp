@@ -18,7 +18,7 @@ export default function BrandVideoShowcase() {
                         if (video) {
                             const playPromise = video.play();
                             if (playPromise !== undefined) {
-                                playPromise.catch(() => {});
+                                playPromise.catch(() => { });
                             }
                         }
                     });

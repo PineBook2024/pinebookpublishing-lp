@@ -3029,7 +3029,7 @@ export default function HomePage() {
               width: '40px',
               textAlign: 'center',
               backgroundColor: '#fff',
-              color: '#000',
+              color: '#fff !important',
               borderRadius: '50%',
               border: 'none',
               cursor: 'pointer',

@@ -102,13 +102,13 @@ export default function PortfolioSlider1() {
     };
   }, []);
   return (
-    <section className="w-full pb-10 border-y border-[#193166] bg-[#071638] mb-10">
+    <section className="w-full pb-10 border-y border-[#167e6f] bg-[#2b7f6f1f] mb-10">
       <div className="mx-auto w-full">
         <div className="mb-5 px-4 pt-10 md:px-6">
-          <h2 className="bg-gradient-to-r from-[#f5d27a] via-[#fff2c8] to-[#d9a441] bg-clip-text text-center text-3xl font-semibold tracking-[0.08em] text-transparent drop-shadow-[0_2px_12px_rgba(245,210,122,0.35)] md:text-3xl">
+          <h2 className="bg-gradient-to-r from-[#000] via-[#000] to-[#000] bg-clip-text text-center text-3xl font-semibold tracking-[0.08em] text-transparent drop-shadow-[0_2px_12px_rgba(245,210,122,0.35)] md:text-3xl">
             Book Cover Design
           </h2>
-          <div className="mx-auto mt-3 h-[2px] w-[150px] rounded-full bg-gradient-to-r from-transparent via-[#f2cf79] to-transparent md:w-[190px]" />
+          <div className="mx-auto mt-3 h-[2px] w-[150px] rounded-full bg-gradient-to-r from-transparent via-[#167e6f] to-transparent md:w-[190px]" />
         </div>
 
         <div className="overflow-hidden py-3">

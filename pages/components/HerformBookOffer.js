@@ -513,7 +513,7 @@ export default function HeroFormBookOffer({ children, christmasTheme = false }) 
     },
     {
       href: "https://www.trustpilot.com/review/pinebookwriting.com",
-      src: "/images/s3.png",
+      src: "/images/Trustpilot.png",
       alt: "LOGO",
       width: 130,
       height: 60
@@ -527,7 +527,7 @@ export default function HeroFormBookOffer({ children, christmasTheme = false }) 
     // },
     {
       href: "https://clutch.co/profile/pine-book-writing",
-      src: "/images/s6.png",
+      src: "/images/Clutch.png",
       alt: "LOGO",
       width: 130,
       height: 60
@@ -548,7 +548,7 @@ export default function HeroFormBookOffer({ children, christmasTheme = false }) 
             </h3>
             <FadeIn>
               <h1 className="font-poppins text-3xl md:text-3xl text-white font-bold">
-                DO YOU HAVE A MANUSCRIPT READY TO BE PUBLISHED?
+                DO YOU HAVE A MANUSCRIPT READY TO <span className="offer-hero-title-highlight">BE PUBLISHED?</span>
               </h1>
             </FadeIn>
             <p className="text-xl text-white pt-4">
@@ -572,7 +572,7 @@ export default function HeroFormBookOffer({ children, christmasTheme = false }) 
             {children}
           </div>
           <div>
-            <div className="px-4 py-3 w-full rounded-2xl px-8 py-8 bg-gray-400 bg-clip-padding backdrop-filter backdrop-blur-sm bg-opacity-50 border-gray-100 relative">
+            <div className="offer-hero-form-card px-4 py-3 w-full rounded-2xl px-8 py-8 bg-gray-400 bg-clip-padding backdrop-filter backdrop-blur-sm bg-opacity-50 border-gray-100 relative">
               {christmasTheme && <><Image
                 alt="Christmas discount tag"
                 className="text-center header-form-off-badge"
@@ -720,7 +720,8 @@ export default function HeroFormBookOffer({ children, christmasTheme = false }) 
                       type="submit"
                       disabled={isSubmitting}
                     >
-                      Submit
+                      <span>{isSubmitting ? "Submitting..." : "Submit"}</span>
+                      <span className="offer-submit-arrow" aria-hidden="true">↗</span>
                     </button>
                   </form>
                 </div>
