@@ -12,7 +12,7 @@ import BrandCTA from "./components/BrandCTA";
 import BrandServices from "./components/HomeServices";
 import BrandChooseUs from "./components/BrandChooseUs";
 import BrandTestimonial from "./components/HomeTestimonials";
-import HomeVideoTestimonials from "./components/HomeVideoTestimonials";
+import HomeVideoTestimonials from "../components/HomeVideoTestimonials";
 import BrandFaqs from "./components/HomeFaqs";
 import LazyYouTube from "./components/LazyYouTube";
 import BrandContact from "./components/BrandContactForm";

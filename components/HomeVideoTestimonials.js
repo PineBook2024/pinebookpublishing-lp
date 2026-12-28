@@ -3,10 +3,10 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Play } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Keyboard, Autoplay } from "swiper/modules";
-import styles from "../../styles/HomeVideoTestimonials.module.css";
+import styles from "../styles/HomeVideoTestimonials.module.css";
 import "swiper/css";
 
-export default function HomeVideoTestimonials({ videos }) {
+export default function HomeVideoTestimonials({ videos = [] }) {
  const slider = useRef(null);
  const [activeIndex, setActiveIndex] = useState(0);
  const [playing, setPlaying] = useState(true);
