@@ -34,9 +34,9 @@ export default function BrandVideoShowcase() {
     }, []);
 
     return (
-        <section ref={sectionRef} className="bg-white pt-16 pb-16 md:pt-20 md:pb-20">
+        <section ref={sectionRef} className="brand-billboard-showcase bg-white pt-16 pb-16 md:pt-20 md:pb-20">
             <div className="max-w-screen-xl px-4 mx-auto">
-                <div className="max-w-3xl mx-auto text-center">
+                <div className="brand-billboard-heading max-w-3xl mx-auto text-center">
                     <h2 className="text-3xl font-bold text-black md:text-4xl font-poppins">
                         See What&apos;s Possible - Watch Our NY Times Square Billboard Reveals
                     </h2>
@@ -45,7 +45,7 @@ export default function BrandVideoShowcase() {
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-6 mt-8 md:grid-cols-2 md:mt-10">
+                <div className="brand-billboard-grid grid grid-cols-1 gap-6 mt-8 md:grid-cols-2 md:mt-10">
                     <video
                         ref={video1Ref}
                         className="w-full h-full rounded-xl shadow-sm"

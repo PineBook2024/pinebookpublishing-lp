@@ -16,12 +16,12 @@ export default function BrandAbout(props) {
 
     return (
         <>
-            <div className="container mx-auto max-w-screen-xl overflow-hidden pt-0 md:pt-20 pb-10">
-                <div className="flex justify-center items-center flex-col md:flex-row lg:flex-row px-10 md:px-0 py-10 md:py-0">
+            <div className={`container mx-auto max-w-screen-xl overflow-hidden pt-0 md:pt-20 pb-10 ${isHomePage ? "home-about-premium" : ""}`}>
+                <div className="home-about-layout flex justify-center items-center flex-col md:flex-row lg:flex-row px-10 md:px-0 py-10 md:py-0">
                     <div className="basis-1/2 abt-txt m1-h p1 aos-init aos-animate" data-aos="fade-right" data-aos-duration="1000">
                         <h2 className="font-poppins text-3xl md:text-5xl uppercase font-bold">
-                            About Us<br></br>
-                            Pine Book Publishing</h2>
+                            <span className="home-about-label">About Us</span><br className="home-about-heading-break" />
+                            <span className="home-about-name">Pine Book Publishing</span></h2>
                         {/* <FadeIn> */}
                         <p className="font-poppins text-xl pt-4">
                             Have you ever tried publishing a book but don’t know where to start? Did you ever plan to consult a book publishing company? We get it – there are more <Link href={"https://pinebookpublishing.com/"} className="font-bold hover:text-blue-500"> book publishing companies </Link> out there than stars in the sky (okay, maybe not that many, but you get the idea).

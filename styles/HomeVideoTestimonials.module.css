@@ -1,0 +1,107 @@
+.section { padding:56px 0 64px; background:#fff; overflow:hidden; }
+.inner { width:min(calc(100% - 40px),1280px); margin:0 auto; }
+.inner > h3 { color:#193c34; text-align:center; margin:0 0 32px; }
+.stage { position:relative; display:flex; align-items:center; justify-content:center; gap:56px; padding:14px 0 26px; isolation:isolate; }
+.stage::before { content:""; position:absolute; z-index:-1; width:min(100%,600px); aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,#dcebe3 0%,#f2f7f3 55%,#fff 72%); }
+.phone { position:relative; width:274px; flex:0 0 274px; padding:9px; border:2px solid #51615b; border-radius:43px; background:linear-gradient(120deg,#273d35,#101a15 50%,#3b5146); box-shadow:0 25px 40px -20px #153e3459,0 0 0 1px #152e22; }
+.screen { position:relative; aspect-ratio:9/17; border-radius:32px; background:#000; overflow:hidden; }
+.slider { width:100%; height:100%; }
+.slider :global(.swiper-wrapper),.slider :global(.swiper-slide) { height:100%; }
+.player { display:block; width:100%; height:100%; border:0; background:#000; }
+.poster { position:relative; display:block; width:100%; height:100%; border:0; padding:0; background:#102c24; cursor:pointer; }
+.poster img { width:100%; height:100%; object-fit:cover; opacity:.85; }
+.play { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); display:grid; place-items:center; width:64px; height:64px; border-radius:50%; border:1px solid #ffffffa6; background:#ffffff26; backdrop-filter:blur(8px); color:#fff; }
+.notch { position:absolute; top:9px; left:50%; transform:translateX(-50%); width:78px; height:20px; border-radius:999px; background:#101512; z-index:5; pointer-events:none; }
+.homeBar { position:absolute; bottom:7px; left:50%; transform:translateX(-50%); width:80px; height:4px; border-radius:999px; background:#fff9; z-index:5; pointer-events:none; }
+.sideButton { position:absolute; right:-4px; top:125px; width:3px; height:48px; border-radius:0 3px 3px 0; background:#4e6558; }
+.arrow { display:grid; place-items:center; width:46px; height:46px; flex:0 0 46px; border:1px solid #cbded1; border-radius:50%; background:#fff; color:#267871; cursor:pointer; transition:background .2s,color .2s; }
+.arrow:hover { background:#267871; color:#fff; }
+.thumbnails { display:flex; justify-content:center; gap:10px; padding:5px; }
+.thumbnails button { width:48px; height:48px; padding:3px; border:1px solid #dbe6de; border-radius:12px; background:#fff; opacity:.6; cursor:pointer; transition:opacity .2s,border-color .2s; }
+.thumbnails button[aria-pressed="true"] { border:2px solid #267871; opacity:1; }
+.thumbnails button:hover { opacity:1; }
+.thumbnails img { width:100%; height:100%; border-radius:7px; object-fit:cover; }
+.details { max-width:760px; margin:22px auto 0; text-align:center; }
+.details h2 { margin:0 0 16px; color:#193c34; font:600 24px/1.25 Arial,sans-serif; }
+.metadata { display:flex; justify-content:center; flex-wrap:wrap; gap:10px 26px; }
+.metadata p { margin:0; color:#7a877e; font:400 12px/1.7 Arial,sans-serif !important; }
+.metadata span { color:#3c604a; font-weight:600; }
+.more { text-align:center; margin-top:28px; }
+.more a { display:inline-flex; min-height:48px; align-items:center; padding:15px 28px; font:600 11px/1.5 Arial,sans-serif; box-shadow:0 6px 18px #2678711a !important; }
+.section button:focus-visible { outline:2px solid #267871; outline-offset:4px; }
+@media(max-width:600px) {
+.section { padding:40px 0 48px; }
+.inner { width:calc(100% - 24px); }
+.stage { gap:14px; }
+.phone { width:230px; flex-basis:230px; padding:7px; border-radius:36px; }
+.screen { border-radius:27px; }
+.arrow { width:34px; height:34px; flex-basis:34px; }
+.metadata { flex-direction:column; gap:5px; }
+}
+@media(max-width:360px) { .stage { gap:8px; } .phone { width:210px; flex-basis:210px; } .arrow { width:30px; height:30px; flex-basis:30px; } }
+@media(prefers-reduced-motion:reduce) { .arrow,.thumbnails button { transition:none; } }
+
+/* Moving video track behind a fixed phone frame. */
+.stage { display:block; height:556px; padding:29px 0 26px; }
+.slider { width:100%; height:100%; overflow:visible; }
+.slider :global(.swiper-wrapper) { align-items:center; }
+.slider :global(.swiper-slide) { width:230px; height:calc(230px * 19.6 / 9); border-radius:28px; overflow:hidden; background:#112a22; transform:scale(.78); opacity:.5; transition:transform .75s,opacity .75s; }
+.slider :global(.swiper-slide-prev),.slider :global(.swiper-slide-next) { transform:scale(.87); opacity:.75; }
+.slider :global(.swiper-slide-active) { transform:scale(1); opacity:1; }
+.phone { position:absolute; left:50%; top:18px; transform:translateX(-50%); z-index:5; width:252px; height:calc(230px * 19.6 / 9 + 22px); padding:0; border:11px solid #243c30; outline:2px solid #647c6c; border-radius:39px; background:transparent; pointer-events:none; box-shadow:0 22px 32px -24px #153e3466,inset 0 0 0 1px #0d1b12; }
+.phone .notch { top:7px; }
+.phone .homeBar { bottom:6px; }
+.arrow { position:absolute; top:50%; transform:translateY(-50%); z-index:7; box-shadow:0 5px 16px #193c341a; }
+.arrow:first-child { left:0; }
+.arrow:last-child { right:0; }
+@media(max-width:600px) {
+.stage { height:508px; padding:28px 0 22px; }
+.slider :global(.swiper-slide) { width:210px; height:calc(210px * 19.6 / 9); }
+.phone { width:230px; height:calc(210px * 19.6 / 9 + 20px); border-width:10px; border-radius:36px; }
+.arrow:first-child { left:0; }
+.arrow:last-child { right:0; }
+}
+@media(prefers-reduced-motion:reduce) { .slider :global(.swiper-slide) { transition:none; } }
+
+/* Titanium iPhone-style frame around the fixed video viewport. */
+.phone {
+  border-color:#171a1c;
+  outline:1px solid #c8c8c4;
+  border-radius:41px;
+  background:transparent;
+  box-shadow:0 0 0 2px #777b7b,0 0 0 4px #d1d2cb,0 0 0 5px #777b78,0 28px 38px -18px #18352b66,inset 0 0 0 1px #444a48;
+}
+.phone::before {
+  content:""; position:absolute; inset:-10px; border:1px solid #ffffff45; border-radius:39px; pointer-events:none;
+}
+.phone .notch {
+  display:flex; align-items:center; justify-content:flex-end;
+  width:79px; height:23px; top:9px; padding:0 8px;
+  background:#080a0b; border:1px solid #252a2b;
+  box-shadow:0 1px 2px #0008;
+}
+.camera { display:block; width:8px; height:8px; border-radius:50%; border:2px solid #192129; background:radial-gradient(circle at 40% 35%,#315377,#080e17 65%); box-shadow:0 0 0 1px #0b0e12; }
+.phone .homeBar { width:78px; height:4px; background:#f7f7f7bd; bottom:7px; }
+.sideButton { right:-15px; top:110px; width:4px; height:52px; background:linear-gradient(to right,#c2c5c0,#636c69); border:1px solid #7d8580; border-radius:0 3px 3px 0; }
+.volumeButtons { position:absolute; left:-15px; top:90px; width:4px; height:30px; border-radius:3px 0 0 3px; background:linear-gradient(to left,#c2c5c0,#636c69); border:1px solid #7d8580; }
+.volumeButtons::before,.volumeButtons::after { content:""; position:absolute; left:-1px; width:4px; border:1px solid #7d8580; background:inherit; border-radius:3px 0 0 3px; }
+.volumeButtons::before { top:-34px; height:16px; }
+.volumeButtons::after { top:41px; height:30px; }
+@media(max-width:600px) {
+.phone { border-radius:38px; }
+.phone::before { inset:-9px; border-radius:36px; }
+.sideButton { right:-14px; }
+.volumeButtons { left:-14px; }
+}
+
+/* iPhone 17 Pro-inspired Cosmic Orange aluminum finish. */
+.phone {
+  border-color:#141719; outline:1px solid #f9c29b;
+  box-shadow:0 0 0 2px #b55b2f,0 0 0 4px #ec925b,0 0 0 5px #a84e28,0 28px 38px -18px #18352b66,inset 0 0 0 1px #4c4c47;
+}
+.phone::before { border-color:#ffd3ad66; }
+.sideButton,.volumeButtons,.volumeButtons::before,.volumeButtons::after {
+  border-color:#a95c35; background:linear-gradient(90deg,#a9512b,#f0a16e,#ce713f);
+}
+.cameraControl { position:absolute; right:-15px; top:245px; width:4px; height:32px; border:1px solid #a95c35; border-radius:0 3px 3px 0; background:linear-gradient(90deg,#a9512b,#f0a16e,#ce713f); }
+@media(max-width:600px) { .cameraControl { right:-14px; top:225px; } }

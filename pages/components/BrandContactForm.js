@@ -206,8 +206,8 @@ export default function BrandContact() {
                 <div className="contact-form-bg-img"></div>
                 <div className="max-w-screen-xl px-8 mx-auto md:px-10">
                     <div className="pt-4 mb-12 bg-gray-200 form-mid-wrap connect-form-border">
-                        <div className="flex flex-col items-end md:flex-row">
-                            <div className="hidden basis-1/3 md:block position-relative">
+                        <div className="home-contact-layout flex flex-col items-end md:flex-row">
+                            <div className="home-contact-visual hidden basis-1/3 md:block position-relative">
                                 <AnimateFade type={"right"} className="position-relative">
                                     <Image
                                         className="pt-10 text-center contact-form-img"
@@ -226,7 +226,7 @@ export default function BrandContact() {
                                 <p className="pt-4 pb-5 text-base leading-6 text-black">
                                     Are you still hesitant about self book publishing and don’t know where to start? Just submit your query and let us guide you.
                                 </p>
-                                <div class="grid gap-3 md:grid-cols-2">
+                                <div className="grid gap-3 md:grid-cols-2">
 
                                     <div className="relative mb-3">
                                         <input

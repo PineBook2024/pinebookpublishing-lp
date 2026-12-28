@@ -9,15 +9,16 @@ import BrandNavbar from "./components/BrandNavbar";
 import BrandHero from "./components/BrandHero";
 import BrandBannerLogo from "./components/BrandBannerLogo";
 import BrandCTA from "./components/BrandCTA";
-import BrandServices from "./components/BrandServices";
+import BrandServices from "./components/HomeServices";
 import BrandChooseUs from "./components/BrandChooseUs";
-import BrandTestimonial from "./components/BrandTestimonial";
-import BrandFaqs from "./components/BrandFaqs";
+import BrandTestimonial from "./components/HomeTestimonials";
+import HomeVideoTestimonials from "./components/HomeVideoTestimonials";
+import BrandFaqs from "./components/HomeFaqs";
 import LazyYouTube from "./components/LazyYouTube";
 import BrandContact from "./components/BrandContactForm";
 import BrandLogo from "./components/BrandLogo";
 import BrandProcess from "./components/BrandProcess";
-import BrandBannerVideo from "./components/BrandBannerVideo";
+import Hero from "./components/hero";
 import { faLocation } from "@fortawesome/free-solid-svg-icons";
 import { library } from "@fortawesome/fontawesome-svg-core";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -114,13 +115,12 @@ export default function Home() {
                 `}
             </Script>
             <main className="home-page">
-                <BrandTopBar />
-                <BrandNavbar />
-                {/* <BrandHero /> */}
-                {/* <BrandHeroFriday /> */}
+                <div className="book-publishing-offer-page home-offer-hero">
+                    <BrandTopBar />
+                    <div className="home-navbar-slot"><BrandNavbar offerStyle /></div>
+                    <Hero Component={BrandHeroFridayUpdate} lightBackground christmasTheme />
+                </div>
                 <HomePopupNewLp />
-                <BrandBannerVideo Component={BrandHeroFridayUpdate} christmasTheme />
-                {/* <BrandBannerVideo Component={BrandHeroFriday} /> */}
                 <BrandBannerLogo />
                 <BrandAbout
                     subdesctwo="Don’t feel overwhelmed; Pine Book Publishing is here to help you meet your publishing needs. We have self-published hundreds of books since our inception on 22nd February 2023. Our experts have 10-15 years of experience and are masters in their fields, even though we haven't been in the market long. We know the difficulties faced by authors worldwide and understand how frustrating the writing journey can be! So, we are here to fill this gap and simplify the entire editing and publishing process, offering customized solutions specifically to your needs and requirements."
@@ -138,99 +138,7 @@ export default function Home() {
                 <BrandProcess />
                 <BrandChooseUs />
                 <BrandTestimonial />
-                <section className='sec-test max-w-screen-xl mx-auto pb-20 pt-0 relative overflow-hidden'>
-                    <div className="container mx-auto text-center m1-h mb-10 ">
-                        <h3 className="mb-4 text-white text-2xl md:text-4xl font-poppins  font-bold">
-                            VIDEOS TESTIMONIALS
-                        </h3>
-                        {/* <p className="text-black">
-                        Explore our Success Stories to see how Pine Book Publishing has
-                        empowered authors <br></br> in their self-publishing journey and stands out
-                        among self-book publishers.
-                    </p> */}
-                    </div>
-                    {/* Custom Previous Button */}
-                    <div className="flex justify-end gap-4">
-                        <div
-                            className=" top-1/2 -left-10 transform -translate-y-1/2  portfoilio-slider4-icon prev cursor-pointer"
-                            onClick={() => swiperRef2.current?.slidePrev()}
-                        >
-                            <FontAwesomeIcon icon={faArrowLeft} color="#000" width={18} />
-                        </div>
-                        {/* Custom Next Button */}
-                        <div
-                            className=" top-1/2 -right-10 transform -translate-y-1/2  portfoilio-slider4-icon next cursor-pointer"
-                            onClick={() => swiperRef2.current?.slideNext()}
-                        >
-                            <FontAwesomeIcon icon={faArrowRight} color="#000" width={18} />
-                        </div>
-                    </div>
-
-                    {/* Swiper Slider */}
-                    <Swiper
-                        spaceBetween={30}
-                        slidesPerView={3}
-                        loop={true}
-                        onSwiper={(swiper) => (swiperRef2.current = swiper)}
-                        className="mySwiper"
-                        breakpoints={{
-                            "@0.00": {
-                                slidesPerView: 1,
-                                spaceBetween: 10,
-                            },
-                            "@1.00": {
-                                slidesPerView: 3,
-                                spaceBetween: 10,
-                            },
-                        }}
-                    >
-                        <div className='testimonials-wrap grid grid-cols-1 md:grid-cols-3 gap-10'>
-                            {/* {videoClient.map((videoClient) => (
-                            <SwiperSlide>
-                                <Link href={videoClient.src} className="glightbox block">
-                                    <div className='' key={videoClient.id}>
-                                        <h2 className="font-bold text-xl text-black" >{videoClient.clientname}</h2>
-                                        <iframe className='py-4 client-testi-video' height={225} width={415} src={videoClient.src} title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                                        <h4 className='text-black'> <span className='font-bold leading-normal'>Book Title:</span> {videoClient.BookTitle}</h4>
-                                        <h4 className='text-black'><span className='font-bold leading-normal '>Consultant:</span> {videoClient.Consultant}</h4>
-                                        <h4 className='text-black'><span className='font-bold leading-normal '>Project Manager: </span>{videoClient.ProjectManager}</h4>
-                                    </div>
-                                </Link>
-                            </SwiperSlide>
-                        ))} */}
-                            {videoClient.map((videoClient) => {
-                                // Extract YouTube video ID from the URL
-                                const videoUrl = new URL(videoClient.src);
-                                const videoId = videoUrl.pathname.split('/embed/')[1].split('?')[0];
-
-                                return (
-                                    <SwiperSlide key={videoClient.id}>
-                                        <div className="mb-8 max-w-xl mx-auto border p-4 rounded">
-                                            <h2 className="font-bold text-xl text-black mb-2">{videoClient.clientname}</h2>
-
-                                            <div className="py-4">
-                                                <LazyYouTube videoId={videoId} />
-                                            </div>
-                                            <h4 className="text-black">
-                                                <span className="font-bold leading-normal">Book Title:</span> {videoClient.BookTitle}
-                                            </h4>
-                                            <h4 className="text-black">
-                                                <span className="font-bold leading-normal">Consultant:</span> {videoClient.Consultant}
-                                            </h4>
-                                            <h4 className="text-black">
-                                                <span className="font-bold leading-normal">Project Manager:</span> {videoClient.ProjectManager}
-                                            </h4>
-                                        </div>
-                                    </SwiperSlide>
-                                );
-                            })}
-                        </div>
-                    </Swiper>
-
-                    <div className="text-center mt-14">
-                        <Link href="/testimonials" className="brand-about-btn font-poppins">VIEW MORE TESTIMONIALS</Link>
-                    </div>
-                </section>
+                <HomeVideoTestimonials videos={videoClient} />
 
                 {/* <GlobalAuthorSection /> */}
                 <BrandFaqs />

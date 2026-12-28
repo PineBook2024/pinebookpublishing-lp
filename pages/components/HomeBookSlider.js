@@ -1,52 +1,14 @@
-import React, { useEffect, useState, useRef } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowRight, faArrowLeft } from "@fortawesome/free-solid-svg-icons";
+import React, { useState, useRef } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import Link from "next/link";
-import dynamic from 'next/dynamic';
-import {
-    Autoplay,
-    Pagination,
-    Navigation,
-    EffectCoverflow,
-} from "swiper/modules";
+import { Autoplay, A11y } from "swiper/modules";
+import styles from "../../styles/HomeBookSlider.module.css";
 import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
-import "swiper/css/autoplay";
-import 'glightbox/dist/css/glightbox.min.css';
-
-const GLightbox = dynamic(
-    () => import('glightbox').then((glightboxModule) => glightboxModule.default),
-    { ssr: false }
-);
 
 export default function HomeBookSlider() {
-    const swiperRef2 = useRef(null);
-    const lightboxRef = useRef(null);
+    const swiperRef = useRef(null);
     const [activeCategory, setActiveCategory] = useState('Published Books');
-
-    useEffect(() => {
-        if (typeof window !== "undefined") {
-            if (lightboxRef.current) {
-                lightboxRef.current.destroy();
-            }
-            import('glightbox').then((GLightboxModule) => {
-                const GLightbox = GLightboxModule.default;
-                lightboxRef.current = GLightbox({
-                    selector: '.glightbox5'
-                });
-            });
-        }
-
-        return () => {
-            if (lightboxRef.current) {
-                lightboxRef.current.destroy();
-            }
-        };
-    }, []);
-
-
     const books = [
         {
             id: 1,
@@ -516,90 +478,54 @@ export default function HomeBookSlider() {
     ];
 
     const filteredBooks = books.filter(book => book.category === activeCategory);
+    const selectCategory = (category) => {
+        setActiveCategory(category);
+    };
 
     return (
-        <>
-            <div className="w-full max-w-6xl mx-auto py-8 relative home-book-cover">
-                {/* Custom Previous Button */}
-                <div
-                    className="absolute top-1/2 -left-10 transform -translate-y-1/2 bk-sil2 portfoilio-slider5-icon prev cursor-pointer"
-                    onClick={() => swiperRef2.current?.slidePrev()}
-                >
-                    <FontAwesomeIcon icon={faArrowLeft} color="#000" width={18} />
-                </div>
-                <div className="flex space-x-4 justify-center mb-12">
-                    {['Published Books', 'Coming Soon'].map(category => (
-                        <button
-                            key={category}
-                            className={`px-4 py-2 font-poppins ${activeCategory === category ? 'active' : 'in-active'}`}
-                            onClick={() => setActiveCategory(category)}
-                        >
-                            {category}
-                        </button>
-                    ))}
-                </div>
-                {/* Swiper Slider */}
-                <Swiper
-                    spaceBetween={30}
-                    slidesPerView={4}
-                    autoplay={{
-                        delay: 2500,
-                        disableOnInteraction: false,
-                    }}
-                    loop={true}
-                    onSwiper={(swiper) => (swiperRef2.current = swiper)}
-                    className="mySwiper"
-                    modules={[Navigation, Autoplay, Pagination]}
-                    breakpoints={{
-                        "@0.00": {
-                            slidesPerView: 1,
-                            spaceBetween: 10,
-                        },
-                        "@1.00": {
-                            slidesPerView: 4,
-                            spaceBetween: 10,
-                        },
-                    }}
-                >
-
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 justify-center">
-                        {filteredBooks.map(book => (
-                            <SwiperSlide key={book.id}>
-                                {book.url ? (
-                                    <Link href={book.url} className="relative h-full flex flex-col gap-6 books" target="_blank">
-                                        <div>
-                                            <img src={book.src} alt={`Book ${book.id}`} class="object-contain" />
-                                        </div>
-                                        <div className="content">
-                                            <h4 className="text-size-custom">{book.title}</h4>
-                                            <h4>{book.author}</h4>
-                                        </div>
-                                    </Link>
-                                ) : (
-                                    <div className="relative h-full flex flex-col gap-6 books">
-                                        <div>
-                                            <img src={book.src} alt={`Book ${book.id}`} class="object-contain" />
-                                        </div>
-                                        <div className="content">
-                                            <h4 className="text-size-custom">{book.title}</h4>
-                                            <h4>{book.author}</h4>
-                                        </div>
-                                    </div>
-                                )}
-                            </SwiperSlide>
+        <section className={styles.section} aria-label="Book collection">
+            <div className={styles.inner}>
+                <div className={styles.toolbar}>
+                    <div className={styles.tabs} role="group" aria-label="Book collection">
+                        {['Published Books', 'Coming Soon'].map(category => (
+                            <button key={category} type="button" aria-pressed={activeCategory === category}
+                                className={activeCategory === category ? styles.selectedTab : styles.tab}
+                                onClick={() => selectCategory(category)}>
+                                {category}
+                            </button>
                         ))}
                     </div>
+                    <div className={styles.controls}>
+                        <button type="button" onClick={() => swiperRef.current?.slidePrev()} aria-label="Previous books"><ArrowLeft size={19} /></button>
+                        <button type="button" onClick={() => swiperRef.current?.slideNext()} aria-label="Next books"><ArrowRight size={19} /></button>
+                    </div>
+                </div>
+
+                <Swiper key={activeCategory} className={styles.slider}
+                    modules={[Autoplay, A11y]} speed={650} loop
+                    autoplay={{ delay: 4500, disableOnInteraction: false, pauseOnMouseEnter: true }}
+                    onSwiper={swiper => { swiperRef.current = swiper; }}
+                    breakpoints={{ 0: { slidesPerView: 1.15, spaceBetween: 18 }, 540: { slidesPerView: 2, spaceBetween: 20 }, 900: { slidesPerView: 3, spaceBetween: 24 }, 1200: { slidesPerView: 4, spaceBetween: 24 } }}>
+                    {filteredBooks.map(book => {
+                        const contents = <>
+                            <div className={styles.bookStage}>
+                                <img src={book.src} alt={book.title} loading="lazy" decoding="async" />
+                                <span className={styles.pedestal} aria-hidden="true" />
+                                {book.url && <span className={styles.openBook} aria-hidden="true"><ArrowUpRight size={20} /></span>}
+                            </div>
+                            <div className={styles.bookInfo}>
+                                <h3>{book.title}</h3>
+                                <p>{book.author}</p>
+                            </div>
+                        </>;
+                        return <SwiperSlide key={book.id} className={styles.slide}>
+                            {book.url ? <Link href={book.url} target="_blank" rel="noopener noreferrer" className={styles.card}>{contents}</Link>
+                                : <article className={styles.card}>{contents}</article>}
+                        </SwiperSlide>;
+                    })}
                 </Swiper>
 
-                {/* Custom Next Button */}
-                <div
-                    className="absolute top-1/2 -right-10 transform -translate-y-1/2 bk-sil2 portfoilio-slider5-icon next cursor-pointer"
-                    onClick={() => swiperRef2.current?.slideNext()}
-                >
-                    <FontAwesomeIcon icon={faArrowRight} color="#000" width={18} />
-                </div>
-                <hr className="h-[2px] bg-gray-100 dark:bg-gray-600 mt-10 border-none" />
             </div>
-        </>
+        </section>
     );
 }

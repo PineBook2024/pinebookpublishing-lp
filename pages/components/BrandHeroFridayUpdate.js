@@ -112,14 +112,14 @@ export default function BrandHeroFridayUpdate() {
     },
     {
       href: "https://www.trustpilot.com/review/pinebookwriting.com",
-      src: "/images/s3.png",
+      src: "/images/Trustpilot.png",
       alt: "LOGO",
       width: 125,
       height: 125,
     },
     {
       href: "https://clutch.co/profile/pine-book-writing",
-      src: "/images/s6.png",
+      src: "/images/Clutch.png",
       alt: "LOGO",
       width: 125,
       height: 125,
@@ -309,7 +309,7 @@ export default function BrandHeroFridayUpdate() {
               </h3>
               <FadeIn>
                 <h1 className="font-poppins text-2xl md:text-3xl text-white font-bold">
-                  DO YOU HAVE A MANUSCRIPT READY TO BE PUBLISHED?
+                  DO YOU HAVE A MANUSCRIPT READY TO <span className="offer-hero-title-highlight">BE PUBLISHED?</span>
                 </h1>
               </FadeIn>
               <p className="text-xl text-white pt-4">
@@ -361,7 +361,7 @@ export default function BrandHeroFridayUpdate() {
               </div>
             </div>
             <div>
-              <div className="px-4 py-3 w-full rounded-2xl px-8 py-4 bg-gray-400 bg-clip-padding backdrop-filter backdrop-blur-sm bg-opacity-50 border-gray-100 relative">
+              <div className="offer-hero-form-card px-4 py-3 w-full rounded-2xl px-8 py-4 bg-gray-400 bg-clip-padding backdrop-filter backdrop-blur-sm bg-opacity-50 border-gray-100 relative">
                 {/* <Image
                                     className="text-center header-form-off-badge"
                                     src={"/brand-img/christmas-tag.png"}

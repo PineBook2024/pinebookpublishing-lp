@@ -1,3 +1,4 @@
+import { openExpertChat } from "../../components/OfferActionButtons";
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -5,7 +6,7 @@ import { faArrowRight, faPhone, faEnvelope } from "@fortawesome/free-solid-svg-i
 import { library } from "@fortawesome/fontawesome-svg-core";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
-export default function BrandNavbar() {
+export default function BrandNavbar({ offerStyle = false }) {
     const [isOpen, setIsOpen] = useState(false);
     const [serviceDropdown, setServiceDropdown] = useState(false);
     const [hoveredService, setHoveredService] = useState(1);
@@ -104,7 +105,7 @@ export default function BrandNavbar() {
                 <div className="brand-navbar-inner">
                     <div className="brand-navbar-logo-slot">
                         <Link href="/" className="text-xl font-bold text-white">
-                            <Image src={'/brand-img/christmas-logo.gif'} className="nav-logo" width={310} height={104} alt="Pine Book Publishing" priority />
+                            <Image src={offerStyle ? '/brand-img/christmas-logo-PBP.gif' : '/brand-img/christmas-logo.gif'} className="nav-logo" width={310} height={104} alt="Pine Book Publishing" priority />
                         </Link>
                     </div>
                     <div className="brand-navbar-toggle md:hidden">
@@ -131,7 +132,6 @@ export default function BrandNavbar() {
                                 className="services-nav-item mb-3 md:mb-0"
                                 // onMouseEnter={openServiceDropdown}
                                 // onMouseLeave={closeServiceDropdown}
-                                onClick={toggleServiceDropdown}
                                 ref={dropdownRef}
                             // className="relative"
                             >
@@ -139,11 +139,13 @@ export default function BrandNavbar() {
                                     <Link href="/services" onClick={(e) => { e.preventDefault(); window.location.href = "/services"; }} className="cursor-pointer text-white hover:text-gray-300 flex items-center gap-2">
                                         Services
                                     </Link>
-                                    <Image src="/brand-img/down-arrow.png" alt="Open" className='service-dropdown-icon cursor-pointer' width={10} height={10} />
+                                    <button type="button" className="service-dropdown-toggle" aria-label="Toggle services menu" aria-expanded={serviceDropdown} aria-controls="navbar-services-menu" onClick={toggleServiceDropdown}>
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                                    </button>
                                 </div>
 
                                 {serviceDropdown && (
-                                    <div className="absolute mt-1 bg-white text-black rounded shadow-lg brand-custom-dropdown-menu flex justify-around">
+                                    <div id="navbar-services-menu" onKeyDown={event => { if (event.key === "Escape") closeServiceDropdown(); }} className="absolute mt-1 bg-white text-black rounded shadow-lg brand-custom-dropdown-menu flex justify-around">
                                         <ul className="py-1 text-start px-4 py-4">
                                             {services.map((service, index) => (
                                                 <li
@@ -201,7 +203,7 @@ export default function BrandNavbar() {
                                                 <p className='mb-3 text-start pt-4'>
                                                     Ready to bring your book to life? Schedule a call with one of our experts now to unlock your book's potential. Your customized solution awaits—don't miss out!
                                                 </p>
-                                                <Link href={'javascript:;'} className="main-button font-poppins mb-5 uppercase" onClick={handleOpenChat}>
+                                                <Link href={'javascript:;'} className="main-button font-poppins mb-5 uppercase" onClick={event => { event.preventDefault(); closeServiceDropdown(); openExpertChat(); }}>
                                                     schedule a call
                                                 </Link>
                                             </div>
