@@ -534,44 +534,7 @@ export default function BookPublishingCompanyPage() {
         </div>
       </section>
 
-      <section className={styles.portfolioSection} id="published-work" aria-labelledby="published-work-title">
-        <div className={styles.portfolioInner}>
-          <div className={styles.portfolioEyebrow}><span />Covers We Have Put on Shelf</div>
-          <h2 id="published-work-title">A LOOK AT OUR BOOK COVERS</h2>
-          <p className={styles.portfolioIntro}>Take a look at some of our book cover designs, created for authors across a range of genres and styles.</p>
-          <div className={styles.coverMarquee} aria-label="Book cover design gallery">
-            {coverRows.map((row, rowIndex) => (
-              <div className={styles.coverMarqueeRow} key={rowIndex}>
-                <div className={`${styles.coverTrack} ${rowIndex === 1 ? styles.coverTrackReverse : ""}`}>
-                  {[0, 1, 2].map((copyIndex) => (
-                    <div className={styles.coverSet} key={copyIndex} aria-hidden={copyIndex > 0}>
-                      {row.map((cover) => (
-                        <button type="button" className={styles.coverTile} key={cover.src} tabIndex={copyIndex > 0 ? -1 : 0} aria-label={`View ${cover.title} book cover`} onClick={() => setActiveCover(cover)}>
-                          <img className={cover.fullWrap ? styles.coverFullWrap : undefined} src={cover.src} alt={copyIndex > 0 ? "" : `${cover.title} book cover`} width="132" height="200" loading="lazy" />
-                          <span className={styles.coverOverlay}>
-                            <span className={styles.coverCategory}>{cover.category}</span>
-                            <strong className={styles.coverTitle}>{cover.title}</strong>
-                            <span className={styles.coverAuthor}>{cover.author}</span>
-                            <span className={styles.coverStoryLink}>
-                              View cover <Search size={11} aria-hidden="true" />
-                            </span>
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
 
-        </div>
-        <div className={styles.portfolioFloats}>
-          <a href="tel:+18887867135" aria-label="Call us"><Phone size={21} /></a>
-          <a href="#free-plan" onClick={openPlanModal} aria-label="Get your free publishing plan"><Gift size={21} /></a>
-        </div>
-        <BookPublishingCompanyCta onOpenPlan={openPlanModal} onOpenChat={openChat} />
-      </section>
       <BookPublishingCompanyBundles onOpenPlan={openPlanModal} onOpenChat={openChat} />
       <section className={styles.authorVoicesSection} id="author-stories" aria-labelledby="author-stories-title">
         <div className={styles.authorVoicesInner}>
@@ -673,6 +636,44 @@ export default function BookPublishingCompanyPage() {
 
 
       <BookPublishingCompanyShowcase onOpenPlan={openPlanModal} onOpenChat={openChat} />
+      <section className={styles.portfolioSection} id="published-work" aria-labelledby="published-work-title">
+        <div className={styles.portfolioInner}>
+          <div className={styles.portfolioEyebrow}><span />Covers We Have Put on Shelf</div>
+          <h2 id="published-work-title">A LOOK AT OUR BOOK COVERS</h2>
+          <p className={styles.portfolioIntro}>Take a look at some of our book cover designs, created for authors across a range of genres and styles.</p>
+          <div className={styles.coverMarquee} aria-label="Book cover design gallery">
+            {coverRows.map((row, rowIndex) => (
+              <div className={styles.coverMarqueeRow} key={rowIndex}>
+                <div className={`${styles.coverTrack} ${rowIndex === 1 ? styles.coverTrackReverse : ""}`}>
+                  {[0, 1, 2].map((copyIndex) => (
+                    <div className={styles.coverSet} key={copyIndex} aria-hidden={copyIndex > 0}>
+                      {row.map((cover) => (
+                        <button type="button" className={styles.coverTile} key={cover.src} tabIndex={copyIndex > 0 ? -1 : 0} aria-label={`View ${cover.title} book cover`} onClick={() => setActiveCover(cover)}>
+                          <img className={cover.fullWrap ? styles.coverFullWrap : undefined} src={cover.src} alt={copyIndex > 0 ? "" : `${cover.title} book cover`} width="132" height="200" loading="lazy" />
+                          <span className={styles.coverOverlay}>
+                            <span className={styles.coverCategory}>{cover.category}</span>
+                            <strong className={styles.coverTitle}>{cover.title}</strong>
+                            <span className={styles.coverAuthor}>{cover.author}</span>
+                            <span className={styles.coverStoryLink}>
+                              View cover <Search size={11} aria-hidden="true" />
+                            </span>
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
+        <div className={styles.portfolioFloats}>
+          <a href="tel:+18887867135" aria-label="Call us"><Phone size={21} /></a>
+          <a href="#free-plan" onClick={openPlanModal} aria-label="Get your free publishing plan"><Gift size={21} /></a>
+        </div>
+        <BookPublishingCompanyCta onOpenPlan={openPlanModal} onOpenChat={openChat} />
+      </section>
 
       <section className={styles.servicesSection} id="services" aria-labelledby="services-title">
         <div className={styles.servicesInner}>
