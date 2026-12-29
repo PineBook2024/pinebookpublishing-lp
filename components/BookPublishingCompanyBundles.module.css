@@ -1,5 +1,5 @@
 .section {
-  margin-top: 64px;
+  margin-top: 0;
   padding: 58px 0 70px;
   border-top: 1px solid #dce5e0;
   background: #f2f5f3;
@@ -63,4 +63,4 @@
 .guarantees svg { flex: none; color: rgb(22,126,111); }
 .note { max-width: 670px; margin: 18px auto 0; color: #525d6c; font-size: 13px; line-height: 20px; text-align: center; }
 @media (max-width: 900px) { .cards { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; } .card { height: 590px; } .featureWindow { height: 260px; } .unpriced .featureWindow { height: 350px; } .guarantees { grid-template-columns: repeat(2,1fr); padding-block: 17px; } }
-@media (max-width: 700px) { .section { margin-top: 40px; padding: 48px 0 42px; } .inner { width: min(100% - 32px,528px); } .inner h2 { font-size: clamp(29px,7vw,38px); } .tabs { width: 100%; } .tabs button { flex: 1; padding: 11px 7px; font-size: 12px; } .offer { font-size: 15px; line-height: 22px; } .cards { margin-top: 27px; } .card { height: 600px; padding: 22px; } .titleRow h3 { font-size: 17px; } .featureWindow { height: 275px; } .unpriced .featureWindow { height: 370px; } .guarantees { gap: 13px 8px; padding: 17px 14px; } .guarantees span { gap: 6px; font-size: 10px; } .guarantees svg { width: 14px; } .note { font-size: 12px; line-height: 19px; } }
+@media (max-width: 700px) { .section { margin-top: 0; padding: 48px 0 42px; } .inner { width: min(100% - 32px,528px); } .inner h2 { font-size: clamp(29px,7vw,38px); } .tabs { width: 100%; } .tabs button { flex: 1; padding: 11px 7px; font-size: 12px; } .offer { font-size: 15px; line-height: 22px; } .cards { margin-top: 27px; } .card { height: 600px; padding: 22px; } .titleRow h3 { font-size: 17px; } .featureWindow { height: 275px; } .unpriced .featureWindow { height: 370px; } .guarantees { gap: 13px 8px; padding: 17px 14px; } .guarantees span { gap: 6px; font-size: 10px; } .guarantees svg { width: 14px; } .note { font-size: 12px; line-height: 19px; } }
